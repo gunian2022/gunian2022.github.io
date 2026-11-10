@@ -5,6 +5,7 @@
 <title>前端设计规范库 · Financial &amp; Enterprise UI</title>
 <link rel="stylesheet" href="css/frontend-hub.css">
 <link rel="stylesheet" href="css/frontend-doccure.css">
+<link rel="stylesheet" href="css/frontend-refs.css">
 </head>
 <body class="gate-locked">
 <div class="gate" id="gate" data-pw-field="design-PW">
@@ -125,6 +126,89 @@
       <span class="hub-go">打开 Demo 浏览器 ↗</span>
     </a>
   </div><div id="hubEmpty" class="hub-empty" hidden=""><strong>没有找到匹配的类目</strong><p>试试其他关键词，或查看所有设计示例。</p><button id="hubReset" type="button">查看全部</button></div>
+
+  <!-- ===== 行业参考站点收藏（只存网址 + 行业标注，不复刻） ===== -->
+  <section class="ref-section" id="refSection" aria-labelledby="refTitle">
+    <div class="ref-head">
+      <div>
+        <p class="ref-eyebrow">BOOKMARKS / EXTERNAL REFERENCES</p>
+        <h2 id="refTitle">行业参考站点收藏</h2>
+        <p class="ref-intro">只记录外部网址与所属行业，不做复刻；点击「打开站点」在新标签访问原站，页面本身不加载任何外部资源。原清单 7 条中第 4、5 条网址完全相同，已合并为一张卡；<code>file://</code> 直接可用。</p>
+      </div>
+      <div class="ref-count"><b id="refCount">6</b><span id="refCountNote">个站点 / 共 6 个 · 5 个行业</span></div>
+    </div>
+
+    <div class="ref-toolbar">
+      <label class="ref-search"><span aria-hidden="true">⌕</span><input id="refSearch" type="search" placeholder="搜索站点 / 行业 / 网址" aria-label="搜索参考站点"><button type="button" id="refClear" hidden>清除</button></label>
+      <div class="ref-filters" role="group" aria-label="按行业筛选参考站点">
+        <button type="button" data-industry="all" aria-pressed="true">全部</button>
+        <button type="button" data-industry="general" aria-pressed="false">综合资源</button>
+        <button type="button" data-industry="service" aria-pressed="false">本地生活</button>
+        <button type="button" data-industry="edu" aria-pressed="false">在线教育</button>
+        <button type="button" data-industry="hr" aria-pressed="false">人力资源</button>
+        <button type="button" data-industry="admin" aria-pressed="false">后台管理</button>
+      </div>
+    </div>
+
+    <div class="ref-grid" id="refGrid">
+      <article class="ref-card" data-industry="general" style="--c:#64748b">
+        <div class="ref-card-top"><span class="ref-badge">综合 · 模板资源</span><span class="ref-no">01</span></div>
+        <h3 class="ref-name">ThemeWagon · 免费模板库</h3>
+        <p class="ref-desc">跨行业免费 HTML 模板聚合站，按餐饮、旅游、医疗、SaaS、电商、后台等分类，每套都带 Live Preview 与源码下载。</p>
+        <a class="ref-url" href="https://themewagon.com/themes/" target="_blank" rel="noopener noreferrer">https://themewagon.com/themes/</a>
+        <div class="ref-tags"><i>跨行业</i><i>免费源码</i><i>Live Preview</i></div>
+        <div class="ref-actions"><a class="ref-open" href="https://themewagon.com/themes/" target="_blank" rel="noopener noreferrer">打开站点 ↗</a><button type="button" class="ref-copy" data-copy="https://themewagon.com/themes/">复制链接</button></div>
+      </article>
+
+      <article class="ref-card" data-industry="service" style="--c:#b26a3d">
+        <div class="ref-card-top"><span class="ref-badge">本地生活服务</span><span class="ref-no">02</span></div>
+        <h3 class="ref-name">TruelySell · 上门服务市场</h3>
+        <p class="ref-desc">本地生活 / 上门服务垂直模板，14 套首页覆盖保洁、油漆、沙龙、餐饮、洗车、汽修、宠物、婚庆、联合办公，另含客户与服务商后台。</p>
+        <a class="ref-url" href="https://truelysell.dreamstechnologies.com/#demos" target="_blank" rel="noopener noreferrer">https://truelysell.dreamstechnologies.com/#demos</a>
+        <div class="ref-tags"><i>14 套首页</i><i>服务市场</i><i>预约后台</i></div>
+        <div class="ref-actions"><a class="ref-open" href="https://truelysell.dreamstechnologies.com/#demos" target="_blank" rel="noopener noreferrer">打开站点 ↗</a><button type="button" class="ref-copy" data-copy="https://truelysell.dreamstechnologies.com/#demos">复制链接</button></div>
+      </article>
+
+      <article class="ref-card" data-industry="edu" style="--c:#3b6fb5">
+        <div class="ref-card-top"><span class="ref-badge">在线教育 / LMS</span><span class="ref-no">03</span></div>
+        <h3 class="ref-name">Dreams LMS · 落地页 + 8 套首页</h3>
+        <p class="ref-desc">在线教育 / LMS 垂直模板，8 套首页（网课、在线学院、语言、幼儿园、大学、健身培训等），另含学生端与讲师端后台。</p>
+        <a class="ref-url" href="https://dreamslms.dreamstechnologies.com/" target="_blank" rel="noopener noreferrer">https://dreamslms.dreamstechnologies.com/</a>
+        <div class="ref-tags"><i>8 套首页</i><i>课程市场</i><i>双端后台</i></div>
+        <div class="ref-actions"><a class="ref-open" href="https://dreamslms.dreamstechnologies.com/" target="_blank" rel="noopener noreferrer">打开站点 ↗</a><button type="button" class="ref-copy" data-copy="https://dreamslms.dreamstechnologies.com/">复制链接</button></div>
+      </article>
+
+      <article class="ref-card" data-industry="edu" style="--c:#3b6fb5">
+        <div class="ref-card-top"><span class="ref-badge">在线教育 · 单套 Demo</span><span class="ref-no">04</span></div>
+        <h3 class="ref-name">Dreams LMS · Online Academy</h3>
+        <p class="ref-desc">上面那套的 index-3 具体首页（Online Academy），直接落到单套 Demo，适合只对照一种首屏构图。原清单第 4、5 条为同一网址，已合并。</p>
+        <a class="ref-url" href="https://dreamslms.dreamstechnologies.com/html/template/index-3.html" target="_blank" rel="noopener noreferrer">https://dreamslms.dreamstechnologies.com/html/template/index-3.html</a>
+        <div class="ref-tags"><i>单套 Demo</i><i>在线学院</i><i>教育</i></div>
+        <div class="ref-actions"><a class="ref-open" href="https://dreamslms.dreamstechnologies.com/html/template/index-3.html" target="_blank" rel="noopener noreferrer">打开站点 ↗</a><button type="button" class="ref-copy" data-copy="https://dreamslms.dreamstechnologies.com/html/template/index-3.html">复制链接</button></div>
+      </article>
+
+      <article class="ref-card" data-industry="hr" style="--c:#6b46a5">
+        <div class="ref-card-top"><span class="ref-badge">人力资源 / HRMS</span><span class="ref-no">05</span></div>
+        <h3 class="ref-name">DleoHR · 员工与薪酬后台</h3>
+        <p class="ref-desc">人力资源 / 薪酬管理后台垂直模板，4 套仪表盘布局，含员工档案、请假审批、薪资报表、组织与设置页。</p>
+        <a class="ref-url" href="https://dleohr.dreamstechnologies.com/" target="_blank" rel="noopener noreferrer">https://dleohr.dreamstechnologies.com/</a>
+        <div class="ref-tags"><i>4 套布局</i><i>HRMS</i><i>薪资报表</i></div>
+        <div class="ref-actions"><a class="ref-open" href="https://dleohr.dreamstechnologies.com/" target="_blank" rel="noopener noreferrer">打开站点 ↗</a><button type="button" class="ref-copy" data-copy="https://dleohr.dreamstechnologies.com/">复制链接</button></div>
+      </article>
+
+      <article class="ref-card" data-industry="admin" style="--c:#287e79">
+        <div class="ref-card-top"><span class="ref-badge">后台管理 / 数据看板</span><span class="ref-no">06</span></div>
+        <h3 class="ref-name">Dreams Core · 20 套行业仪表盘</h3>
+        <p class="ref-desc">后台管理垂直模板，20 套行业仪表盘（电商、金融、医院、酒店、餐厅 POS、CRM、HRM 等），另有 9 种框架版本与 400+ 内页。</p>
+        <a class="ref-url" href="https://dreamscore.dreamstechnologies.com/#showcase" target="_blank" rel="noopener noreferrer">https://dreamscore.dreamstechnologies.com/#showcase</a>
+        <div class="ref-tags"><i>20 套仪表盘</i><i>跨行业后台</i><i>Tailwind</i></div>
+        <div class="ref-actions"><a class="ref-open" href="https://dreamscore.dreamstechnologies.com/#showcase" target="_blank" rel="noopener noreferrer">打开站点 ↗</a><button type="button" class="ref-copy" data-copy="https://dreamscore.dreamstechnologies.com/#showcase">复制链接</button></div>
+      </article>
+    </div>
+
+    <p class="ref-empty" id="refEmpty" hidden><strong>没有匹配的站点</strong>换个关键词，或查看全部行业。<br><button type="button" id="refReset">查看全部</button></p>
+    <div class="ref-toast" id="refToast" role="status" aria-live="polite"></div>
+  </section>
 </main>
 <script src="js/frontend-hub.js"></script>
 
@@ -196,4 +280,5 @@
   </div>
   <div class="dc-toast" id="dcToast" role="status" aria-live="polite"></div>
 </div>
-<script src="js/frontend-doccure.js"></script></body></html>
+<script src="js/frontend-doccure.js"></script>
+<script src="js/frontend-refs.js"></script></body></html>
