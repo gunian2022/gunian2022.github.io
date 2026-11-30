@@ -184,7 +184,7 @@
 | 项目标题 / 描述 / 指标 / 案例 | 对应 `#projErp`、`#projAssistant`、`#projInsurance` 等 `.project-card`；中介平台以用途作简介，详情包含平台范围、个人参与、技术体系、结果四部分；技术标签置于卡片末尾 |
 | 实践笔记 | `#practice` 的 `.practice-card` |
 | 实验入口文案 / 标签 | `#lab` 的 `.lab-entry`（眉题、标题、说明、三个 `<i>` 标签、按钮文案） |
-| 工作经历 | `#experience` 的 `.career-card` 与 `.exp-box-detail`；云敖详情按职责协作、前后端、跨端、微信生态、外部集成、数据可靠性、问题排查、原型支持和工程成果九个维度展开，技术标签置于末尾；云敖为 `#yunaoExpBox`，时间为 2026.09~2026.11；拓嘉达为 2026.05~2026.08；云敖正式职位名称未确认，使用研发内容描述 |
+| 工作经历 | `#experience` 的 `.career-card` 与 `.exp-box-detail`；云敖详情按职责协作、前后端、跨端、微信生态、外部集成、数据可靠性、问题排查、原型支持和工程成果九个维度展开，技术标签置于末尾；云敖为 `#yunaoExpBox`，时间为 2026.09~2026.11；拓嘉达为 2026.05~2026.08，摘要与详情列明 Amazon、TikTok Shop、Shopee 及领星／聚水潭／妙手对接；云敖正式职位名称未确认，使用研发内容描述 |
 | 技术栈分组 | `#skills` 的 `.skill-workbench-card` |
 | 教育 / 奖项 / 校园 | `#education`、`#awards`、`#school` |
 | 联系方式 | `#contact` 的 `.contact-invitation` |
