@@ -60,7 +60,7 @@
         }
     });
     if (home) {
-        const items = links.filter(a => a.hash).map(a => [a, document.querySelector(a.hash)]);
+        const items = links.filter(a => a.hash && a.pathname === location.pathname).map(a => [a, document.querySelector(a.hash)]);
         const progress = document.querySelector('#scrollProgress');
         let last;
         function track() {
@@ -79,7 +79,7 @@
         new ResizeObserver(track).observe(document.body);
         track();
     } else {
-        links.find(link => link.pathname === location.pathname)?.setAttribute('aria-current','page');
+        links.find(link => link.pathname === location.pathname && (!link.hash || link.hash === location.hash))?.setAttribute('aria-current','page');
     }
 
     const entries = [];
@@ -99,7 +99,15 @@
     }
     const local = home ? files[0] : files.find(file => location.pathname.endsWith('/'+file));
     index(document, local || 'pages/demo.html');
-    links.filter(a => !a.hash).forEach(a => entries.push({label:a.textContent, kind:'探索', url:a.href, text:a.textContent.toLowerCase()}));
+    links.filter(a => !a.hash || a.hash === "#map" || a.hash === "#tree").forEach(a => entries.push({label:a.textContent, kind:'探索', url:a.href, text:a.textContent.toLowerCase()}));
+    const stories=[
+        ['erp','从 30 分钟到 3.5 分钟，一次 ERP 核算的重建'],
+        ['video','AI 视频生成，怎样让一批任务跑完'],
+        ['listing','同一件商品，怎样走向三个不同的渠道'],
+        ['house','把 83 个片段装进一间可以拆开的房子'],
+        ['island','在静态博客里搭一座会变天的岛']
+    ];
+    stories.forEach(([hash,label])=>entries.push({label,kind:'技术专栏',url:new URL('pages/journal.html#'+hash,base),text:'技术专栏 '+label.toLowerCase()}));
     let loading = false;
     const missing = new Set(files.filter(file => file !== local));
     async function loadIndex() {

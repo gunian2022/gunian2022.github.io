@@ -60,6 +60,17 @@
         if(tech){study.querySelector('.tech-slot').append(tech);body.querySelector('.project-tech').hidden=true;}
         else study.querySelector('.tech-slot').textContent=item.flow[1][1];
         body.querySelector('.project-desc').after(study);
+        const demo=document.createElement('a');
+        demo.href='pages/cases.html#'+id;
+        demo.textContent='交互模拟 ↗';
+        const share=document.createElement('button');
+        share.type='button';share.textContent='复制案例链接';
+        share.onclick=async()=>{
+            const url=new URL(location.href);url.search='';url.hash=id;
+            try{await navigator.clipboard.writeText(url.href);share.textContent='已复制';}
+            catch{prompt('复制项目地址',url.href);}
+        };
+        study.querySelector('.flow-actions').append(demo,share);
         const nodes=[...study.querySelectorAll('.flow-nodes button')];
         const play=study.querySelector('.flow-actions button');
         let timer=0;

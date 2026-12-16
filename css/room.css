@@ -1,0 +1,23 @@
+ :root{--room-ink:#422e42;--room-accent:#bc5539;--room-night:#161933}
+.dollhouse{height:clamp(620px,calc(100svh - 119px),890px);position:relative;overflow:hidden;border-radius:30px;background:radial-gradient(ellipse at 47% 40%,#fff3c9,#fed5ac 51%,#e59e94 105%);box-shadow:inset 0 0 0 1px #bf813129;color:var(--room-ink);isolation:isolate}
+.dollhouse[data-dark=true]{background:radial-gradient(ellipse at 47% 46%,#645d92,#292e57 55%,var(--room-night));color:#fff}
+.room-intro,.room-tools{position:absolute;top:5%;z-index:1}
+.room-intro{left:4%;pointer-events:none}
+.room-intro .bay-kicker{color:var(--room-accent)}
+[data-dark=true] .room-intro .bay-kicker{color:#f7cf94}
+.room-intro h1{font-size:clamp(23px,2.9vw,39px);margin:5px 0}
+.room-intro p{font-size:13px}
+.room-tools{right:4%;display:flex;gap:6px}
+.room-tools .bay-btn,#roomList button{border:1px solid #fff7;background:#fffaf0eb;color:var(--room-ink);box-shadow:0 4px 14px #381d5d0d;backdrop-filter:blur(14px);cursor:pointer}
+#roomStage{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#roomList{position:absolute;bottom:3.5%;left:50%;transform:translateX(-50%);display:flex;gap:5px;width:max-content}
+#roomList button{border-radius:13px;font-size:14px;padding:8px 14px;font-weight:600}
+#roomList button span{font:700 12px var(--mono);color:var(--room-accent);margin-right:7px}
+#roomList button:hover,#roomList .highlight{background:#ffce79;transform:translateY(-4px)}
+#roomTip{position:absolute;padding:6px 12px;transform:translate(-50%,-135%);border-radius:8px;pointer-events:none;color:white;background:#321b3cdc;font-size:13px}
+#catcher{width:100%;display:block;margin:14px auto;border-radius:15px;touch-action:none}
+.dollhouse.flat{background-image:linear-gradient(#ffeac7dc,#ffeac7b5),url(../images/sky/desk.svg);background-position:center;background-repeat:no-repeat;background-size:cover;color:var(--room-ink)}
+.flat #roomList{display:grid;grid-template-columns:repeat(3,1fr);bottom:20%;gap:12px;width:min(94%,620px)}
+@media(max-width:990px){#roomList button{padding:8px 10px}#roomList button span{display:none}}
+@media(max-width:730px){.dollhouse{height:clamp(550px,81svh,710px);border-radius:18px}#roomList{display:grid;grid-template-columns:repeat(3,1fr);width:93%;gap:5px}#roomList button{font-size:13px;padding:7px 3px}.room-intro,.room-tools{top:18px}.room-tools .bay-btn{padding:8px;font-size:12px}.room-intro .bay-kicker{font-size:10px}.room-tools{top:20px}.room-intro p{font-size:11px}.room-intro h1{margin-top:8px}}
+@media(max-width:365px){.room-tools{flex-direction:column}}

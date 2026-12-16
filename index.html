@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="css/shore.css">
 <script src="script/shore.js" defer></script>
 <script src="script/stories.js" defer></script>
+<link rel="stylesheet" href="css/life.css">
+<script defer src="script/life.js"></script>
 </head>
 <body>
 <a class="sky-skip" href="#projects">跳到项目作品</a>
@@ -37,11 +39,11 @@
             <a href="#experience">工作经历</a>
             <details class="nav-group">
                 <summary>关于我<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-                <div><a href="#about">个人简介</a><a href="#skills">技术栈</a><a href="#journey">成长地图</a><a href="#education">教育背景</a><a href="#awards">奖项荣誉</a><a href="#school">校园经历</a><a href="#contact">联系我</a></div>
+                <div><a href="pages/profile.html">快速了解我</a><a href="#about">个人简介</a><a href="#skills">技术栈</a><a href="#journey">成长地图</a><a href="#education">教育背景</a><a href="#awards">奖项荣誉</a><a href="#school">校园经历</a><a href="#contact">联系我</a></div>
             </details>
             <details class="nav-group">
                 <summary>探索<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-                <div><a href="pages/demo.html">项目演示</a><a href="pages/AI.html">小技能 · 知识手册</a><a href="pages/tool.html">小工具 · 工具箱</a><a href="pages/semantic-space.html">内容小屋</a><a href="pages/islands.html">知识群岛</a><a href="pages/now.html">此刻 · Now</a></div>
+                <div><a href="pages/room.html">3D 工作室</a><a href="pages/cases.html">项目模拟器</a><a href="pages/journal.html">技术专栏</a><a href="pages/journal.html#map">知识图谱</a><a href="pages/demo.html">项目演示</a><a href="pages/AI.html">小技能 · 知识手册</a><a href="pages/tool.html">小工具 · 工具箱</a><a href="pages/semantic-space.html">内容小屋</a><a href="pages/islands.html">知识群岛</a><a href="pages/now.html">此刻 · Now</a></div>
             </details>
         </div>
         <div class="nav-actions">
@@ -68,6 +70,7 @@
                 <div class="hero-cta">
                     <a href="#projects" class="btn btn-primary">探索项目 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
                     <a href="#contact" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg> 联系我</a>
+                    <a class="quick-intro" href="pages/profile.html">快速了解我 ↗</a>
                 </div>
                 <div class="hero-meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg> 深圳，中国 <i></i><span class="signal-dot"></span> 欢迎交流合作</div>
             </div>
@@ -78,7 +81,7 @@
         </div></div>
         <button class="shore-cat" id="shoreCat" aria-label="与橘猫互动" type="button"></button>
         <button class="shooting-star" id="meteor" type="button" hidden aria-label="向流星许愿">✦</button>
-        <div class="sky-control"><a href="pages/islands.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 7-3 7-6 3 3-7Z"/></svg>知识群岛</a><select id="period" aria-label="首页时段"><option value="auto">自动</option><option value="dawn">清晨</option><option value="day">白昼</option><option value="dusk">晚霞</option><option value="night">星夜</option><option value="midnight">深夜</option></select></div>
+        <div class="sky-control"><a href="pages/islands.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 7-3 7-6 3 3-7Z"/></svg>知识群岛</a><button type="button" id="season" aria-label="场景与四季">四季</button><select id="period" aria-label="首页时段"><option value="auto">自动</option><option value="dawn">清晨</option><option value="day">白昼</option><option value="dusk">晚霞</option><option value="night">星夜</option><option value="midnight">深夜</option></select></div>
         <button type="button" class="avatar" aria-label="柏贤的插画头像"></button>
         <a class="scroll-cue" href="#projects" aria-label="向下浏览"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     </section>
@@ -93,6 +96,7 @@
                     <button type="button" class="project-filter" data-project-filter="systems" aria-pressed="false">业务系统</button>
                     <button type="button" class="project-filter" data-project-filter="automation" aria-pressed="false">自动化</button>
                 </div>
+                <a class="demo-link" href="pages/cases.html">交互模拟 ↗</a>
                 <a class="demo-link" href="pages/demo.html">项目演示 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
                 <span class="sr-only" id="filterStatus" role="status"></span>
             </div>
@@ -382,7 +386,7 @@
 
         <section class="section" id="practice" aria-labelledby="practiceTitle">
             <h2 class="section-title" id="practiceTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v17h16V11M10 15l1-4 9-9 3 3-9 9Z"/></svg>实践笔记 <small>Notes</small></h2>
-            <div class="practice-grid">
+            <a class="bay-jump" href="pages/journal.html">阅读技术专栏 ↗</a><div class="practice-grid">
                 <a class="practice-card" href="#projErp" aria-label="查看境外电商 SaaS 系统项目案例">
                     <div class="practice-card-top"><span class="practice-index">01</span><span class="practice-type">系统接管 · 自动化核算</span><span class="practice-arrow" aria-hidden="true">↗</span></div>
                     <h3>把每月 30 分钟的手工核算，做成一键 3.5 分钟</h3>
@@ -408,7 +412,7 @@
         </section>
         <section class="section" id="lab" aria-labelledby="labTitle">
             <h2 class="section-title" id="labTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M9 14h6"/></svg>交互实验 <small>Lab</small></h2>
-            <div class="resources">
+            <a class="bay-jump" href="pages/room.html">参观 3D 工作室 ↗</a><div class="resources">
                 <a href="pages/AI.html"><span class="resource-count">35</span><div><h3>知识手册 ↗</h3><p>提示词、代理规则、软件设计与产品分析笔记</p></div></a>
                 <a href="pages/tool.html"><span class="resource-count">08</span><div><h3>开发工具箱 ↗</h3><p>格式化 JSON、预览 Markdown、绘制 ER 图</p></div></a>
             </div>
@@ -884,7 +888,7 @@
         </section>
         <section class="section" id="skills" aria-labelledby="skillsTitle">
             <h2 class="section-title" id="skillsTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l5-5m-5 5 5 5M21 12l-5-5m5 5-5 5M14 4l-4 16"/></svg>技术栈 <small>Skills</small></h2>
-            <div class="skill-workbench"><article class="skill-workbench-card"><div class="skill-workbench-head"><span>01</span><h3>前端与跨端开发</h3></div><p class="skill-intro">把交互做成可以使用的界面。</p><ul class="skill-tools" aria-label="前端开发技术"><li>React</li><li>Vue3</li><li>HTML5</li><li>CSS3</li><li>TypeScript</li><li>Flutter / Dart</li><li>uni-app</li></ul><p class="skill-practice">ERP、智能体与金融服务界面；Android / iOS / Web 三端适配及微信生态接入。</p><a class="skill-case-link" href="#projErp">查看 ERP 案例 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>02</span><h3>后端开发</h3></div><p class="skill-intro">用服务与接口连接业务。</p><ul class="skill-tools" aria-label="后端开发技术"><li>Go</li><li>Node.js</li><li>Java</li><li>Python</li><li>Spring Boot</li><li>MySQL / Redis</li></ul><p class="skill-practice">电商服务、复杂业务表单、电子签署平台集成与状态同步。</p><a class="skill-case-link" href="#projInsurance">查看中介平台 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>03</span><h3>AI 与自动化</h3></div><p class="skill-intro">把模型与工具接进工作流。</p><ul class="skill-tools" aria-label="AI 与自动化技术"><li>人工智能</li><li>n8n</li><li>Coze</li><li>Dify</li><li>Agent Foundry</li></ul><p class="skill-practice">智能体编排、多轮对话与任务执行。</p><a class="skill-case-link" href="#projGuimi">查看 AI 应用 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>04</span><h3>工具与测试</h3></div><p class="skill-intro">让开发、验证与交付有据可循。</p><ul class="skill-tools" aria-label="工具与测试技术"><li>Git</li><li>Gitee</li><li>Docker</li><li>JMeter</li><li>Apifox</li><li>Jira</li></ul><p class="skill-practice">版本协作、部署与接口测试。</p><span class="skill-practice-note">贯穿开发与交付过程</span></article></div>
+            <a class="bay-jump" href="pages/profile.html#tree">探索技能树 ↗</a><div class="skill-workbench"><article class="skill-workbench-card"><div class="skill-workbench-head"><span>01</span><h3>前端与跨端开发</h3></div><p class="skill-intro">把交互做成可以使用的界面。</p><ul class="skill-tools" aria-label="前端开发技术"><li>React</li><li>Vue3</li><li>HTML5</li><li>CSS3</li><li>TypeScript</li><li>Flutter / Dart</li><li>uni-app</li></ul><p class="skill-practice">ERP、智能体与金融服务界面；Android / iOS / Web 三端适配及微信生态接入。</p><a class="skill-case-link" href="#projErp">查看 ERP 案例 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>02</span><h3>后端开发</h3></div><p class="skill-intro">用服务与接口连接业务。</p><ul class="skill-tools" aria-label="后端开发技术"><li>Go</li><li>Node.js</li><li>Java</li><li>Python</li><li>Spring Boot</li><li>MySQL / Redis</li></ul><p class="skill-practice">电商服务、复杂业务表单、电子签署平台集成与状态同步。</p><a class="skill-case-link" href="#projInsurance">查看中介平台 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>03</span><h3>AI 与自动化</h3></div><p class="skill-intro">把模型与工具接进工作流。</p><ul class="skill-tools" aria-label="AI 与自动化技术"><li>人工智能</li><li>n8n</li><li>Coze</li><li>Dify</li><li>Agent Foundry</li></ul><p class="skill-practice">智能体编排、多轮对话与任务执行。</p><a class="skill-case-link" href="#projGuimi">查看 AI 应用 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>04</span><h3>工具与测试</h3></div><p class="skill-intro">让开发、验证与交付有据可循。</p><ul class="skill-tools" aria-label="工具与测试技术"><li>Git</li><li>Gitee</li><li>Docker</li><li>JMeter</li><li>Apifox</li><li>Jira</li></ul><p class="skill-practice">版本协作、部署与接口测试。</p><span class="skill-practice-note">贯穿开发与交付过程</span></article></div>
         </section>
         <section class="section" id="education" aria-labelledby="educationTitle">
             <h2 class="section-title" id="educationTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5ZM6 11v6l6 3 6-3v-6M22 9v8"/></svg>教育背景 <small>Education</small></h2>

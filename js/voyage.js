@@ -20,6 +20,7 @@
     const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let night=false,paused=quiet,active=0,sailing=false,sceneAPI;
     const number=i=>String(i+1).padStart(2,'0');
+    window.BayVoyage={destinations,visits,unlocked,position:()=>active,night:()=>night,sailing:()=>sailing};
     function paint() {
         $('portNo').textContent=number(active);
         $('portName').textContent=destinations[active][0];
@@ -43,6 +44,7 @@
             earn('map');addPort(6);sceneAPI?.layout();
         }
         if(active===6)earn('secret');
+        dispatchEvent(new Event('moored'));
         paint();
     }
     function travel(i) {
@@ -294,6 +296,30 @@
     const beacon=new T.Mesh(new T.ConeGeometry(.74,5.8,18,1,true),new T.MeshBasicMaterial({color:0xffedb0,transparent:true,opacity:.19,depthWrite:false}));
     beacon.geometry.translate(0,-2.9,0);beacon.geometry.rotateZ(Math.PI/2);scene.add(beacon);
     const targets=destinations.map(()=>new T.Vector3());
+    // Whales surface beyond the western shoal. A smaller pod crosses the east.
+    const pod=[0,1,2].map(i=>{
+        const animal=figure(({place,box,ball})=>{
+            const skin=i?0x669fc6:0x285b92;
+            const oval=(color,x,y,z,a,b,c,ry=0)=>{
+                const shape=new T.SphereGeometry(1,12,8);shape.scale(a,b,c);
+                place(shape,color,x,y,z,0,ry);
+            };
+            oval(skin,0,0,0,1.06,.39,.45);
+            oval(0xe7fcff,.1,-.12,0,1,.31,.44);
+            oval(skin,-.94,.06,0,.48,.17,.18);
+            for(const side of [-1,1]){
+                oval(skin,-1.3,.19,side*.21,.33,.07,.16,-side*.76);
+                oval(skin,-.09,-.04,side*.42,.32,.064,.14,side*.73);
+                ball(0x152947,.68,.065,side*.32,.055);
+            }
+            if(i){
+                oval(skin,1.02,0,0,.36,.11,.11);
+                place(new T.ConeGeometry(.17,.36,6),skin,-.24,.44,0,0,0,.41);
+            }else for(let j=0;j<7;j++)ball(0xdcfdff,.26+.27*Math.cos(j),.42+j*.086,Math.sin(j)*.09,.05);
+        });
+        animal.scale.setScalar(i?.42:.77);scene.add(animal);return animal;
+    });
+    const wildlifePhase=Math.random()*6;
     let portrait=false,route=null,travelStart=0,seconds=0,dirty=true;
 
     function redraw(){dirty=true;}
@@ -418,6 +444,13 @@
                 points.rotation.x=.11*Math.sin(seconds+i);
             });
         }
+        pod.forEach((animal,i)=>{
+            const t=seconds*.68+wildlifePhase+i*.77;
+            const x=portrait?0:i?7.9:-8;
+            const z=portrait?(i?-3.1:3.5):-.52;
+            animal.position.set(x+Math.sin(t*.43+i)*1.42,-.29+.43*Math.sin(t),z+(i===2?.87:0));
+            animal.rotation.y=i?.23:-.3;animal.rotation.z=.29*Math.cos(t);
+        });
         birds.forEach((bird,i)=>{
             bird.position.set(Math.sin(seconds*.11+i*6.16)*6+(i<3?-3:3),3.28+Math.sin(seconds*1.8+i)*.21,-2+(i<3?0:5)+i*.32);
             bird.rotation.z=Math.sin(seconds*3+i)*.25;

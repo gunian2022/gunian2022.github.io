@@ -1,0 +1,43 @@
+ :root{--bio-leaf:#278473}
+.bio-head{padding:clamp(24px,4vw,65px);background:linear-gradient(90deg,#f5fbff 29%,#f0f7ffea 47%,transparent 78%),url(../images/sky/bay.webp) center/cover;border-radius:26px;color:#142444;border:1px solid var(--line)}
+.bio-head h1{margin:12px 0}
+.bio-head h1 span{color:#2161d2;font-family:Outfit}
+.bio-head h2{font-size:clamp(17px,2vw,23px)}
+.bio-head p{max-width:51%;margin:14px 0 23px}
+.bay-profile .bio-head .bay-actions>a:last-child{color:#174eab;font-weight:600}
+.bio-steps{display:flex;gap:10px;justify-content:space-around;flex-wrap:wrap;padding:18px 10px;border-bottom:1px solid var(--line);font-size:14px;font-weight:bold}
+.bay-profile section:not(:first-child){margin-top:45px}
+.bay-profile section:not(:first-child)>h2{margin-bottom:15px}
+.bio-grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.bio-grid article{padding:24px;border-radius:19px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:start}
+.bio-grid article .bay-kicker{color:var(--teal);letter-spacing:.03em}
+.bio-grid h3{margin:10px 0}
+.bio-grid p,.bio-work p,#tree p{font-size:14px;color:var(--muted);line-height:1.95}
+.bio-grid article>a{margin-top:auto;padding-top:14px;font-size:13px}
+.skill-tree{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-top:20px}
+#branches{position:relative;border-left:2px solid var(--line);padding-left:24px}
+#branches h3{font-size:15px;position:relative}
+#branches h3:before{content:"";position:absolute;left:-30px;top:7px;width:11px;height:11px;background:var(--bio-leaf);border-radius:50%;box-shadow:0 0 0 4px var(--tint)}
+#branches .bay-actions{margin:9px 0 18px;gap:6px}
+#branches button{font-size:13px;padding:7px 12px}
+#evidence{border-radius:17px;background:var(--tint);padding:24px}
+#evidence img{width:112px;float:right;border-radius:14px;margin:0 0 10px 12px}
+#evidence h3{font-size:23px;line-height:1.35;margin-bottom:10px}
+#evidence a{display:block;clear:both;font-size:14px;margin-top:10px;font-weight:bold}
+.bio-work{padding:0 0 10px 22px;border-left:2px solid var(--line);margin-bottom:15px}
+.bio-work div+div{margin-top:24px}
+.bio-work small{color:var(--teal)}
+.print-contact{display:none}
+@media(max-width:880px){.bio-grid{grid-template-columns:1fr 1fr}.bio-head p{max-width:65%}.skill-tree{grid-template-columns:1fr}}
+@media(max-width:620px){.bio-head{background-size:100% 100%,auto 100%;background-position:74% 50%;background-image:linear-gradient(80deg,#f4faff 3%,#f7fbffe8 51%,#f7fbff70),url(../images/sky/bay.webp)}.bio-head p{max-width:100%}.bio-grid{grid-template-columns:100%}.bio-steps{display:grid;grid-template-columns:1fr 1fr}.bio-steps a{font-size:13px}.bio-grid article{padding:17px}}
+@page{size:A4;margin:14mm}
+@media print{
+ .bay-profile{background:white!important;color:black!important;--ink:black;--muted:#222;--blue:#173955;--teal:#184052;--line:#ddd;font:10pt/1.5 system-ui}
+ .bay-profile :is(.site-nav,.island-sign,footer,.sky-skip,.bay-actions,.bio-steps,.bay-btn,#tree,.bio-grid article>a,.pocket-cat,.bi-toast,.bi-flight){display:none!important}
+ .bay-profile main{width:100%!important;margin:0!important}
+ .bio-head{padding:0;background:none;border:none}.bio-head p{max-width:100%;margin:5px auto}.bio-head h1{font-size:22pt;margin:5px auto}
+ .print-contact{display:block}.bay-profile section:not(:first-child){margin:15px 0 0}.bio-grid{grid-template-columns:1fr 1fr;gap:6px}
+ .bio-grid article,.bio-work div{padding:5px;break-inside:avoid}.bio-grid h3,.bio-work div+div{margin:2px 0}
+ .bio-work{padding-left:8px}.bio-grid p,.bio-work p{font-size:9pt;line-height:1.5}.bio-grid article .bay-kicker{font-size:8pt}
+ .bay-profile section h2{font-size:13pt;margin:0!important}
+}

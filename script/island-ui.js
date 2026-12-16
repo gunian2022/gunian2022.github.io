@@ -34,7 +34,7 @@
         local('awards',JSON.stringify([...stamps]));
         tell('获得印章  ·  '+awards[key]);
     }
-    window.Bayson = { earn, tell, local };
+    window.Bayson = { earn, tell, local, makeDialog };
     function makeDialog(id, title, html) {
         const el=document.createElement('dialog');
         el.id=id;
@@ -96,7 +96,7 @@
         skills:['技术栈','index.html#skills'],blog:['知识手册','pages/AI.html'],tools:['开发工具','pages/tool.html'],
         contact:['联系我','index.html#contact'],journey:['成长地图','index.html#journey'],now:['此刻','pages/now.html'],
         islands:['知识群岛','pages/islands.html'],house:['内容小屋','pages/semantic-space.html'],
-        passport:['旅行护照'],pixel:['切换像素模式'],clear:['清空屏幕'],exit:['关闭终端']
+        room:['3D 工作室','pages/room.html'],read:['技术专栏','pages/journal.html'],map:['知识图谱','pages/journal.html#map'],cases:['项目模拟','pages/cases.html'],profile:['快速了解我','pages/profile.html'],passport:['旅行护照'],pixel:['切换像素模式'],clear:['清空屏幕'],exit:['关闭终端']
     };
     let cursor=0,draft='';
     const commandHistory=[];
@@ -165,7 +165,7 @@
     const logo=$('.nav-logo');
     let clicks=0,last=0;
     function fly(lap) {
-        if(reduced.matches||!logo)return;
+        if(reduced.matches||!logo||(!lap && local('motion')==='off'))return;
         const jet=document.createElement('img');
         jet.src=new URL('images/sky/plane.svg',root);
         jet.alt='';jet.className='bi-flight';document.body.append(jet);

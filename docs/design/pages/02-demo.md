@@ -8,6 +8,7 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 场景交互 | css/life.css、script/life.js，本地保存偏好和橘猫状态 |
 | 群岛交互 | css/island-ui.css、script/island-ui.js、images/sky/mark.svg |
 | 页面文件 | [`pages/demo.html`](../../../pages/demo.html) |
 | 线上路径 | `/pages/demo.html` |
@@ -46,6 +47,7 @@
 
 ## 4. 布局
 
+- 桌面探索菜单双列，窄屏在折叠导航内显示。签名条人物打开橘猫面板。
 - 页脚前的签名条采用可换行横排。探索菜单包含知识群岛和此刻，关于我菜单包含成长地图。
 - `.shelf-copy` 与 `.shelf-art` 同处封面，右侧 SVG 为装饰。760px 以下正文限宽，标题与操作保留。
 
@@ -66,6 +68,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 场景 | --apricot、--sky-deep | #ec9141、#102a56 |
 | 终端与提示 | --bi-code、--bi-mint、--bi-blue | #0a1930、#72edca、#2966ed |
 | 页面底色 | `--paper` | `#f7f9fd` |
 | 卡片 / 画廊表面 | `--card` | `#ffffff` |
@@ -101,6 +104,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 页面转场 | 主站内跳转 | 镜头、翻页、开幕或工具旋转，尊重系统与本地偏好 |
 | 签名和纸飞机 | 签名进入视口、站内跳转 | 描边后停留，减少动态效果时直接显示 |
 | 展区入场 | 滚动进入视口 | `.reveal` 上移 + 淡入 |
 | 画廊切换 | 缩略图 / 前后按钮 / 键盘 / 左右滑动 | 截图切换带淡入与位移 |
@@ -112,6 +116,7 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 小岛偏好与橘猫 | #seasons、#catDialog、.pocket-cat | 调整季节与动效，记录上次访问、投喂、服饰和亲密度 |
 | 签名条 | .island-sign、.island-pal | 休息人物与橘猫，点击可获得印章 |
 | 旅行护照 | #journal、passport() | 收集九枚印章，提供手机操作入口 |
 | 终端 | #baysonTerminal、#termCommand | 本地固定命令、历史和补全 |
@@ -134,6 +139,10 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 放映室 | 交互模拟 ↗ | .show-links a | 跳转 | cases.html |
+| 导航 | 快速了解我、3D 工作室、项目模拟器、技术专栏、知识图谱 | .nav-group a | 公开页面跳转 | profile.html、room.html、cases.html、journal.html、journal.html#map |
+| 偏好 | 小岛偏好 | #journal .journal-actions | 打开 | #seasons |
+| 橘猫 | 喂小鱼、摸摸头、换装 | #catDialog | 更新本地状态 | 达到三次互动后可去小游戏 |
 | 探索 | 知识群岛、此刻 · Now | .nav-group | 跳转 | islands.html、now.html |
 | 人物 | 摸摸旁边的猫 | .island-pal | 互动 | 本页 |
 | 签名操作 | 旅行护照、>_ 终端 | .island-sign button | 打开对话框 | #journal、#baysonTerminal |
@@ -153,6 +162,7 @@
 
 ## 8. 交互与状态
 
+- 站内搜索可按标题打开五篇手记。旅行护照内可调整季节、节日和转场偏好。
 - 在非输入区域键入 bayson 打开终端。help 查看命令，Tab 补全，上下键回看历史，Esc 关闭。↑↑↓↓←→←→BA 切换像素模式。印章存入 bayson.awards。
 - 公共页头支持键盘菜单、Ctrl / Cmd + K 检索以及明暗切换。主题保存在 bayson.theme，跨页检索按需读取同源公开页面。
 
@@ -166,6 +176,7 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≥901px | 探索菜单分两列，限制高度 |
 | ≤550px、520px、360px | 依次收紧签名、按钮、人物宽度 |
 | 1060px / 900px / 760px / 355px | 主容器变为 94%、导航收为菜单、主容器变为 90%、压缩导航间距 |
 | `max-width: 980px` | 首屏改为 1.15fr / 1fr，索引间距收紧 |
@@ -178,6 +189,8 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 技术专栏标题 | script/sky.js 的 stories，和 script/journal.js 同步 |
+| 季节与橘猫 | script/life.js 中的 season、draw、meet 与 care |
 | 签名、角色、印章与命令 | script/island-ui.js 的 strip、mascot、awards 与 commands |
 | 首屏标题 / 说明 | `.showcase-hero .hero-copy` |
 | 分类导航数量 | `.project-nav a` 内的数字 |
@@ -189,7 +202,8 @@
 
 ## 11. 修改须知
 
-- 签名、终端和护照在五个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
+- 偏好键沿用 bayson. 前缀，不写入远端。交互保留键盘操作及减少动态效果。
+- 签名、终端和护照在九个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
 - 公共样式和脚本见 css/sky.css、script/sky.js。修改页头时同步首页和其他两个公开内页。
 
 - **关联文件**：`css/demo.css`、`script/demo.js`。

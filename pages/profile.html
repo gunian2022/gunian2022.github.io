@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快速了解我 · Bayson Island</title>
+<meta name="description" content="用三个阶段浏览项目、技能和经历，打印个人简历。">
+<link rel="icon" href="../images/sky/mark.svg">
+<link rel="stylesheet" href="../css/sky.css">
+<link rel="stylesheet" href="../css/island-ui.css">
+<link rel="stylesheet" href="../css/life.css">
+<link rel="stylesheet" href="../css/profile.css">
+<script defer src="../script/sky.js"></script>
+<script defer src="../script/island-ui.js"></script>
+<script defer src="../script/life.js"></script>
+
+<script defer src="../script/profile.js"></script>
+</head>
+<body class="sky-inner bay-page bay-profile">
+<a class="sky-skip" href="#main">跳到主要内容</a>
+<header id="siteNav" class="site-nav">
+    <nav class="sky-wrap" aria-label="主导航">
+        <a class="nav-logo" href="../index.html#top" aria-label="bayson · 陈柏贤，返回首页"><img src="../images/sky/mark.svg" width="38" height="38" alt="">bayson<span>.</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="../index.html#top">首页</a>
+            <a href="../index.html#projects">项目作品</a>
+            <a href="../index.html#practice">实践笔记</a>
+            <a href="../index.html#experience">工作经历</a>
+            <details class="nav-group">
+                <summary>关于我<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="profile.html">快速了解我</a><a href="../index.html#about">个人简介</a><a href="../index.html#skills">技术栈</a><a href="../index.html#journey">成长地图</a><a href="../index.html#education">教育背景</a><a href="../index.html#awards">奖项荣誉</a><a href="../index.html#school">校园经历</a><a href="../index.html#contact">联系我</a></div>
+            </details>
+            <details class="nav-group">
+                <summary>探索<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="room.html">3D 工作室</a><a href="cases.html">项目模拟器</a><a href="journal.html">技术专栏</a><a href="journal.html#map">知识图谱</a><a href="demo.html">项目演示</a><a href="AI.html">小技能 · 知识手册</a><a href="tool.html">小工具 · 工具箱</a><a href="semantic-space.html">内容小屋</a><a href="islands.html">知识群岛</a><a href="now.html">此刻 · Now</a></div>
+            </details>
+        </div>
+        <div class="nav-actions">
+            <button id="openSearch" aria-label="搜索本站" aria-haspopup="dialog" title="搜索本站 (Ctrl K)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg></button>
+            <button id="themeSwitch" aria-label="切换至深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+            <a href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开 GitHub 个人主页"><svg class="ic" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="展开菜单"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+    </nav>
+</header>
+<dialog id="siteSearch" aria-label="搜索本站">
+    <div class="search-bar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" placeholder="搜索项目、笔记、工具…" aria-label="搜索本站" autofocus><button type="button" aria-label="关闭搜索">Esc</button></div>
+    <div id="searchStatus" role="status"></div>
+    <div id="searchHits"></div>
+</dialog>
+<main class="sky-wrap" id="main">
+<section class="bio-head" id="intro"><div class="bay-kicker">BAYSON　/　SHENZHEN</div>
+<h1>陈柏贤 <span>· bayson</span></h1>
+<h2>全栈开发工程师 · AI 应用开发</h2>
+<p>我是陈柏贤，广州商学院软件工程专业本科毕业，现居深圳。具备跨境电商 ERP、AI 自动化，以及金融与医疗服务项目经验。</p>
+<div class="bay-actions"><button class="bay-btn strong" id="resume">打印 / 保存简历</button><a class="bay-btn" href="https://github.com/gunian2022">GitHub ↗</a><a href="../index.html#contact">联系我 ↗</a></div>
+<div class="print-contact">github.com/gunian2022　·　gunian2022.github.io</div></section>
+<nav class="bio-steps"><a href="#intro">30 秒　个人背景</a><a href="#workSamples">2 分钟　核心项目</a><a href="#tree">3 分钟　工程能力</a><a href="#roles">工作经历 ↓</a></nav>
+<section id="workSamples"><h2>项目速览</h2><div class="bio-grid"><article><div class="bay-kicker">01 / TypeScript Node.js React 18 MySQL Express</div><h3><a href="../index.html#projErp">境外电商 SaaS 系统 ↗</a></h3><p>接手一套没有源码、没有文档的跨境 ERP：先还原业务规则，再重建系统，最后把每月的手工核算做成一键完成。</p><a href="cases.html#projErp">操作演示 ↗</a></article>
+<article><div class="bay-kicker">02 / Python Node.js AI API 自动化</div><h3><a href="../index.html#projVideo">AI 视频生成系统 ↗</a></h3><p>面向公司内部的AI视频生成系统，通过批处理调度与多AI厂商接入实现自动化。</p><a href="cases.html#projVideo">操作演示 ↗</a></article>
+<article><div class="bay-kicker">03 / React Python Agent Foundry 多端部署</div><h3><a href="../index.html#projGuimi">闺蜜机智能应用 ↗</a></h3><p>面向硬件终端的AI智能体应用，支持语音交互与智能家居控制，部署于Web/Android/iOS三端。</p><a href="cases.html#projGuimi">操作演示 ↗</a></article>
+<article><div class="bay-kicker">04 / Golang React Agent Foundry 知识工程</div><h3><a href="../index.html#projBattery">电池可行性分析智能体 ↗</a></h3><p>面向材料行业的AI决策智能体，将电池领域专家经验转化为可执行的分析决策链路。</p><a href="cases.html#projBattery">操作演示 ↗</a></article>
+<article><div class="bay-kicker">05 / React Python Agent Foundry 文档解析</div><h3><a href="../index.html#projAssistant">AI 应用助手 ↗</a></h3><p>面向企业用户的AI智能助手，提供多轮对话、文档解析与任务自动化处理能力。</p><a href="cases.html#projAssistant">操作演示 ↗</a></article>
+<article><div class="bay-kicker">06 / Node.js Python FastAPI Playwright Vue 3 Tauri</div><h3><a href="../index.html#projAutoListing">商品自动化上架系统 ↗</a></h3><p>TikTok Shop 商品发布自动化引擎，覆盖商品采集、SPU管理、定价与自动化上架全链路，多平台发布统一适配。</p><a href="cases.html#projAutoListing">操作演示 ↗</a></article>
+<article><div class="bay-kicker">07 / Flutter / Dart Vue / Angular React H5 uni-app Spring Boot MySQL / Redis</div><h3><a href="../index.html#projInsurance">中介业务管理平台 ↗</a></h3><p>服务保险中介运营、销售与客户协作的大型业务平台，覆盖客户与保单管理、预约核保、渠道、佣金和财务，贯通 App、微信生态与 H5。</p><a href="cases.html#projInsurance">操作演示 ↗</a></article>
+</div></section>
+<section id="tree"><h2>技能树</h2><p>选择一项技术，查看它解决的问题与对应的工程记录。</p>
+<div class="skill-tree bay-panel"><div id="branches"></div><div id="evidence" aria-live="polite"></div></div></section>
+<section id="roles"><h2>近期经历</h2><div class="bio-work"><div><h3>云敖信息技术（深圳）有限公司</h3><small>2026.09~2026.11　企业服务项目研发</small><p>参与金融与医疗服务项目，覆盖需求梳理、前后端研发、Flutter 三端适配、小程序及公众号对接。承担 eSign Global 电子签署集成与异常状态处理，完善多附件及本机草稿保存恢复，并配合交互原型、回归验证和迭代维护。</p></div>
+<div><h3>深圳拓嘉达电子商贸有限公司</h3><small>2026.05~2026.08　全栈开发工程师</small><p>一个人负责跨境 ERP 的全栈开发与迭代，对接 Amazon（亚马逊）、TikTok Shop、Shopee，以及领星、聚水潭、妙手等 SaaS 系统；串联财务核算与商品上架，减少跨系统重复操作。</p></div>
+<div><h3>广州智用开物人工智能科技有限公司</h3><small>2025.06 - 2026.05　AI应用开发工程师</small><p>参与 Agent Foundry 智能体平台开发，构建 AI 应用，并将产品交付到 Web、Android 与 iOS。</p></div>
+</div>
+<a class="bay-btn" href="../index.html#experience">查看完整工作与实习经历 ↗</a> <a class="bay-btn" href="../index.html#education">教育与荣誉 ↗</a></section>
+</main>
+<footer class="sky-wrap"><span>© 2026 Bayson Island</span><a href="../index.html">返回首页 ↗</a></footer>
+</body>
+</html>

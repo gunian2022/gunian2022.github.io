@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目模拟器 · Bayson Island</title>
+<meta name="description" content="尝试 bayson 的七个工程项目，在浏览器里用演示数据走完业务流程。">
+<link rel="icon" href="../images/sky/mark.svg">
+<link rel="stylesheet" href="../css/sky.css">
+<link rel="stylesheet" href="../css/island-ui.css">
+<link rel="stylesheet" href="../css/life.css">
+<link rel="stylesheet" href="../css/cases.css">
+<script defer src="../script/sky.js"></script>
+<script defer src="../script/island-ui.js"></script>
+<script defer src="../script/life.js"></script>
+
+<script defer src="../script/cases.js"></script>
+</head>
+<body class="sky-inner bay-page bay-cases">
+<a class="sky-skip" href="#main">跳到主要内容</a>
+<header id="siteNav" class="site-nav">
+    <nav class="sky-wrap" aria-label="主导航">
+        <a class="nav-logo" href="../index.html#top" aria-label="bayson · 陈柏贤，返回首页"><img src="../images/sky/mark.svg" width="38" height="38" alt="">bayson<span>.</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="../index.html#top">首页</a>
+            <a href="../index.html#projects">项目作品</a>
+            <a href="../index.html#practice">实践笔记</a>
+            <a href="../index.html#experience">工作经历</a>
+            <details class="nav-group">
+                <summary>关于我<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="profile.html">快速了解我</a><a href="../index.html#about">个人简介</a><a href="../index.html#skills">技术栈</a><a href="../index.html#journey">成长地图</a><a href="../index.html#education">教育背景</a><a href="../index.html#awards">奖项荣誉</a><a href="../index.html#school">校园经历</a><a href="../index.html#contact">联系我</a></div>
+            </details>
+            <details class="nav-group">
+                <summary>探索<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="room.html">3D 工作室</a><a href="cases.html">项目模拟器</a><a href="journal.html">技术专栏</a><a href="journal.html#map">知识图谱</a><a href="demo.html">项目演示</a><a href="AI.html">小技能 · 知识手册</a><a href="tool.html">小工具 · 工具箱</a><a href="semantic-space.html">内容小屋</a><a href="islands.html">知识群岛</a><a href="now.html">此刻 · Now</a></div>
+            </details>
+        </div>
+        <div class="nav-actions">
+            <button id="openSearch" aria-label="搜索本站" aria-haspopup="dialog" title="搜索本站 (Ctrl K)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg></button>
+            <button id="themeSwitch" aria-label="切换至深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+            <a href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开 GitHub 个人主页"><svg class="ic" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="展开菜单"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+    </nav>
+</header>
+<dialog id="siteSearch" aria-label="搜索本站">
+    <div class="search-bar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" placeholder="搜索项目、笔记、工具…" aria-label="搜索本站" autofocus><button type="button" aria-label="关闭搜索">Esc</button></div>
+    <div id="searchStatus" role="status"></div>
+    <div id="searchHits"></div>
+</dialog>
+<main class="sky-wrap" id="main">
+
+<div class="case-lead"><div><p class="bay-kicker">INTERACTIVE CASES　/　01 — 07</p><h1>工程现场</h1></div><p>选择一个项目，试着改变它的输入。<br>均为本地交互模拟，使用虚构的演示数据。</p></div>
+<div class="lab-board"><nav id="labTabs" aria-label="切换项目"></nav>
+<div class="lab-detail">
+<div class="lab-header"><div><small id="labKey"></small><h2 id="labName"></h2></div><a id="labOrigin">查看案例 ↗</a></div>
+<div id="labFlow"></div>
+<div id="bench"></div>
+<div class="lab-base"><span id="labState" role="status">等待操作</span><button id="labReset">重置示例</button></div>
+</div></div>
+
+</main>
+<footer class="sky-wrap"><span>© 2026 Bayson Island</span><a href="../index.html">返回首页 ↗</a></footer>
+</body>
+</html>

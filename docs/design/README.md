@@ -26,27 +26,31 @@ docs/
 
 | # | 页面文档 | 页面文件 | 线上路径 | 一句话定位 |
 | --- | --- | --- | --- | --- |
-| 01 | [首页](pages/01-home.md) | `index.html` | `/` | 深圳湾五时段、七个项目流程、六站成长地图及互动彩蛋，保留头像三连击和原经历 |
-| 02 | [项目演示](pages/02-demo.md) | `pages/demo.html` | `/pages/demo.html` | 放映室接入群岛和近况导航、旅行护照、终端及休息人物签名 |
-| 03 | [小工具](pages/03-tool.md) | `pages/tool.html` | `/pages/tool.html` | 工具箱增加群岛和近况入口、旅行护照、终端及编程人物签名 |
-| 04 | [小技能 · 知识手册](pages/04-ai-knowledge.md) | `pages/AI.html` | `/pages/AI.html` | 手册增加群岛和近况入口、旅行护照、终端及阅读人物签名 |
+| 01 | [首页](pages/01-home.md) | `index.html` | `/` | 加入四季、节日、橘猫养成、快速了解我和模拟器入口，保持工作经历与头像彩蛋 |
+| 02 | [项目演示](pages/02-demo.md) | `pages/demo.html` | `/pages/demo.html` | 放映室增加交互模拟器、专栏导航和开幕转场 |
+| 03 | [小工具](pages/03-tool.md) | `pages/tool.html` | `/pages/tool.html` | 工具箱接入新版探索导航、搜索、橘猫和转场 |
+| 04 | [小技能 · 知识手册](pages/04-ai-knowledge.md) | `pages/AI.html` | `/pages/AI.html` | 增加图谱入口、阅读陪伴、翻页转场和文章检索 |
 | 05 | [高性价比人生指南](pages/05-life-guide.md) | `pages/life-guide.html` | `/pages/life-guide.html` | 山林插图阅读器，支持字号调节、桌面专注阅读和在当前结果中随机阅读 |
 | 06 | [工作经验库](pages/06-work.md) | `pages/work.html` | `/pages/work.html` | 工作台改为侧栏和经验卡，保留两篇原文及复制功能 |
 | 07 | [问题排查库](pages/07-troubleshooting.md) | `pages/troubleshooting.html` | `/pages/troubleshooting.html` | 蓝色排查工作台，保留筛选、收藏与排查步骤 |
 | 08 | [开发文档模板台](pages/08-doc-templates.md) | `pages/doc-templates.html` | `/pages/doc-templates.html` | 琥珀色模板工作台，增加模板区直达链接 |
 | 09 | [命令与代码片段](pages/09-snippets.md) | `pages/snippets.html` | `/pages/snippets.html` | 淡紫色命令工作台，保留参数预览、导入和导出 |
-| 10 | [前端设计规范库](pages/10-frontend-style.md) | `pages/frontend-style.html` | `/pages/frontend-style.html` | 规范库首屏可直达设计工作台，更新系统规范实景缩略图 |
+| 10 | [前端设计规范库](pages/10-frontend-style.md) | `pages/frontend-style.html` | `/pages/frontend-style.html` | 更新设计工作台 2.0 入口与实景封面 |
 | 11 | [金融类](pages/11-frontend-finance.md) | `pages/frontend-finance.html` | `/pages/frontend-finance.html` | 墨绿与金色金融材质室，五套皮肤与账户、票据两种组件 |
-| 12 | [系统级规范](pages/12-frontend-spec.md) | `pages/frontend-spec.html` | `/pages/frontend-spec.html` | 新增主题、组件和动效工作台，支持设备预览、对比、源码下载与提示词 |
+| 12 | [系统级规范](pages/12-frontend-spec.md) | `pages/frontend-spec.html` | `/pages/frontend-spec.html` | 设计工作台新增六套风格、排版与曲线、拖放布局、检查、收藏和 JSON 令牌 |
 | 13 | [ERP 进销存](pages/13-frontend-erp.md) | `pages/frontend-ERP.html` | `/pages/frontend-ERP.html` | 采购台增加采购趋势线与库存矩阵分色，支持 Ctrl + K 模块跳转和地址栏历史 |
 | 14 | [CRM 销售](pages/14-frontend-crm.md) | `pages/frontend-CRM.html` | `/pages/frontend-CRM.html` | 销售空间按商机阶段分色，显示商机总额与推进操作，支持 Ctrl + K 模块跳转和地址栏历史 |
 | 15 | [SOP 流程](pages/15-frontend-sop.md) | `pages/frontend-SOP.html` | `/pages/frontend-SOP.html` | 流程手册采用纸张分栏并突出清单完成状态，支持 Ctrl + K 模块跳转和地址栏历史 |
 | 16 | [BI 经营分析](pages/16-frontend-bi.md) | `pages/frontend-BI.html` | `/pages/frontend-BI.html` | 经营观测台使用深蓝画布、趋势图和渠道环图，支持 Ctrl + K 模块跳转和地址栏历史 |
 | 17 | [HR / OA 审批](pages/17-frontend-oa.md) | `pages/frontend-OA.html` | `/pages/frontend-OA.html` | 审批收件箱突出当前申请、金额与审批进度，支持 Ctrl + K 模块跳转和地址栏历史 |
 | 18 | [财务 / 费控](pages/18-frontend-fin.md) | `pages/frontend-FIN.html` | `/pages/frontend-FIN.html` | 资金账簿采用墨绿余额栏和纸面凭证，分栏显示借贷信息，支持 Ctrl + K 模块跳转和地址栏历史 |
-| 19 | [内容小屋](pages/19-semantic-space.md) | `pages/semantic-space.html` | `/pages/semantic-space.html` | 小屋顶栏增加知识群岛入口，原有拆解与检索继续可用 |
-| 20 | [知识群岛](pages/20-islands.md) | `pages/islands.html` | `/pages/islands.html` | 六座 Three.js 小岛支持航行、夜航、隐藏坐标和无 WebGL 的简易航线图 |
-| 21 | [此刻 · Now](pages/21-now.md) | `pages/now.html` | `/pages/now.html` | 近况、年度目标与更新日志，可编辑本机副本和导出公开数据 |
+| 19 | [内容小屋](pages/19-semantic-space.md) | `pages/semantic-space.html` | `/pages/semantic-space.html` | 小屋接入镜头转场，页脚可打开知识图谱 |
+| 20 | [知识群岛](pages/20-islands.md) | `pages/islands.html` | `/pages/islands.html` | 增加海洋动物、航海志、纪念品、明信片与时光邮局 |
+| 21 | [此刻 · Now](pages/21-now.md) | `pages/now.html` | `/pages/now.html` | 近况页同步新导航与文章搜索，支持橘猫阅读陪伴 |
+| 22 | [海湾工作室](pages/22-room.md) | `pages/room.html` | `/pages/room.html` | 在三维房间里探索九个物件，切换昼夜、旋转视角和玩接信游戏 |
+| 23 | [项目模拟器](pages/23-cases.md) | `pages/cases.html` | `/pages/cases.html` | 七个本机业务演示，支持调参、自动分步执行、手动切换角色及回到案例 |
+| 24 | [快速了解我](pages/24-profile.md) | `pages/profile.html` | `/pages/profile.html` | 简历速览、工程技能树、七个案例和打印版 |
+| 25 | [技术专栏](pages/25-journal.md) | `pages/journal.html` | `/pages/journal.html` | 五篇工程手记、阅读进度和关联 47 份内容的可交互知识图谱 |
 
 ## 3. 页面文档统一格式
 
@@ -68,9 +72,11 @@ docs/
 
 ## 4. 全局设计语言
 
-公开页面以深圳湾为主题。首页、项目演示、知识手册、小工具和此刻共用导航、搜索、纸飞机标志及明暗主题，内容小屋与其他专用页面保留各自的界面。
+公开页面以深圳湾为主题。首页、项目演示、知识手册、小工具、此刻、海湾工作室、项目模拟器、快速了解我和技术专栏共用导航、搜索、纸飞机标志及明暗主题，内容小屋与其他专用页面保留各自的界面。
 
-Bayson Island 的五个主导航页与知识群岛共用 `css/island-ui.css` 和 `script/island-ui.js`。签名条提供旅行护照和本地命令行。首页另有 `script/shore.js` 和 `script/stories.js`，群岛使用本地 Three.js。主题、印章、愿望、近况副本及到访记录只保存在当前浏览器。
+Bayson Island 的九个主导航页与知识群岛共用 `css/island-ui.css` 和 `script/island-ui.js`。签名条提供旅行护照和本地命令行。首页另有 `script/shore.js` 和 `script/stories.js`，群岛使用本地 Three.js。主题、印章、愿望、近况副本及到访记录只保存在当前浏览器。
+
+场景、节日、阅读陪伴及转场共用 `css/life.css` 与 `script/life.js`。旅行偏好、设计方案、阅读位置、信件和航海收藏均使用当前浏览器存储。新页面和数据文件均可直接随站点发布。
 
 ### 4.1 主站色板（`css/sky.css`）
 
@@ -84,7 +90,7 @@ Bayson Island 的五个主导航页与知识群岛共用 `css/island-ui.css` 和
 | 夜间正文、辅助 | html.night | #eef5ff、#aec0dd |
 | 夜间主色、辅色 | html.night | #8ebaff、#6cdbd4 |
 
-容器最大宽度 1160px。导航高 78px，900px 及以下使用 68px 移动菜单。Outfit 用于品牌，首页另有 Caveat 手写体与 Noto Sans SC 标题子集，字体和许可均在 `fonts/`。五页的导航 HTML 保持同步，公共逻辑见 `script/sky.js`。站内搜索仅按需读取公开内容，主题偏好键为 `bayson.theme`。
+容器最大宽度 1160px。导航高 78px，900px 及以下使用 68px 移动菜单。Outfit 用于品牌，首页另有 Caveat 手写体与 Noto Sans SC 标题子集，字体和许可均在 `fonts/`。九页的导航 HTML 保持同步，公共逻辑见 `script/sky.js`。站内搜索仅按需读取公开内容，主题偏好键为 `bayson.theme`。
 
 ### 4.2 工具页材质
 

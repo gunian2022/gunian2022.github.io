@@ -118,7 +118,7 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
-| 工作台 | 打开设计工作台 ↗ | .hub-shortcuts a | 锚点直达 | frontend-spec.html#playground |
+| 工作台 | 设计工作台 2.0 ↗ | .hub-shortcuts a | 锚点直达 | frontend-spec.html#playground |
 | 示例目录 | 列表视图 / 网格视图 | `.layout-switch` | 改变卡片布局，保留检索条件 | 本页 |
 | 密码门 | 进入 | `#gateBtn` | 校验密码 | 本页 |
 | 返回首页 | ← 返回首页 | `.hub-back` | 跳转 | `../index.html` |
@@ -161,6 +161,7 @@
 
 ## 11. 修改须知
 
+- 缩略图为 2.0 版本页面实景，保留原有 #playground 入口。
 - 工作台锚点与系统级规范页同步。
 - **关联文件**：`pages/css/frontend-hub.css`、`pages/js/frontend-hub.js`、`pages/js/frontend-library.js`。
 - **一页一色**：新类目必须指定 `--c`，且与目标页面主色一致；不要复用相邻色导致识别困难。

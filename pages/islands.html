@@ -9,6 +9,9 @@
 <script defer src="../js/vendor/three/three.min.js"></script>
 <script defer src="../script/island-ui.js"></script>
 <script defer src="../js/voyage.js"></script>
+<script defer src="../js/logbook.js"></script>
+<link rel="stylesheet" href="../css/life.css">
+<script defer src="../script/life.js"></script>
 </head>
 <body class="voyage">
 <main class="ocean" id="ocean">
@@ -16,20 +19,22 @@
  <div id="ports" aria-label="停靠位置"></div>
  <header class="map-tools">
    <a class="nav-logo" href="../index.html" aria-label="返回首页"><img width="33" height="33" src="../images/sky/mark.svg" alt="">bayson<span>.</span></a>
-   <div><button id="weather" aria-label="切换昼夜" aria-pressed="false">夜航</button><button id="soundless" aria-pressed="false">暂停动画</button><button id="routes" aria-controls="atlas">航线表</button></div>
+   <div><button id="weather" aria-label="切换昼夜" aria-pressed="false">夜航</button><button id="soundless" aria-pressed="false">暂停动画</button><button id="logbook">航海志</button><button id="routes" aria-controls="atlas">航线表</button></div>
  </header>
  <div class="map-title"><p>BAYSON ISLAND</p><h1>知识群岛</h1><span id="counter">轻点小岛，乘船探索</span></div>
+ <button type="button" class="sea-find" id="bottle" aria-label="捡起漂流瓶"><svg viewBox="0 0 36 42" aria-hidden="true"><g transform="rotate(25 18 21)"><path fill="#955327" d="M14 1h8v9h-8z"/><path fill="#94f3e2" stroke="#156b85" stroke-width="1.6" d="M13 7h10v7q7 3 7 9v13q0 4-4 4H10q-4 0-4-4V23q0-6 7-9Z"/><path fill="#fff6d6" d="M11 21h13v15H11z"/><path stroke="#ff9675" stroke-width="4" d="M11 28h14"/></g></svg></button>
+ <button type="button" class="sea-find" id="treasure" aria-label="开启宝箱" hidden><svg viewBox="0 0 46 40" aria-hidden="true"><rect x="3" y="6" rx="7" width="40" height="31" fill="#ad5127" stroke="#723116" stroke-width="2"/><path stroke="#ffc642" stroke-width="5" d="M10 6v31M36 6v31M3 19h40"/><rect x="19" y="16" width="8" height="11" fill="#ffefa6"/></svg></button>
  <div class="wind" aria-hidden="true">N<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="22"/><path d="M25 5 34 36 25 30 16 36Z"/></svg></div>
  <section class="port-panel" aria-live="polite">
    <span class="port-id" id="portNo"></span>
    <div><small id="state"></small><h2 id="portName">内容小屋</h2><p id="portDesc"></p></div>
-   <a id="disembark" href="semantic-space.html">上岛 ↗</a>
+   <button type="button" id="post" hidden>邮局</button><a id="disembark" href="semantic-space.html">上岛 ↗</a>
  </section>
 </main>
 <dialog class="bi-dialog" id="atlas" aria-label="航线表">
 <header><strong>航线表</strong><button type="button" aria-label="关闭">×</button></header>
 <div class="journal-inner"><p>点岛名或建筑即可启航，抵达后选择「上岛」。也可以直接通过右侧箭头打开目的地。</p><nav id="locations"></nav><small id="atlasHint">到访六座岛屿后，海图会多出一个秘密坐标。</small></div>
 </dialog>
-<footer><a href="../index.html">← 返回首页</a><a href="semantic-space.html">拆解小屋 ↗</a></footer>
+<footer><a href="../index.html">← 返回首页</a><a href="semantic-space.html">拆解小屋 ↗</a><a href="room.html">3D 工作室 ↗</a></footer>
 <noscript><p>请启用 JavaScript 查看群岛，也可以<a href="../index.html">回到首页</a>。</p></noscript>
 </body></html>

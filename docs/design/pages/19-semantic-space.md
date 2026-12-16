@@ -8,6 +8,7 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 转场 | css/life.css、script/life.js |
 | 页面文件 | [`pages/semantic-space.html`](../../../pages/semantic-space.html) |
 | 线上路径 | `/pages/semantic-space.html` |
 | 页面类型 | 可视化 / 数据实验（Three.js + 离线向量数据） |
@@ -44,7 +45,7 @@
 | 8 | 片段详情 | `.ss-detail` `#ssDetail` | 选中后替换召回列表：主题、标题、相似度、字数 / token、原文、原文链接 | 第 115–130 行 |
 | 9 | 部件详情 | `.ss-part` `#ssPart` | 部件编号、名称、形态、描述、参数表、所属片段、原文链接 | 第 132–144 行 |
 | 10 | 上下文装配 | `.ss-context` | 窗口预算滑块、8 条槽位、溢出划掉、合计说明 | 第 148–162 行 |
-| 11 | 页脚 | `.ss-foot` | 版权与「继续看项目案例」 | 第 164–167 行 |
+| 11 | 页脚 | `.ss-foot` | Bayson Island 版权、继续看项目案例与知识图谱 | 第 164–167 行 |
 
 ## 4. 布局
 
@@ -108,6 +109,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 相机过渡 | 主站内进入 | 场景拉近，遵守动效设置 |
 | 拆解补间 | 点房子 / 工具条 | 每帧 `explode += (target - explode) × (1 - e^(-dt×6.4))`，`prefers-reduced-motion` 下瞬时 |
 | 机械件运转 | 拆解 > 0.35 时 | 齿轮啮合、滚筒转、悬浮环自转、货箱滑动；因此拆解态逐帧渲染 |
 | 相机阻尼 | 拖拽 / 滚轮 / 键盘 | `lerp 0.16`，`prefers-reduced-motion` 下改为瞬时 |
@@ -149,6 +151,7 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 页脚 | 打开知识图谱 ↗ | .ss-foot a | 打开图谱 | journal.html#map |
 | 航行 | 知识群岛 ↗ | .ss-arch | 打开群岛 | islands.html |
 | 舞台设置 | 视角、昼夜、操作指南 | `#ssView、#ssLight、#ssHelp` | 切换相机、光照或展开帮助 | 本页 |
 | 返回首页 | ↖ 返回首页 | `.ss-back` | 跳转 | `../index.html` |
@@ -205,6 +208,7 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 图谱入口 | pages/semantic-space.html 的页脚 |
 | 群岛入口 | pages/semantic-space.html 的 .ss-arch |
 | 语料范围（多收哪些页） | `script/build-semantic-space.py` 的 `parse_cards()` / `parse_projects()`，保留 article 起始标签的 class、id 属性及顺序 |
 | 切块粒度（片段多少） | 同文件 `chunk_doc()` 的 `min_len / target / hard_max` |
@@ -221,6 +225,7 @@
 
 ## 11. 修改须知
 
+- 图谱与小屋共用语料。保留片段文档编号。
 - **关联文件**：`pages/semantic-space.html`、`css/semantic-space.css`、`js/semantic-space.js`、`js/semantic-engine.js`、`js/vendor/three/three.min.js`、`data/semantic-space/space.js`、`script/build-semantic-space.py`。
 - **数据不要手改**：`space.js` / `space.json` 由脚本生成，文件头已标注；改了会被下次重跑覆盖。
 - **Three.js 版本**：当前 r149 的 UMD 构建，走 `<script>` 全局 `THREE`，**不是** ES module——这样 `file://` 直开也能跑。换版本要确认还有 `build/three.min.js`，并且控制台没有弃用警告。

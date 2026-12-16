@@ -6,6 +6,7 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 场景交互 | css/life.css、script/life.js，本地保存偏好和橘猫状态 |
 | 群岛交互 | css/island-ui.css、script/island-ui.js、images/sky/mark.svg、css/shore.css、script/shore.js、script/stories.js、images/sky/pixel.svg |
 | 页面文件 | [index.html](../../../index.html) |
 | 线上路径 | GitHub Pages 根路径 `/` |
@@ -30,7 +31,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | 快捷跳转、进度 | .sky-skip、#scrollProgress | 键盘直达作品、滚动进度 | body 起始 |
 | 2 | 页头与搜索 | #siteNav、#siteSearch | 纸飞机、导航、下拉、主题、搜索、GitHub | main 之前 |
-| 3 | 首屏 | #top | 时段插画、职业、按钮、地点、橘猫、流星与群岛入口 | main 起始 |
+| 3 | 首屏 | #top | 四季、节日、时段、职业、快速了解我、橘猫、流星与群岛入口 | main 起始 |
 | 4 | 项目作品 | #projects | 筛选、7 个案例与流程、演示入口 | .projects-grid |
 | 5 | 实践笔记 | #practice | 核算、跨端交付、上架三篇笔记 | .practice-grid |
 | 6 | 交互实验 | #lab | 知识手册、开发工具箱、内容小屋 | .resources、.lab-entry |
@@ -49,6 +50,7 @@
 
 ## 4. 布局
 
+- 桌面探索菜单双列，窄屏在折叠导航内显示。签名条人物打开橘猫面板。
 - 海湾层按首屏宽高重算坐标，保持人物、头像热区与猫对齐。成长地图桌面横排，窄屏左侧为站点，右侧为说明。
 - 页脚前的签名条采用可换行横排。探索菜单包含知识群岛和此刻，关于我菜单包含成长地图。
 - 桌面容器宽度 min(1160px, 88%)，全幅首屏最小高度 clamp(570px, 42vw, 710px)。文案靠左，插画人物位于右侧。
@@ -62,6 +64,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 场景 | --apricot、--sky-deep | #ec9141、#102a56 |
 | 海湾 | --sunset、--bay-night、--bay-glow | #ffb789、#121e4b、#ffd675 |
 | 终端与提示 | --bi-code、--bi-mint、--bi-blue | #0a1930、#72edca、#2966ed |
 | 底色、卡片 | --paper、--card | #f7f9fd、#fff |
@@ -76,7 +79,7 @@
 
 | 角色 | 字号 / 字重 | 说明 |
 | --- | --- | --- |
-| 标题 | Bayson Island · 作者名及全栈开发与 AI 应用方向 |
+| 标题 | clamp(48px,4.42vw,72px) / 800 | Headline 与主站字体 |
 | 章节 | 28px / 800 | 中文标题、线性图标、Caveat 英文小标题 |
 | 品牌与数字 | 29px / 700 等 | Outfit |
 | 正文 | 15px / 400 | 系统中文无衬线，1.8 倍行高 |
@@ -93,6 +96,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 页面转场 | 主站内跳转 | 镜头、翻页、开幕或工具旋转，尊重系统与本地偏好 |
 | 海湾 | 时段及用户点击 | 云、草、尾巴、流星与飞机，降低动效时关闭 |
 | 案例 | 打开 ERP 或播放流程 | 核算时长柱图、三节点轮播 |
 | 签名和纸飞机 | 签名进入视口、站内跳转 | 描边后停留，减少动态效果时直接显示 |
@@ -104,6 +108,7 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 小岛偏好与橘猫 | #seasons、#catDialog、.pocket-cat | 调整季节与动效，记录上次访问、投喂、服饰和亲密度 |
 | 时段插画 | .weather-box、#weatherFX | 五种场景与像素海湾 |
 | 工程案例 | .study、.time-chart、.flow-nodes | 难点、技术、三节点流程与复盘 |
 | 成长地图 | .metro-track、.metro-story | 站点与对应链接 |
@@ -126,6 +131,14 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 季节 | 春日、夏日、秋日、冬日 | #season | 季节与节日预览 | #seasons |
+| 首屏 | 快速了解我 | .quick-intro | 打开简历 | pages/profile.html |
+| 互动 | 交互模拟、复制案例链接 | .flow-actions | 打开模拟器或复制链接 | pages/cases.html 和项目地址 |
+| 直达 | 技术专栏、工作室、技能树 | .bay-jump | 跳转 | 对应页面 |
+| 橘猫 | 陪橘子玩 | .pet-hello | 打开宠物互动 | #catDialog |
+| 导航 | 快速了解我、3D 工作室、项目模拟器、技术专栏、知识图谱 | .nav-group a | 公开页面跳转 | profile.html、room.html、cases.html、journal.html、journal.html#map |
+| 偏好 | 小岛偏好 | #journal .journal-actions | 打开 | #seasons |
+| 橘猫 | 喂小鱼、摸摸头、换装 | #catDialog | 更新本地状态 | 达到三次互动后可去小游戏 |
 | 海湾 | 知识群岛 | .sky-control a | 进入 | pages/islands.html |
 | 时段 | 自动、清晨、白昼、晚霞、星夜、深夜 | #period | 切换五种场景 | 本页 |
 | 彩蛋 | 橘猫、纸飞机、流星 | #shoreCat、.nav-logo、#meteor | 三连击猫或标志，夜间点星 | #starWish 或印章 |
@@ -155,6 +168,8 @@
 
 ## 8. 交互与状态
 
+- 四季按月份切换，春节按农历判断，圣诞与跨年按本地日期显示，均可手动预览。信件到期时在首屏出现提醒。
+- 站内搜索可按标题打开五篇手记。旅行护照内可调整季节、节日和转场偏好。
 - 本地时间以 05、08、17、19、23 点为界。bayson.period 保存手动模式，bayson.wish 保存愿望。深夜来客按真实时钟授予。三连击橘猫或标志触发动作，人物三连击仍由 main.js 处理。成长地图支持左右键。?collection=ai#projects 预选 AI，#wish 打开夜空许愿。
 - 在非输入区域键入 bayson 打开终端。help 查看命令，Tab 补全，上下键回看历史，Esc 关闭。↑↑↓↓←→←→BA 切换像素模式。印章存入 bayson.awards。
 - 头像连续点击三次打开 `#eggModal`，相邻两次间隔上限为 800ms。图标与原有选择框共用 `routes` 和 `requirePassword=1`。
@@ -168,6 +183,9 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤700px | 移动橘猫提示，收紧季节按钮 |
+| ≤370px | 快速入口换行 |
+| ≥901px | 探索菜单分两列，限制高度 |
 | ≤700px | 海湾移至文案下方，成长路线纵排，流程图收紧 |
 | ≤550px、520px、360px | 依次收紧签名、按钮、人物宽度 |
 | ≥1750px | 风景按舞台尺寸定位 |
@@ -185,6 +203,8 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 技术专栏标题 | script/sky.js 的 stories，和 script/journal.js 同步 |
+| 季节与橘猫 | script/life.js 中的 season、draw、meet 与 care |
 | 场景与问候 | script/shore.js、css/shore.css、images/sky/pixel.svg |
 | 项目说明、成长节点 | script/stories.js 中的 projects 与 stops，经历正文独立保留 |
 | 签名、角色、印章与命令 | script/island-ui.js 的 strip、mascot、awards 与 commands |
@@ -197,7 +217,8 @@
 
 ## 11. 修改须知
 
-- 签名、终端和护照在五个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
-- 五个主导航页面头部结构一致，主题与交互共用 sky.css、sky.js。不要将公开搜索扩展到受保护页面。
+- 偏好键沿用 bayson. 前缀，不写入远端。交互保留键盘操作及减少动态效果。
+- 签名、终端和护照在九个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
+- 九个主导航页面头部结构一致，主题与交互共用 sky.css、sky.js。不要将公开搜索扩展到受保护页面。
 - 保留项目卡 class、id、首个 h3 和 project-desc。改语料后运行 `python script/build-semantic-space.py` 并同步静态统计。日常网站部署无需构建。
 - 密码门仅作前端弱隔离。变更同步 [记录](../../change.md) 与 [设计索引](../README.md)。
