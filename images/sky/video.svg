@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 206" fill="none">
+<defs>
+<linearGradient id="bg" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#eee7ff"/><stop offset="1" stop-color="#c7acff"/></linearGradient>
+<linearGradient id="primary" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#a174ff"/><stop offset="1" stop-color="#5426ba"/></linearGradient>
+<linearGradient id="chip" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eee7ff"/></linearGradient>
+<linearGradient id="glass" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#c7acff"/><stop offset="1" stop-color="#a174ff"/></linearGradient>
+<linearGradient id="gold" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#fff59d"/><stop offset="1" stop-color="#ff9f31"/></linearGradient>
+<filter id="shade" x="-60%" y="-60%" width="220%" height="220%">
+<feDropShadow dx="2" dy="11" stdDeviation="10" flood-color="#5426ba" flood-opacity=".32"/>
+</filter>
+<path id="spark" d="M0 -16Q2 -2 14 0Q2 2 0 16Q-2 2 -14 0Q-2 -2 0 -16"/>
+</defs>
+<path fill="url(#bg)" d="M0 0H400V206H0Z"/>
+<g stroke="white" opacity=".43"><ellipse cx="210" cy="120" rx="220" ry="82" transform="rotate(-18 210 120)"/>
+<ellipse cx="210" cy="120" rx="235" ry="88" transform="rotate(-18 210 120)"/></g>
+<circle cx="68" cy="122" r="7" fill="url(#glass)"/>
+<circle cx="317" cy="53" r="10" fill="url(#chip)"/>
+<use href="#spark" transform="translate(348 120) scale(.54)" fill="white"/>
+<use href="#spark" transform="translate(97 57) scale(.8)" fill="white"/>
+<use href="#spark" transform="translate(61 77) scale(.36)" fill="white"/>
+<g filter="url(#shade)">
+
+<g transform="translate(194 109) rotate(-10)">
+<rect x="-68" y="-32" width="142" height="94" rx="15" fill="url(#primary)"/>
+<rect x="-71" y="-36" width="142" height="94" rx="14" fill="url(#glass)" stroke="#e5cdff" stroke-width="2"/>
+<rect x="-65" y="-30" width="130" height="82" rx="10" fill="url(#primary)"/>
+<path d="M-71 -14V-38H71V-14Z" fill="#352169"/>
+<path d="M-50 -14l14 -24h18l-14 24Zm41 0 14 -24h18L9 -14Zm41 0 14 -24h18L50 -14Z" fill="url(#chip)"/>
+<g transform="translate(-71 -41) rotate(-13)">
+<rect y="-22" width="145" height="22" rx="5" fill="#30215a"/>
+<path d="M12 -22L26 0h18L30 -22Zm41 0L67 0h18L71 -22Zm41 0L108 0h18L112 -22Z" fill="url(#chip)"/></g>
+<path d="M-10 3L15 19L-10 33Z" stroke="#ebe4ff" stroke-width="9" stroke-linejoin="round" fill="white"/></g>
+<use href="#spark" transform="translate(283 75) scale(1.48)" fill="url(#gold)" stroke="#fff9b8"/>
+<use href="#spark" transform="translate(294 46) scale(.65)" fill="url(#gold)"/>
+</g></svg>

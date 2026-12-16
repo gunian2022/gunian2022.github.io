@@ -4,17 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="柏贤的工具工作台：Markdown、JSON、YAML、编码转换、ER 图、翻译与操作录制。">
-    <meta name="theme-color" content="#f4f2ed">
+    <meta name="theme-color" content="#f7f9fd">
     <title>小工具 · 工具工作台 | 陈柏贤</title>
     <link rel="stylesheet" href="../css/tool.css">
     <link rel="stylesheet" href="../css/studio.css">
     <link rel="stylesheet" href="../css/tool-workbench.css">
+<link rel="icon" type="image/svg+xml" href="../images/sky/mark.svg">
+    <link rel="stylesheet" href="../css/sky.css">
+    <script src="../script/sky.js" defer></script>
+<link rel="stylesheet" href="../css/island-ui.css">
+<script src="../script/island-ui.js" defer></script>
 </head>
-<body>
+<body class="sky-inner shelf-tool">
     <a class="studio-skip" href="#toolWorkspace">跳到工具操作区</a>
-    <header class="studio-header studio-wrap"><a class="studio-home" href="../index.html">↖ 返回首页</a><a class="studio-brand" href="tool.html"><span aria-hidden="true">✳</span> 柏贤的工具工作台</a><span class="studio-edition">SMALL TOOLS / EVERYDAY WORK</span></header>
+    <header id="siteNav" class="site-nav">
+    <nav class="sky-wrap" aria-label="主导航">
+        <a class="nav-logo" href="../index.html#top" aria-label="bayson · 陈柏贤，返回首页"><img src="../images/sky/mark.svg" width="38" height="38" alt="">bayson<span>.</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="../index.html#top">首页</a>
+            <a href="../index.html#projects">项目作品</a>
+            <a href="../index.html#practice">实践笔记</a>
+            <a href="../index.html#experience">工作经历</a>
+            <details class="nav-group">
+                <summary>关于我<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="../index.html#about">个人简介</a><a href="../index.html#skills">技术栈</a><a href="../index.html#journey">成长地图</a><a href="../index.html#education">教育背景</a><a href="../index.html#awards">奖项荣誉</a><a href="../index.html#school">校园经历</a><a href="../index.html#contact">联系我</a></div>
+            </details>
+            <details class="nav-group">
+                <summary>探索<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="demo.html">项目演示</a><a href="AI.html">小技能 · 知识手册</a><a href="tool.html">小工具 · 工具箱</a><a href="semantic-space.html">内容小屋</a><a href="islands.html">知识群岛</a><a href="now.html">此刻 · Now</a></div>
+            </details>
+        </div>
+        <div class="nav-actions">
+            <button id="openSearch" aria-label="搜索本站" aria-haspopup="dialog" title="搜索本站 (Ctrl K)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg></button>
+            <button id="themeSwitch" aria-label="切换至深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+            <a href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开 GitHub 个人主页"><svg class="ic" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="展开菜单"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+    </nav>
+</header>
+<dialog id="siteSearch" aria-label="搜索本站">
+    <div class="search-bar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" placeholder="搜索项目、笔记、工具…" aria-label="搜索本站" autofocus><button type="button" aria-label="关闭搜索">Esc</button></div>
+    <div id="searchStatus" role="status"></div>
+    <div id="searchHits"></div>
+</dialog>
     <main class="studio-wrap">
-        <section class="studio-hero" aria-labelledby="toolsTitle"><div><p class="studio-eyebrow">LESS REPETITION · MORE CREATION</p><h1 id="toolsTitle">把琐碎的操作，<br><span>交给顺手的工具。</span></h1><p class="studio-description">写一段 Markdown，整理一份 JSON，画清一组关系。<br>日常开发里用得到的小工具，都放在这里。</p></div><div class="studio-stat"><strong>08</strong><span>一个工作台，八个工具</span></div></section>
+        <section class="studio-hero" aria-labelledby="toolsTitle"><div class="shelf-copy"><p>TOOLKIT　 /　 08 个工具</p><h1 id="toolsTitle">开发工具箱</h1><p>格式化数据、预览 Markdown、绘制图表，在这里随手完成。</p></div><img class="shelf-art" src="../images/sky/tool.svg" width="400" height="240" alt=""></section>
         <div class="tool-workbench">
             <aside class="tool-sidebar" aria-label="工具选择" hidden>
                 <div class="sidebar-heading"><p class="studio-eyebrow">YOUR TOOLKIT</p><span class="studio-number" id="toolCount">08 TOOLS</span></div>
@@ -33,22 +67,22 @@
                         <div class="workspace-view-switch" hidden="" role="group" aria-label="切换JSON 格式化操作区域"><button type="button" data-view="0" aria-controls="cardJsonInputPanel" aria-pressed="true">输入</button><button type="button" data-view="1" aria-controls="cardJsonOutputPanel" aria-pressed="false">结果</button></div><div class="data-tool-container workspace-split" data-view="0">
                             <div class="data-tool-panel split-first" id="cardJsonInputPanel">
                                 <div class="data-tool-header">
-                                    <span class="data-tool-title">📥 输入</span>
+                                    <span class="data-tool-title">输入</span>
                                 </div>
                                 <textarea class="data-tool-textarea" id="jsonInput" placeholder="{&quot;name&quot;: &quot;示例&quot;, &quot;value&quot;: 123}" aria-label="JSON 格式化 / 压缩，输入文本"></textarea>
                             </div>
                             <div class="data-tool-panel split-second" id="cardJsonOutputPanel">
                                 <div class="data-tool-header">
-                                    <span class="data-tool-title">📤 输出</span>
-                                    <button class="data-tool-btn" onclick="jsonCopy()">📋 复制</button>
+                                    <span class="data-tool-title">输出</span>
+                                    <button class="data-tool-btn" onclick="jsonCopy()">复制</button>
                                 </div>
                                 <div class="data-tool-textarea" id="jsonOutput" style="background:rgba(0,0,0,0.1);color:var(--text-secondary);white-space:pre-wrap;overflow-x:auto;">等待输入...</div>
                             </div>
                         </div>
                         <div class="data-tool-actions">
-                            <button class="data-tool-btn primary" onclick="jsonFormat()">✨ 美化格式</button>
-                            <button class="data-tool-btn" onclick="jsonMinify()">🗜️ 压缩</button>
-                            <button class="data-tool-btn" onclick="jsonClear()">🧹 清空</button>
+                            <button class="data-tool-btn primary" onclick="jsonFormat()">美化格式</button>
+                            <button class="data-tool-btn" onclick="jsonMinify()">压缩</button>
+                            <button class="data-tool-btn" onclick="jsonClear()">清空</button>
                         </div>
                     </div>
                 </div>
@@ -72,7 +106,7 @@
                                         <button class="md-btn" onclick="mdInsertText('*斜体*')" title="斜体"><i>I</i></button>
                                         <button class="md-btn" onclick="mdInsertText('`代码`')" title="行内代码">`</button>
                                         <button class="md-btn" onclick="mdInsertText('\n```\n代码块\n```')" title="代码块">```</button>
-                                        <button class="md-btn" onclick="mdUploadFile()" title="上传 .md 文件">📁 上传</button>
+                                        <button class="md-btn" onclick="mdUploadFile()" title="上传 .md 文件">上传</button>
                                         <button class="md-btn" onclick="mdClear()">清空</button>
                                     </div>
                                 </div>
@@ -148,7 +182,7 @@ list:
                         </div>
                         <div class="data-tool-actions">
                             <button class="data-tool-btn primary" onclick="yamlSwap()">⇄ 交换</button>
-                            <button class="data-tool-btn" onclick="yamlClear()">🧹 清空</button>
+                            <button class="data-tool-btn" onclick="yamlClear()">清空</button>
                         </div>
                     </div>
                 </div>
@@ -161,22 +195,22 @@ list:
                         <div class="workspace-view-switch" hidden="" role="group" aria-label="切换Base64 编解码操作区域"><button type="button" data-view="0" aria-controls="cardBase64InputPanel" aria-pressed="true">输入</button><button type="button" data-view="1" aria-controls="cardBase64OutputPanel" aria-pressed="false">结果</button></div><div class="data-tool-container workspace-split" data-view="0">
                             <div class="data-tool-panel split-first" id="cardBase64InputPanel">
                                 <div class="data-tool-header">
-                                    <span class="data-tool-title">📥 原文</span>
+                                    <span class="data-tool-title">原文</span>
                                 </div>
                                 <textarea class="data-tool-textarea" id="base64Input" placeholder="输入要编码或解码的文本..." aria-label="Base64 编解码，输入文本"></textarea>
                             </div>
                             <div class="data-tool-panel split-second" id="cardBase64OutputPanel">
                                 <div class="data-tool-header">
-                                    <span class="data-tool-title">📤 结果</span>
-                                    <button class="data-tool-btn" onclick="base64Copy()">📋 复制</button>
+                                    <span class="data-tool-title">结果</span>
+                                    <button class="data-tool-btn" onclick="base64Copy()">复制</button>
                                 </div>
                                 <div class="data-tool-textarea" id="base64Output" style="background:rgba(0,0,0,0.1);color:var(--text-secondary);white-space:pre-wrap;">等待输入...</div>
                             </div>
                         </div>
                         <div class="data-tool-actions">
-                            <button class="data-tool-btn primary" onclick="base64Encode()">🔐 编码</button>
-                            <button class="data-tool-btn primary" onclick="base64Decode()">🔓 解码</button>
-                            <button class="data-tool-btn" onclick="base64Clear()">🧹 清空</button>
+                            <button class="data-tool-btn primary" onclick="base64Encode()">编码</button>
+                            <button class="data-tool-btn primary" onclick="base64Decode()">解码</button>
+                            <button class="data-tool-btn" onclick="base64Clear()">清空</button>
                         </div>
                     </div>
                 </div>
@@ -189,22 +223,22 @@ list:
                         <div class="workspace-view-switch" hidden="" role="group" aria-label="切换URL 编解码操作区域"><button type="button" data-view="0" aria-controls="cardUrlInputPanel" aria-pressed="true">输入</button><button type="button" data-view="1" aria-controls="cardUrlOutputPanel" aria-pressed="false">结果</button></div><div class="data-tool-container workspace-split" data-view="0">
                             <div class="data-tool-panel split-first" id="cardUrlInputPanel">
                                 <div class="data-tool-header">
-                                    <span class="data-tool-title">📥 原文</span>
+                                    <span class="data-tool-title">原文</span>
                                 </div>
                                 <textarea class="data-tool-textarea" id="urlInput" placeholder="输入 URL 或参数字符串..." aria-label="URL 编解码，输入文本"></textarea>
                             </div>
                             <div class="data-tool-panel split-second" id="cardUrlOutputPanel">
                                 <div class="data-tool-header">
-                                    <span class="data-tool-title">📤 结果</span>
-                                    <button class="data-tool-btn" onclick="urlCopy()">📋 复制</button>
+                                    <span class="data-tool-title">结果</span>
+                                    <button class="data-tool-btn" onclick="urlCopy()">复制</button>
                                 </div>
                                 <div class="data-tool-textarea" id="urlOutput" style="background:rgba(0,0,0,0.1);color:var(--text-secondary);white-space:pre-wrap;">等待输入...</div>
                             </div>
                         </div>
                         <div class="data-tool-actions">
-                            <button class="data-tool-btn primary" onclick="urlEncode()">🔐 编码</button>
-                            <button class="data-tool-btn primary" onclick="urlDecode()">🔓 解码</button>
-                            <button class="data-tool-btn" onclick="urlClear()">🧹 清空</button>
+                            <button class="data-tool-btn primary" onclick="urlEncode()">编码</button>
+                            <button class="data-tool-btn primary" onclick="urlDecode()">解码</button>
+                            <button class="data-tool-btn" onclick="urlClear()">清空</button>
                         </div>
                     </div>
                 </div>
@@ -219,10 +253,10 @@ list:
                             <!-- 左侧：实体编辑器 -->
                             <div class="er-editor-panel split-first" style="display:flex;flex-direction:column;overflow:hidden;max-height:500px;" id="cardErInputPanel">
                                 <div class="er-panel-header">
-                                    <span class="er-panel-title">📋 实体列表</span>
+                                    <span class="er-panel-title">实体列表</span>
                                     <div style="display:flex;gap:0.3rem;">
-                                        <button class="er-btn" onclick="erAddSampleData()">📥 示例</button>
-                                        <button class="er-btn" onclick="erClearAll()">🗑️ 清空</button>
+                                        <button class="er-btn" onclick="erAddSampleData()">示例</button>
+                                        <button class="er-btn" onclick="erClearAll()">清空</button>
                                     </div>
                                 </div>
                                 <!-- 仅表列表滚动区域 -->
@@ -241,7 +275,7 @@ list:
 
                                 <!-- 关系设置（固定在底部） -->
                                 <div class="er-relation-section">
-                                    <div class="er-relation-title">🔗 添加关系</div>
+                                    <div class="er-relation-title">添加关系</div>
                                     <div class="er-relation-form">
                                         <select id="erRelFrom"></select>
                                         <select id="erRelType">
@@ -263,7 +297,7 @@ list:
                                     <span class="er-panel-title">👁️ 预览</span>
                                     <div style="display:flex;gap:0.3rem;">
                                         <button class="er-btn" onclick="erToggleFullscreen()" title="全屏预览">⛶ 全屏</button>
-                                        <button class="er-btn" onclick="erRefreshPreview()">🔄 刷新</button>
+                                        <button class="er-btn" onclick="erRefreshPreview()">刷新</button>
                                     </div>
                                 </div>
                                 <div class="er-preview-area" id="erPreviewArea">
@@ -275,10 +309,10 @@ list:
                         <!-- Mermaid 代码 -->
                         <div class="er-code-area">
                             <div class="er-code-header">
-                                <span class="er-code-title">📄 Mermaid 代码</span>
+                                <span class="er-code-title">Mermaid 代码</span>
                                 <div class="er-code-actions">
-                                    <button class="data-tool-btn" onclick="erCopyCode()">📋 复制</button>
-                                    <button class="data-tool-btn" onclick="erExportImage()">🖼️ 导出图片</button>
+                                    <button class="data-tool-btn" onclick="erCopyCode()">复制</button>
+                                    <button class="data-tool-btn" onclick="erExportImage()">导出图片</button>
                                 </div>
                             </div>
                             <div class="er-code-content" id="erCodeContent">添加实体后将在此显示 Mermaid 代码...</div>
@@ -345,7 +379,7 @@ list:
                             </div>
                             <!-- 操作按钮 -->
                             <div class="translate-actions">
-                                <button class="translate-btn primary" onclick="translateText()" id="translateBtn">🌐 翻译</button>
+                                <button class="translate-btn primary" onclick="translateText()" id="translateBtn">翻译</button>
                             </div>
                             <div class="translate-status" id="translateStatus"></div>
                         </div>
@@ -455,7 +489,7 @@ list:
             </div></div>
         </div>
     </main>
-    <footer class="studio-footer studio-wrap"><span>© 2026 gunian</span><span>把重复交给工具，把时间留给创造。</span><a href="AI.html">逛逛小技能 ↗</a></footer>
+    <footer class="studio-footer studio-wrap"><span>© 2026 Bayson Island</span><span>把重复交给工具，把时间留给创造。</span><a href="AI.html">逛逛小技能 ↗</a></footer>
     <script src="../script/studio.js"></script>
     <script src="../js/vendor/marked.min.js"></script>
     <script src="../js/mermaid-loader.js"></script>

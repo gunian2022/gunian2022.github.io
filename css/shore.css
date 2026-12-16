@@ -1,0 +1,127 @@
+/* A single coordinate space keeps the sky, the cat and the illustration aligned. */
+:root{--sunset:#ffb789;--bay-night:#121e4b;--bay-glow:#ffd675}
+.hero{overflow:hidden}
+.hero[data-period]::before{display:none}
+.weather-box,.coast,.bay-art,.sunrise,#weatherFX{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.weather-box{z-index:-2;overflow:hidden}
+.coast{width:var(--art-w);height:var(--art-h);top:var(--art-y);left:var(--art-x)}
+.bay-art{background:url(../images/sky/bay.webp) center/100% 100% no-repeat;transition:filter .7s}
+.sunrise{transition:background .65s}
+.hero[data-period=dawn] .bay-art{filter:saturate(.87) sepia(.21)}
+.hero[data-period=dawn] .sunrise{background:linear-gradient(170deg,#ffd9e34d,#ffd59255,transparent 75%)}
+.hero[data-period=dusk] .bay-art{filter:sepia(.64) hue-rotate(324deg) saturate(1.64) brightness(.94)}
+.hero[data-period=dusk] .sunrise{background:linear-gradient(180deg,#9d70cf77,#ff997c77 36%,#fed29a69 62%,transparent)}
+.hero:is([data-period=night],[data-period=midnight]) .bay-art{filter:brightness(.52) saturate(.85) hue-rotate(20deg)}
+.hero:is([data-period=night],[data-period=midnight]) .sunrise{background:linear-gradient(#0c1845 1%,#1e316acc 28%,#34499447 62%,#1025527a)}
+.hero[data-period=midnight] .bay-art{filter:brightness(.36) saturate(.8) hue-rotate(26deg)}
+.hero[data-period=midnight] .sunrise{background:linear-gradient(#060e2f,#0d1945db 30%,#25367733 60%,#0614319c)}
+.hero[data-period]::after{pointer-events:none;background:linear-gradient(var(--glass),transparent 24%,transparent 78%,var(--paper)),linear-gradient(90deg,var(--hero) 8%,color-mix(in srgb,var(--hero) 87%,transparent) 31%,transparent 61%)}
+.night .hero[data-period]::after{background:linear-gradient(var(--paper),transparent 32%,transparent 78%,var(--paper)),linear-gradient(90deg,var(--hero) 16%,#122342b0 44%,#18254830 77%)}
+.high-clouds{opacity:.54;animation:cloud-course 27s ease-in-out infinite alternate}
+.sun,.moon,.street-lights,.mist,.sparks,.sky-stars,.cat-sleep{display:none}
+.hero:is([data-period=dawn],[data-period=dusk]) .sun,[data-period=dawn] .mist,.hero:is([data-period=night],[data-period=midnight],[data-period=dusk]) .street-lights,.hero:is([data-period=night],[data-period=midnight]) :is(.sky-stars,.moon,.sparks),[data-period=midnight] .cat-sleep{display:block}
+[data-period=midnight] .cat-wake{display:none}
+.hero:is([data-period=night],[data-period=midnight]) .high-clouds{opacity:.06}
+.sparks circle{animation:spark-rise 4s ease-in-out infinite}
+.mist{animation:cloud-course 15s ease-in-out infinite alternate}
+.cat-bed,.meadow{filter:saturate(.88)}
+.meadow{transform-box:fill-box;transform-origin:bottom;animation:breeze 4s ease-in-out infinite alternate}
+.hero:is([data-period=night],[data-period=midnight]) :is(.meadow,.cat-bed){filter:brightness(.48) hue-rotate(18deg)}
+.shore-cat{position:absolute;left:calc(var(--art-x) + var(--art-w)*.81);top:calc(var(--art-y) + var(--art-h)*.62);width:calc(var(--art-w)*.12);height:calc(var(--art-h)*.275);border:none;padding:0;background:none;cursor:pointer;touch-action:manipulation;z-index:1}
+.shore-cat svg{display:block;width:100%;height:100%;overflow:visible}
+.shore-cat .cat-tail,.cat-head,.cat-sleep text{transform-box:fill-box}
+.shore-cat .cat-tail{transform-origin:left;animation:tail-swing 2s infinite alternate ease-in-out}
+.shore-cat .cat-head{transform-origin:bottom;transition:transform .3s}
+.shore-cat:hover .cat-head{transform:rotate(-12deg)}
+.shore-cat.stretch svg{animation:stretch-cat .6s ease;transform-origin:bottom}
+.shore-cat.away{animation:cat-run 2.4s ease both}
+.shore-cat .cat-sleep text{animation:spark-rise 2s infinite}
+.hero:is([data-period=night],[data-period=midnight]) .shore-cat{filter:brightness(.83)}
+.shooting-star{position:absolute;z-index:1;top:calc(var(--art-y) + var(--art-h)*.22);left:calc(var(--art-x) + var(--art-w)*.85);width:52px;height:48px;background:none;border:0;cursor:pointer;font-size:25px;color:white;text-shadow:0 0 6px #fff,0 0 13px #ffdf83;animation:meteor-fall 10s ease-out infinite}
+.shooting-star:after{content:"";position:absolute;left:51%;top:50%;height:2px;width:85px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-28deg);transform-origin:left;pointer-events:none}
+.shooting-star:is(:hover,:focus){animation-play-state:paused}
+.sky-control{position:absolute;right:5.8%;bottom:5.6%;display:flex;align-items:center;gap:7px;border:1px solid #ffffff90;border-radius:24px;background:var(--glass);color:var(--ink);box-shadow:0 5px 20px #13294319;backdrop-filter:blur(16px);padding:0 10px;z-index:3}
+.sky-control a,.sky-control select{font:600 12px/1.4 var(--sans);color:inherit;min-height:38px;display:flex;align-items:center;gap:5px}
+.sky-control svg{width:17px;fill:none;stroke:var(--blue);stroke-width:1.7}
+.sky-control select{padding:0 3px;cursor:pointer;max-width:74px;border:none;background:transparent}
+.sky-control option{background:var(--card);color:var(--ink)}
+.sky-control a:hover{color:var(--blue)}
+.hero[data-period=midnight] .hero-overline{font:600 18px var(--sans);transform:none}
+@keyframes cloud-course{from{transform:translateX(-3%)}to{transform:translateX(6%)}}
+@keyframes spark-rise{0%,100%{opacity:0}50%{opacity:1}to{transform:translate(8px,-27px)}}
+@keyframes breeze{from{transform:skewX(-6deg)}to{transform:skewX(8deg)}}
+@keyframes tail-swing{from{transform:rotate(6deg)}to{transform:rotate(-18deg)}}
+@keyframes stretch-cat{50%{transform:scale(1.15,.82) rotate(-7deg)}}
+@keyframes cat-run{0%,100%{transform:none}16%{transform:translate(55%,-28%)}32%,64%{transform:translate(245%,-22%)}82%{transform:translate(52%,-34%) scaleX(-1)}}
+@keyframes meteor-fall{0%{transform:translate(9vw,-5vw);opacity:0}14%,84%{transform:none;opacity:1}100%{transform:translate(-6vw,3vw);opacity:0}}
+@media(max-width:700px){
+ .hero{padding-bottom:calc(58vw + 34px)}
+ .weather-box{bottom:30px;top:auto;mask-image:linear-gradient(transparent calc(100% - 60vw),#000 calc(100% - 43vw),#000 calc(100% - 12vw),transparent)}
+ .hero[data-period]::after,.night .hero[data-period]::after{background:linear-gradient(transparent 94%,var(--paper))}
+ .sky-control{bottom:5px;right:50%;transform:translateX(50%);white-space:nowrap}
+ .hero .scroll-cue{display:none}
+ .hero .avatar{bottom:calc(31vw + 30px)}
+ .shore-cat{top:calc(var(--art-y) + var(--art-h)*.62 - 30px)}
+ .shooting-star{top:calc(var(--art-y) + var(--art-h)*.22 - 30px)}
+}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important;transition:none!important}.shore-cat.away{opacity:.3}}
+
+
+/* Case studies and the growth line */
+.study{font:15px/1.8 var(--sans);color:var(--muted)}
+.study h4{font-size:17px;margin:21px 0 8px;color:var(--ink)}
+.study h4 small{margin-left:10px;font-size:12px;font-weight:500;color:var(--muted)}
+.study-result,.time-chart,.metro{background:linear-gradient(115deg,var(--tint),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-top:15px}
+.study-result,.flow-nodes,.flow-actions,.time-chart h4,.time-chart>div,.metro-story{display:flex;align-items:center;gap:12px}
+.study-result{justify-content:center;flex-wrap:wrap;text-align:center}
+.study-result strong,.time-chart h4 strong,.flow-actions>*{color:var(--blue)}
+.time-chart h4{margin-top:0;justify-content:space-between;flex-wrap:wrap}
+.time-chart>div{font-size:13px;line-height:2}
+.time-chart i{display:inline-block;width:68%;border-radius:4px;background:#91a6c7;height:11px;transform-origin:left}
+.time-chart div:last-child i{background:var(--blue);width:7.9333%}
+dialog[open] .time-chart i{animation:grow-chart .7s both}
+@keyframes grow-chart{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.case-body>.project-tech[hidden]{display:none}
+.study .project-tech{margin:0}
+.flow-nodes button{position:relative;flex:1;border:1px solid var(--line);padding:12px 5px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600;border-radius:10px}
+.flow-nodes button+button:before{content:"";background:var(--blue);height:2px;width:13px;position:absolute;top:50%;left:-14px}
+.flow-nodes button small{display:block;font:600 12px/1.55 Outfit,sans-serif;opacity:.85}
+.flow-nodes button[aria-pressed=true]{background:var(--blue);color:var(--card)}
+.flow-copy{padding:15px;background:var(--paper);border-radius:12px;margin:9px 0}
+.flow-actions{flex-wrap:wrap;justify-content:space-between;font-size:13px}
+.flow-actions button{font:inherit;background:var(--tint);padding:9px 13px;border-radius:10px}
+.study-details{border-top:1px solid var(--line);padding-top:20px}
+.metro{padding:30px}
+.metro-track{display:flex}
+.metro-track button{background:none;flex:1;display:grid;justify-items:stretch;gap:9px;align-content:start;font-size:15px;color:var(--muted);font-weight:600}
+.metro-track small,.metro-story small{font:600 12px/1.5 Outfit,var(--sans);letter-spacing:.1em}
+.metro-track i{display:block;margin:8px 0;height:5px;background:linear-gradient(to right,#4d95fc,#2775e8);position:relative}
+.metro-track button:first-child i{background:linear-gradient(to right,transparent 50%,#2775e8 50%)}
+.metro-track button:last-child i{background:linear-gradient(to right,#4d95fc 50%,transparent 50%)}
+.metro-track i:after{content:"";position:absolute;top:50%;left:50%;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);border:4px solid #2775e8}
+.metro-track button[aria-pressed=true],.metro-track button:hover,.metro-story small{color:var(--blue)}
+.metro-track [aria-pressed=true] i:after{background:var(--green);border-color:white;box-shadow:0 0 0 5px #19be9655}
+.metro-story{padding:24px 26px;margin-top:25px;gap:23px;background:var(--card);border-radius:15px}
+.metro-story h3{font-size:22px}
+.metro-story p{flex:1;color:var(--muted)}
+@media(max-width:700px){
+ .metro{padding:16px;display:grid;grid-template-columns:88px 1fr;gap:9px;align-items:center}
+ .metro-track{flex-direction:column}
+ .metro-track button{font-size:13px;display:flex;height:50px;align-items:center;flex:auto;gap:13px}
+ .metro-track small{display:none}
+ .metro-track button i{height:100%;width:4px;margin:0 0 0 7px;background:#2775e8!important}
+ .metro-track button:first-child i{background:linear-gradient(transparent 50%,#2775e8 50%)!important}
+ .metro-track button:last-child i{background:linear-gradient(#2775e8 50%,transparent 50%)!important}
+ .metro-story{align-items:flex-start;padding:14px;gap:11px;flex-direction:column;font-size:14px;margin:0}
+ .metro-story .btn{padding:10px;font-size:13px}
+ .metro-story small{font-size:11px;letter-spacing:0}
+ .flow-nodes button{font-size:12px}
+ .study-result,.time-chart{padding:12px}
+ .time-chart>div{font-size:12px;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){dialog[open] .time-chart i{animation:none}}
+
+
+.bitworld .bay-art{background-image:url(../images/sky/pixel.svg);image-rendering:pixelated}
+.bitworld :is(.high-clouds,.meadow,.mist){display:none}
+.bitworld .shore-cat svg{shape-rendering:crispEdges}

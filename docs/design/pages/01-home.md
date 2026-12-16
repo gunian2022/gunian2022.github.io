@@ -1,64 +1,60 @@
 # 首页 · index.html
 
-> 个人作品集首页：用一屏讲清「我是谁、做过什么、怎么做事」，再把人引到项目细节与联系入口。
-
----
+> 陈柏贤的个人博客与作品集。深圳湾插画引出个人介绍，项目、笔记、经历及联系方式均可直接定位。
 
 ## 1. 元信息
 
 | 字段 | 内容 |
 | --- | --- |
-| 页面文件 | [`index.html`](../../../index.html) |
-| 线上路径 | `/`（GitHub Pages 根路径） |
-| 页面类型 | 单页长滚动作品集（`<html lang="zh-CN">`） |
-| `<title>` | 陈柏贤 \| 软件工程师 |
-| 样式文件 | [`css/style.css`](../../../css/style.css)、[`css/blog.css`](../../../css/blog.css)（主样式）、[`css/transition.css`](../../../css/transition.css) |
-| 脚本文件 | [`script/main.js`](../../../script/main.js)（粒子背景）、[`script/transition.js`](../../../script/transition.js)（页面转场）、页尾两段内联脚本（导航、彩蛋） |
-| 依赖资源 | `images/projects/**`（项目截图）、无外部字体 |
-| 数据来源 | 静态 HTML；简历内容依据用户已提供的经历、项目分析与跨端工作说明，区分个人参与与既有平台能力，无接口请求 |
-| 访问控制 | 无；隐藏入口通过「连点头像 3 次」打开选择面板，跳转到各受保护子页 |
-| 文档更新 | 2026-11-30 |
+| 群岛交互 | css/island-ui.css、script/island-ui.js、images/sky/mark.svg、css/shore.css、script/shore.js、script/stories.js、images/sky/pixel.svg |
+| 页面文件 | [index.html](../../../index.html) |
+| 线上路径 | GitHub Pages 根路径 `/` |
+| 页面类型 | 纯静态中文长页面，项目详情使用原生 dialog |
+| 标题 | Bayson Island · 作者名及全栈开发与 AI 应用方向 |
+| 样式文件 | [sky.css](../../../css/sky.css) 公共主题、导航、搜索，[blog.css](../../../css/blog.css) 首页 |
+| 脚本文件 | [sky.js](../../../script/sky.js) 导航与检索，[main.js](../../../script/main.js) 案例、经历、流程、复制与隐藏入口 |
+| 依赖资源 | `images/sky/` 下的 WebP 风景、纸飞机与七幅 SVG 封面，`images/projects/` 真实截图，`fonts/` 本地字体及许可 |
+| 数据来源 | 项目与经历在 HTML 内，首次打开搜索时按需读取知识手册和工具页 |
+| 访问控制 | 首页公开，人物头像连续点击三次可选择带密码门的页面 |
+| 文档更新 | 2026-12-16 |
 
 ## 2. 页面定位
 
-- **给谁看**：招聘方、合作方、同行；30 秒内判断技术方向与交付能力。
-- **核心任务**：建立「AI 应用 + 自动化 + 业务系统」的工程师形象；用数字（3.5 min、10×+、1 人）证明结果；提供 7 个项目案例，重点展示跨境电商、AI 应用及多端业务平台。
-- **叙事顺序**：定位 → 自我介绍与三个方向 → 项目 → 实践笔记 → 工作经历 → 技术栈 → 教育 → 奖项 → 组织经历 → 联系。
+- 首屏介绍个人方向与所在地，访客可以直接看作品或联系作者。
+- 先看三个精选案例，再按方向查找全部七个项目。个人参与和平台已有能力分别说明。
+- 保留实践笔记、工具与知识手册入口，以及完整的职业和校园经历。
 
 ## 3. 页面结构
 
 | # | 区块 | 锚点 / 标识 | 主要内容 | 源码位置 |
 | --- | --- | --- | --- | --- |
-| 1 | 加载层 | `#loading` | 全屏加载动画，页面就绪后淡出 | 第 12–14 行 |
-| 2 | 滚动进度条 | `#scrollProgress` | 顶部 2px 进度条，按滚动百分比伸缩 | 第 17 行 |
-| 3 | 胶囊吸顶导航 | `#siteNav` | Logo「陈柏贤」、6 个锚点、3 个工具入口、移动端菜单按钮 | 第 20–37 行 |
-| 4 | 首屏 Hero | `#top` | 眉题、姓名、职位、标语、双 CTA、GitHub、深色 lab 面板、3 个成果数字 | 第 42–114 行 |
-| 5 | 关于我 | `#about` | 左侧自我介绍卡 + 右侧 3 张能力卡 | 第 116–143 行 |
-| 6 | 项目作品 | `#projects` | 7 张项目卡，新增中介业务管理平台（摘要 / 展开详情） | 第 145 行起 |
-| 7 | 实践笔记 | `#practice` | 3 张实践卡（问题 → 做法 → 指标） | 第 145 行后段 |
-| 8 | 交互实验 | `#lab` | 一条整宽横条：内容小屋入口（Three.js 可拆解小屋 + 向量检索） | 第 458 行前 |
-| 9 | 工作经历 | `#experience` | 竖向时间线，3 段经历，云敖置顶，可展开详情与全屏阅读 | 后段 |
-| 10 | 技术栈 | `#skills` | 4 组技能工作台卡片 + 案例链接 | 后段 |
-| 11 | 教育背景 | `#education` | 录取通知书式卡片、专业课程、学位章 | 后段 |
-| 12 | 奖项荣誉 | `#awards` | 7 张荣誉卡（竞赛 / 写作 / 认证） | 后段 |
-| 13 | 组织经历 | `#school` | 2 张校园角色卡（学习部部长、学生会主席） | 后段 |
-| 14 | 联系我 | `#contact` | 深色邀请卡、GitHub 入口、复制地址 | 后段 |
-| 15 | 页脚 | `footer` | 版权行 | 尾部 |
-| 16 | 项目截图大图 | `dialog.project-image-dialog` | 点击项目截图后放大的图片弹窗 | 尾部 |
-| 17 | 隐藏入口面板 | `#eggModal` | 6 个受保护页面的选择面板 | 尾部 |
+| 1 | 快捷跳转、进度 | .sky-skip、#scrollProgress | 键盘直达作品、滚动进度 | body 起始 |
+| 2 | 页头与搜索 | #siteNav、#siteSearch | 纸飞机、导航、下拉、主题、搜索、GitHub | main 之前 |
+| 3 | 首屏 | #top | 时段插画、职业、按钮、地点、橘猫、流星与群岛入口 | main 起始 |
+| 4 | 项目作品 | #projects | 筛选、7 个案例与流程、演示入口 | .projects-grid |
+| 5 | 实践笔记 | #practice | 核算、跨端交付、上架三篇笔记 | .practice-grid |
+| 6 | 交互实验 | #lab | 知识手册、开发工具箱、内容小屋 | .resources、.lab-entry |
+| 7 | 工作经历 | #experience | 3 段工作、4 段实习 | .career-timeline、.career-early-list |
+| 8 | 全屏阅读 | #expFullscreenModal | 工作详情 | 经历之后 |
+| 9 | 成长地图 | #journey | 六站经历、详情和对应链接 | script/stories.js |
+| 10 | 关于我 | #about | 自我介绍、三个方向和交付流程页签 | .about-layout、.method |
+| 11 | 技术栈 | #skills | 四组技能 | .skill-workbench |
+| 12 | 教育背景 | #education | 学校、课程、学位章 | .education-pass |
+| 13 | 奖项荣誉 | #awards | 竞赛、写作、认证等 7 项 | .honor-gallery、.honor-secondary |
+| 14 | 校园经历 | #school | 两段组织经历 | .campus-roles |
+| 15 | 联系我 | #contact | GitHub 与复制地址 | .contact-invitation |
+| 16 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
+| 17 | 页脚 | footer | 版权和返回顶部 | main 尾部 |
+| 18 | 图片与彩蛋 | #erpImageDialog、#eggModal | 放大截图、六个隐藏入口 | main 之后 |
 
 ## 4. 布局
 
-- **容器**：`.container` `max-width: 1000px`，左右 20px 内边距；首屏另加 `padding: 132px 0 54px` 给吸顶导航让位。
-- **导航**：`.site-nav` 固定定位，`top: 14px`，`width: min(1040px, 94vw)`，`height: 64px`，胶囊圆角、毛玻璃。
-- **首屏**：`.hero` 双栏 `minmax(0,.94fr) / minmax(450px,1.06fr)`，`gap: clamp(42px,7vw,96px)`，`min-height: min(790px, 100vh)`；移动端折叠为单栏。
-- **关于我**：`.about-layout` 双栏 `minmax(0,.95fr) minmax(0,1.15fr)`；右侧 3 张能力卡纵向排列。
-- **项目**：`.projects-grid` 两列 `repeat(2, minmax(0,1fr))`，首卡可跨列（featured）。
-- **实验入口**：`.lab-entry` 单行三列 `1fr / auto / 126px`，整宽横条，不与作品卡混排。
-- **实践**：`.practice-grid` 三列；**荣誉**：`.honor-gallery` 三列；**技能**：`.skill-workbench` 两列；**校园角色**：`.campus-roles` 两列。
-- **经历**：`.career-timeline` 左内边距 27px 的竖向时间线，卡片内再分「预览 / 详情」。
-- **联系**：`.contact-invitation` 双栏 `1.35fr / 1fr`，深色面板。
-- **层级**：`#canvas-bg` 固定 `z-index: 0`；`.container` `z-index: 2`；导航 `z-index: 10000`；弹窗 / 对话框在最上层。
+- 海湾层按首屏宽高重算坐标，保持人物、头像热区与猫对齐。成长地图桌面横排，窄屏左侧为站点，右侧为说明。
+- 页脚前的签名条采用可换行横排。探索菜单包含知识群岛和此刻，关于我菜单包含成长地图。
+- 桌面容器宽度 min(1160px, 88%)，全幅首屏最小高度 clamp(570px, 42vw, 710px)。文案靠左，插画人物位于右侧。
+- 导航固定在视口顶部，内容滚动时浮现半透明底。导航层级 80，进度条 90，原生弹窗进入浏览器顶层。
+- 项目、笔记、主要奖项各三列，资源、技能、关于与校园经历两列。工作经历纵排。
+- 案例弹窗宽度 min(800px, 92vw)，上限 88dvh，标题栏吸顶。全屏经历的正文最大阅读宽度约 850px。
 
 ## 5. 视觉样式
 
@@ -66,136 +62,142 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
-| 页面底色 | `--bg-dark` | `#f4f2ed` |
-| 卡片表面 | `--bg-card` | `#fffefa` |
-| 主色 | `--primary` | `#315ce8` |
-| 辅色 | `--secondary` | `#287e79` |
-| 浅强调 | `--accent` | `#81a5ff` |
-| 正文 | `--text-main` | `#172433` |
-| 次要文字 | `--text-muted` | `#66727d` |
-| 描边 | `--border-soft` | `rgba(23,36,51,.11)` |
-| 深色面板 | `--ink-panel` / `.lab-panel` / `.contact-invitation` | `#142333` / `#101c29` |
-| 进度条 / 强调按钮 | `.scroll-progress` / `.btn-primary` | 品牌渐变 `112deg, #315ce8 → #287e79` |
+| 海湾 | --sunset、--bay-night、--bay-glow | #ffb789、#121e4b、#ffd675 |
+| 终端与提示 | --bi-code、--bi-mint、--bi-blue | #0a1930、#72edca、#2966ed |
+| 底色、卡片 | --paper、--card | #f7f9fd、#fff |
+| 正文、辅助 | --ink、--muted | #152340、#53637f |
+| 强调、辅助 | --blue、--teal | #2864ee、#147a76 |
+| 描边、浅底 | --line、--tint | #dfe7f3、#eaf1ff |
+| 首屏与状态 | --hero、--green | #f1faff、#18b884 |
+| 夜间底色、卡片、正文、强调 | html.night | #0c1528、#152239、#eef5ff、#8ebaff |
+| 联系与实验入口 | .contact-invitation、.lab-entry | #112144 → #204583 → #3067b1 |
 
 ### 5.2 字体
 
 | 角色 | 字号 / 字重 | 说明 |
 | --- | --- | --- |
-| 姓名 `h1.name` | `clamp(3.4rem, 7vw, 6.5rem)`（约 54–104px）/ 780 | 两行排版，字距 -.075em，第二行品牌色 |
-| 区块标题 `.section-title` | `clamp(1.65rem, 3vw, 2.35rem)`（约 26–38px）/ 800 | 字距 -.055em，前置 `✳` 图标 |
-| 区块眉题 `.section-kicker` | 0.7rem / 700，字距 .14em | 等宽字体，大写英文 + 中文 |
-| 正文 | 15px / 400，行高 1.75 | 系统无衬线 |
-| 数字 / 代码 | `--mono`（Consolas / ui-monospace） | 指标、版本号、GitHub 地址 |
+| 标题 | Bayson Island · 作者名及全栈开发与 AI 应用方向 |
+| 章节 | 28px / 800 | 中文标题、线性图标、Caveat 英文小标题 |
+| 品牌与数字 | 29px / 700 等 | Outfit |
+| 正文 | 15px / 400 | 系统中文无衬线，1.8 倍行高 |
 
 ### 5.3 间距与形状
 
 | 项目 | 值 |
 | --- | --- |
-| 大圆角 | `--radius-lg: 22px`；卡片常用 21–25px |
-| 中圆角 | `--radius-md: 15px` |
-| 胶囊 | `--pill: 999px` |
-| 阴影 | `--shadow-sm/md/lg` = `rgba(27,39,52,.045/.085/.14)` |
-| 卡片内边距 | 20–26px；联系面板 `clamp(25px,4vw,48px)` |
-| 区块间距 | `.section` 上下 `margin: 96px`（≤ 700px 时 72px）；标题与内容间 24–36px |
+| 页面间距 | 章节 80px，栅格 24px |
+| 圆角 | 卡片 20px，按钮 14px，弹窗 22px |
+| 导航 | 高 78px，窄屏 68px |
 
 ### 5.4 动效
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
-| 粒子背景 | 页面加载 | `script/main.js` 在 `#canvas-bg` 上绘制低频粒子 |
-| 入场淡入 | 滚动进入视口 | `data-footer-reveal` 等元素上移 + 淡入 |
-| 卡片悬停 | 鼠标移入 | 项目卡上浮、描边加深、封面轻微缩放（`cubic-bezier(.2,.75,.25,1)`） |
-| 导航指示器 | 悬停 / 滚动高亮 | `.nav-indicator` 按链接宽度与位置滑动 |
-| 首屏 lab 面板 | 自动 | 光晕、轨道环缓慢旋转 |
-| 转场 | 站内跳转 | `script/transition.js` 做页面淡出淡入 |
+| 海湾 | 时段及用户点击 | 云、草、尾巴、流星与飞机，降低动效时关闭 |
+| 案例 | 打开 ERP 或播放流程 | 核算时长柱图、三节点轮播 |
+| 签名和纸飞机 | 签名进入视口、站内跳转 | 描边后停留，减少动态效果时直接显示 |
+| 图片缩放与卡片上浮 | 悬停 | 图片比例 1.045，卡片上移 5px |
+| 进度与高亮 | 滚动 | 顶部进度条缩放，当前链接 aria-current |
+| 页面定位 | 锚点 | 平滑滚动，尊重减少动态效果设置 |
 
 ## 6. 组件清单
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
-| 吸顶胶囊导航 | `.site-nav` `.nav-links` `.nav-indicator` `.nav-btn` | 6 个锚点 + 3 个工具入口；移动端 `.nav-toggle` 展开 |
-| 首屏文案组 | `.hero-copy` `.hero-overline` `.name` `.title` `.tagline` `.hero-cta` | 姓名、职位、标语、双按钮 |
-| 深色 Lab 面板 | `.lab-panel` `.lab-panel-top` `.lab-panel-main` `.avatar` `.hero-stats` | 品牌面板：标签、口号、头像轨道、3 个数字 |
-| 能力卡 | `.about-capability` `.about-capability-icon` `.about-capability-copy` | 图标 + 英文眉题 + 标题 + 描述 + 案例链接 |
-| 项目卡 | `.project-card` `.project-art` `.project-content` `.project-impact` `.project-case` | 封面、标题、描述、3 个指标、问题 / 做法 / 结果 |
-| 展开按钮 | `.project-expand-btn` + `toggleProject()` | 展开 `.project-detail`，箭头翻转 |
-| 实践卡 | `.practice-card` `.practice-index` `.practice-metrics` | 编号、类型、标题、摘要、两个指标 |
-| 经历卡 | `.career-card` `.exp-box` `.exp-box-preview` `.exp-box-detail` `.exp-section` | 时间线 + 可折叠详情 + 全屏阅读 |
-| 实验入口横条 | `.lab-entry` `.lab-entry-eyebrow` `.lab-entry-tags` `.lab-entry-go` | 眉题、标题、一句说明、三个技术标签、胶囊按钮 |
-| 技能组 | `.skill-workbench-card` `.skill-tools` `.skill-practice` | 4 组技能 + 实践说明 |
-| 教育卡 | `.education-pass` `.education-stamp` `.education-courses` | 通知书版式 |
-| 荣誉卡 | `.honor-card` `.honor-seal` `.honor-category` `.honor-secondary` | 奖章、类别、级别 |
-| 校园角色卡 | `.campus-card` `.campus-role-index` `.campus-metrics` | 角色、职责、指标 |
-| 联系卡 | `.contact-invitation` `.contact-github` `.contact-copy` `.contact-address` | 深色邀请、GitHub、复制地址 |
-| 图片弹窗 | `dialog.project-image-dialog` `.project-image-close` | 点击截图放大，Esc / 点遮罩关闭 |
-| 彩蛋面板 | `#eggModal` `.egg-select-wrap` `.egg-modal-actions` | 隐藏入口选择器 |
+| 时段插画 | .weather-box、#weatherFX | 五种场景与像素海湾 |
+| 工程案例 | .study、.time-chart、.flow-nodes | 难点、技术、三节点流程与复盘 |
+| 成长地图 | .metro-track、.metro-story | 站点与对应链接 |
+| 签名条 | .island-sign、.island-pal | 编程人物与橘猫，点击可获得印章 |
+| 旅行护照 | #journal、passport() | 收集九枚印章，提供手机操作入口 |
+| 终端 | #baysonTerminal、#termCommand | 本地固定命令、历史和补全 |
+| 隐藏选择面板 | `.egg-places` | bayson 品牌和深圳湾首屏，三连击头像后可通过图标或下拉框选择六个隐藏入口 |
+| 顶栏 | .site-nav、.nav-group、#navToggle | 下拉使用 details |
+| 搜索 | #siteSearch、loadIndex() | 按需建立内存索引 |
+| 个人名片 | .hero、.hero-copy、.avatar | 主视觉和人物头像点击区 |
+| 项目网格 | .project-card、.project-cover、.project-summary | 展示方向、名称与介绍 |
+| 详情 | .case-dialog、openProject() | 成果、要点、案例、技术与截图 |
+| 笔记和资源 | .practice-card、.resources、.lab-entry | 链接案例、工具和知识空间 |
+| 工作经历 | .career-card、.exp-box、.career-early | 展开、阅读、实习折叠 |
+| 自我介绍 | .about-intro、.about-capability、.lab-flow | 三个领域和三步流程 |
+| 技术和学校 | .skill-workbench-card、.education-pass、.honor-card、.campus-card | 技能、教育与荣誉 |
+| 联系和隐藏入口 | .contact-invitation、#eggModal | 复制、选择与进入 |
 
 ## 7. 按钮与入口
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
-| 导航链接 | 关于我 / 项目作品 / 实践笔记 / 工作经历 / 技术栈 / 联系我 | `.nav-links a` | 平滑滚动到锚点并高亮 | 本页 `#about` 等 |
-| 导航工具 | 项目演示 | `.nav-btn` | 跳转 | `pages/demo.html` |
-| 导航工具（主按钮） | 小技能 | `.nav-btn.is-primary` | 跳转 | `pages/AI.html` |
-| 导航工具 | 小工具 | `.nav-btn` | 跳转 | `pages/tool.html` |
-| 移动端菜单 | ☰ | `#navToggle` | 展开 / 收起导航 | 本页 |
-| 首屏主 CTA | 探索项目案例 ↗ | `.btn.btn-primary` | 滚动 | `#projects` |
-| 首屏次 CTA | 联系我 ↓ | `.btn.btn-ghost` | 滚动 | `#contact` |
-| 首屏社交 | GitHub | `.hero-social` | 新窗口打开 | `github.com/gunian2022` |
-| 项目筛选（隐藏） | 全部 / AI 应用 / 业务系统 / 自动化 | `.project-filter` | 按分类过滤卡片 | 默认 `hidden`，暂未启用 |
-| 项目展开 | 展开案例细节 / 收起细节 | `.project-expand-btn` | 展开 / 收起案例三段 | 本页 |
-| 项目截图 | 图片封面（⤢） | `.project-image-trigger` | 打开大图对话框 | `#erpImageDialog` |
-| 实践卡 | 查看 ERP 项目 → 等 | `.practice-card` | 跳转对应项目卡 | 本页 `#proj…` |
-| 实验入口 | 走进去 ↗ | `.lab-entry` | 打开内容小屋可视化页 | `pages/semantic-space.html` |
-| 经历展开 | 展开详情 / 收起详情 | `.exp-box-toggle` | 展开工作详情 | 本页 |
-| 经历全屏 | ⛶ 全屏查看 | `.exp-box-fullscreen` + `openExpFullscreen()` | 打开全屏阅读层 | 本页 |
-| 联系 | 在 GitHub 找到我 ↗ | `.contact-github` | 新窗口 | GitHub |
-| 联系 | 复制 GitHub 地址 ⧉ | `.contact-copy` | 写入剪贴板并提示 | 本页 |
-| 隐藏入口 | 连点头像 3 次 → 选择内容 → 进入 | `.avatar` / `#eggConfirm` | 跳转到带密码门的子页 | `pages/*.html?requirePassword=1` |
+| 海湾 | 知识群岛 | .sky-control a | 进入 | pages/islands.html |
+| 时段 | 自动、清晨、白昼、晚霞、星夜、深夜 | #period | 切换五种场景 | 本页 |
+| 彩蛋 | 橘猫、纸飞机、流星 | #shoreCat、.nav-logo、#meteor | 三连击猫或标志，夜间点星 | #starWish 或印章 |
+| 星愿 | 收好愿望、清除 | #starWish form | 更新本地愿望 | 本页 |
+| 案例 | 播放流程示意、暂停演示 | .flow-actions | 逐步演示，可点节点切换 | 本弹窗 |
+| 成长地图 | 六站与详情链接 | .metro-track button、.metro-story a | 选择后跳转 | 教育、奖项、项目、经历或此刻 |
+| 探索 | 知识群岛、此刻 · Now | .nav-group | 跳转 | islands.html、now.html |
+| 人物 | 摸摸旁边的猫 | .island-pal | 互动 | 本页 |
+| 签名操作 | 旅行护照、>_ 终端 | .island-sign button | 打开对话框 | #journal、#baysonTerminal |
+| 护照 | 像素模式、开发者终端 | #journal button | 切换风格或打开终端 | 本页 |
+| 隐藏选择面板 | 六个图标 | `.egg-places` | 沿用原密码提示，支持键盘访问 | 六个隐藏页面 |
+| 主导航 | 首页、项目作品、实践笔记、工作经历 | .nav-links | 定位 | 本页原锚点 |
+| 关于我 | 个人简介、技术栈、教育背景、奖项荣誉、校园经历、联系我 | .nav-group | 下拉 | 本页 |
+| 探索 | 项目演示、小技能 · 知识手册、小工具 · 工具箱、内容小屋 | .nav-group | 跳转 | pages/ 下的 demo、AI、tool、semantic-space |
+| 工具 | 搜索本站、主题、GitHub、展开菜单 | .nav-actions | 弹窗、切换、外链或展开 | 当前页或 GitHub |
+| 首屏 | 探索项目、联系我 | .hero-cta | 滚动 | #projects、#contact |
+| 项目 | 精选、全部、AI 应用、业务系统、自动化 | .project-filter | 切换范围 | 本页 |
+| 全部项目 | 查看全部 7 个项目、收起项目 | .more-projects | 精选与全部互切 | 本页 |
+| 演示 | 项目演示 | .demo-link | 跳转 | pages/demo.html |
+| 案例 | 项目名、实践卡片、相关案例 | .project-title 等 | 打开详情 | #proj… |
+| 截图 | 放大截图 | .project-image-trigger | 打开大图 | #erpImageDialog |
+| 资源 | 知识手册、开发工具箱、走进去 | .resources、.lab-entry | 跳转 | AI、tool、semantic-space |
+| 经历 | 展开详情、收起详情、全屏查看 | .exp-box-actions | 阅读详情 | 本页 |
+| 关于 | 问题、智能体、交付 | .lab-flow-node | 切换对应说明 | 本页 |
+| 联系 | 在 GitHub 找到我、复制 GitHub 地址 | .contact-github、#copyGithub | 外链、复制 | GitHub 或剪贴板 |
+| 隐藏入口 | 进入、取消 | #eggConfirm、#eggCancel | 选择并跳转 | 原有六个受保护页面 |
 
 ## 8. 交互与状态
 
-- **滚动**：进度条实时更新；导航在滚动 40px 后加 `.visible`；当前区块链接加 `.is-active` 并移动指示器。
-- **悬停**：项目卡按鼠标位置更新 `--pointer-x/y`，形成局部高光。
-- **加载**：`.loading-screen` 覆盖全屏，`load` 后移除。
-- **空态 / 错误态**：无异步数据，无空态；图片缺失时显示 alt 文案。
-- **键盘 / 无障碍**：导航有 `aria-label`；展开按钮带 `aria-expanded` / `aria-controls`；图片对话框支持 Esc 关闭；装饰元素标 `aria-hidden="true"`。
-- **彩蛋**：800ms 内连点 `.avatar` 3 次打开面板；Esc / 遮罩 / 取消关闭；确认后按下拉项跳转。
+- 本地时间以 05、08、17、19、23 点为界。bayson.period 保存手动模式，bayson.wish 保存愿望。深夜来客按真实时钟授予。三连击橘猫或标志触发动作，人物三连击仍由 main.js 处理。成长地图支持左右键。?collection=ai#projects 预选 AI，#wish 打开夜空许愿。
+- 在非输入区域键入 bayson 打开终端。help 查看命令，Tab 补全，上下键回看历史，Esc 关闭。↑↑↓↓←→←→BA 切换像素模式。印章存入 bayson.awards。
+- 头像连续点击三次打开 `#eggModal`，相邻两次间隔上限为 800ms。图标与原有选择框共用 `routes` 和 `requirePassword=1`。
+
+- 初始为前三项精选，项目可属于多个分类。打开隐藏项目链接时切到全部。项目链接可分享，弹窗可按 Esc 或点遮罩关闭。
+- 搜索支持 Ctrl / Cmd + K、方向键、Enter。跨页索引依赖同源 HTTP，直接打开本地文件时提供当前页和快捷入口。
+- 主题存在 localStorage 的 bayson.theme 中，存储被禁时仍可临时切换。
+- 复制失败时显示可选中的地址。连续三次点击人物头像打开原选择框，相邻点击间隔不超过 800ms。
 
 ## 9. 响应式
 
 | 断点 | 变化 |
 | --- | --- |
-| `max-width: 980px` | 首屏、关于我、联系区由双栏转单栏；项目两列变一列 |
-| `max-width: 860px` | 导航收起为菜单按钮，锚点链接纵向展开 |
-| `max-width: 700px` | 实践三列、荣誉三列折叠；字号下调 |
-| `max-width: 560px` | 卡片内边距收紧，首屏 CTA 纵向排列 |
-| `max-width: 420px` | 极限窄屏：数字、按钮、标签进一步缩小 |
-| `prefers-reduced-motion` | 关闭入场、粒子、悬停位移等动画 |
+| ≤700px | 海湾移至文案下方，成长路线纵排，流程图收紧 |
+| ≤550px、520px、360px | 依次收紧签名、按钮、人物宽度 |
+| ≥1750px | 风景按舞台尺寸定位 |
+| ≤1160px | 主容器 90%，缩减间距 |
+| ≤1060px | 顶栏宽 94% |
+| ≤960px | 笔记、关于、主要奖项单列 |
+| ≤900px | 导航改为菜单按钮 |
+| ≤790px | 筛选换行、作品两列、资源和校园经历单列 |
+| ≤700px | 首屏文案居中，插画移到下方，技能单列 |
+| ≤560px | 作品单列 |
+| ≤380px、≤355px | 收紧筛选、首屏按钮及导航 |
+| prefers-reduced-motion | 关闭过渡、动画和平滑滚动 |
 
 ## 10. 内容维护
 
 | 想改什么 | 改哪里 |
 | --- | --- |
-| 姓名、职位、标语、首屏 CTA | `index.html` 第 42–57 行 `.hero-copy` |
-| 首屏 3 个成果数字 | `.hero-stats`（第 108–112 行） |
-| 关于我文案 | `#about` 的 `.about-intro` |
-| 三个能力方向 | `.about-capabilities` 三张 `.about-capability` |
-| 项目标题 / 描述 / 指标 / 案例 | 对应 `#projErp`、`#projAssistant`、`#projInsurance` 等 `.project-card`；中介平台以用途作简介，详情包含平台范围、个人参与、技术体系、结果四部分；技术标签置于卡片末尾 |
-| 实践笔记 | `#practice` 的 `.practice-card` |
-| 实验入口文案 / 标签 | `#lab` 的 `.lab-entry`（眉题、标题、说明、三个 `<i>` 标签、按钮文案） |
-| 工作经历 | `#experience` 的 `.career-card` 与 `.exp-box-detail`；云敖详情按职责协作、前后端、跨端、微信生态、外部集成、数据可靠性、问题排查、原型支持和工程成果九个维度展开，技术标签置于末尾；云敖为 `#yunaoExpBox`，时间为 2026.09~2026.11；拓嘉达为 2026.05~2026.08，摘要与详情列明 Amazon、TikTok Shop、Shopee 及领星／聚水潭／妙手对接；云敖正式职位名称未确认，使用研发内容描述 |
-| 技术栈分组 | `#skills` 的 `.skill-workbench-card` |
-| 教育 / 奖项 / 校园 | `#education`、`#awards`、`#school` |
-| 联系方式 | `#contact` 的 `.contact-invitation` |
-| 导航入口 | `.site-nav` 的 `.nav-links` 与 `.nav-actions` |
-| 彩蛋下拉项 | `#eggSelect` 的 `<option>` 与页尾 `ROUTES` 映射 |
+| 场景与问候 | script/shore.js、css/shore.css、images/sky/pixel.svg |
+| 项目说明、成长节点 | script/stories.js 中的 projects 与 stops，经历正文独立保留 |
+| 签名、角色、印章与命令 | script/island-ui.js 的 strip、mascot、awards 与 commands |
+| 姓名、地点、标语与插画 | .hero-copy、images/sky/bay.webp、head 中的分享信息 |
+| 案例 | 对应 article.project-card 的 id、data-categories、摘要与 dialog 正文 |
+| 成果数字 | ERP 详情 .project-impact、对应 .career-metrics、.practice-card |
+| 内容小屋 | .lab-entry 与内容小屋统计同步 |
+| 工作经历 | .career-card、.exp-box-detail-inner、.career-early |
+| 隐藏入口 | #eggSelect 与 script/main.js 的 routes |
 
 ## 11. 修改须知
 
-- **关联文件**：`css/style.css`、`css/blog.css`、`css/transition.css`、`script/main.js`、`script/transition.js`。
-- **颜色**：新增颜色先写进 `css/blog.css` 的 `:root`，再在本文件 5.1 登记；不要在行内写死新色值（现有少量行内色值仅用于强调）。
-- **按钮**：继续使用 `.btn.btn-primary` / `.btn.btn-ghost`，不要另起一套按钮类。
-- **风险点**：导航高亮依赖 `href="#id"` 与目标区块 id 一致；改 id 必须同步 `script` 与本文档第 3、7 节。
-- **密码门**：本站密码门是前端明文校验，不构成安全边界；文档中只描述机制，不记录密码。
-- **必须同步**：本文件 + [`docs/change.md`](../../change.md) 的「首页」章节。
+- 签名、终端和护照在五个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
+- 五个主导航页面头部结构一致，主题与交互共用 sky.css、sky.js。不要将公开搜索扩展到受保护页面。
+- 保留项目卡 class、id、首个 h3 和 project-desc。改语料后运行 `python script/build-semantic-space.py` 并同步静态统计。日常网站部署无需构建。
+- 密码门仅作前端弱隔离。变更同步 [记录](../../change.md) 与 [设计索引](../README.md)。

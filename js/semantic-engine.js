@@ -267,7 +267,8 @@
         envTex.dispose();
         pmrem.dispose();
 
-        scene.add(new THREE.HemisphereLight(0x9fd8ff, 0x0a1016, 0.42));
+        var skyLight = new THREE.HemisphereLight(0xcadfff, 0x64559e, 0.94);
+        scene.add(skyLight);
 
         var keyLight = new THREE.DirectionalLight(0xdcefff, 1.35);
         keyLight.position.set(4.4, 6.6, 4.2);
@@ -277,15 +278,15 @@
         fillLight.position.set(-5.0, 2.4, 2.0);
         scene.add(fillLight);
 
-        var rimLight = new THREE.DirectionalLight(0x6ff2dd, 0.9);
+        var rimLight = new THREE.DirectionalLight(0x7e96ff, 1.75);
         rimLight.position.set(-1.2, 3.2, -5.4);
         scene.add(rimLight);
 
         // 屋里两盏灯：让玻璃房里真的有光
-        var inWarm = new THREE.PointLight(0xffd7a3, 0.85, 4.6, 2);
+        var inWarm = new THREE.PointLight(0xffad56, 2.8, 4.6, 2);
         inWarm.position.set(-0.5, 0.78, 0.42);
         scene.add(inWarm);
-        var inCool = new THREE.PointLight(0x59e8ff, 0.6, 4.2, 2);
+        var inCool = new THREE.PointLight(0x59cfff, 1.65, 4.2, 2);
         inCool.position.set(0.62, 0.66, -0.5);
         scene.add(inCool);
 
@@ -295,7 +296,7 @@
         /* ---------- 材质 ---------- */
 
         var glowTex = radialTexture();
-        var CYAN = '#4ff0dc';
+        var CYAN = '#72dcff';
         var AMBER = '#ffcf8a';
 
         function metal(color, rough, metalness) {
@@ -563,7 +564,7 @@
                 g.add(strip);
 
                 // 玻璃
-                var gl = new THREE.Mesh(new THREE.BoxGeometry(len - 0.04, 0.66, 0.03), glass(0x0b2630, 0.15));
+                var gl = new THREE.Mesh(new THREE.BoxGeometry(len - 0.04, 0.66, 0.03), glass(0x4386c9, 0.26));
                 gl.position.y = FLOOR_TOP + 0.65;
                 g.add(gl);
 
@@ -650,7 +651,7 @@
             function panel(sign) {
                 var g = new THREE.Group();
 
-                var glassPanel = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.035, depth), glass(0x0a202a, 0.2));
+                var glassPanel = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.035, depth), glass(0x4897ed, 0.3));
                 g.add(glassPanel);
 
                 // 檩条：几道横向加强筋，让玻璃有结构感
@@ -696,7 +697,7 @@
                 shape.closePath();
                 var geo = new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: false });
                 geo.translate(0, 0, -0.025);
-                var mesh = new THREE.Mesh(geo, glass(0x0a202a, 0.22));
+                var mesh = new THREE.Mesh(geo, glass(0x4897ed, 0.32));
                 mesh.position.y = EAVE_Y;
                 g.add(mesh);
 
@@ -1256,6 +1257,116 @@
         shadow.renderOrder = -1;
         root.add(shadow);
 
+        // The landscape uses two static batches. It never enters the parts,
+        // hit-test or label lists, and sinks away as the cutaway opens.
+        var island = new THREE.Group();
+        root.add(island);
+        (function landscape() {
+            var solid = { xyz: [], rgb: [] }, lit = { xyz: [], rgb: [] };
+            var seed = 7349;
+            function rand() {
+                seed = seed * 16807 % 2147483647;
+                return seed / 2147483647;
+            }
+            function place(geometry, color, x, y, z, sx, sy, sz, rotation, luminous) {
+                var batch = luminous ? lit : solid;
+                var c = new THREE.Color(color);
+                geometry.scale(sx, sy, sz).rotateY(rotation || 0).translate(x, y, z);
+                var points = geometry.attributes.position;
+                var ix = geometry.index;
+                for (var i = 0; i < (ix ? ix.count : points.count); i++) {
+                    var j = ix ? ix.getX(i) : i;
+                    batch.xyz.push(points.getX(j), points.getY(j), points.getZ(j));
+                    batch.rgb.push(c.r, c.g, c.b);
+                }
+                geometry.dispose();
+            }
+            function block(c, x, y, z, w, h, d, glow) {
+                place(new THREE.BoxGeometry(), c, x, y, z, w, h, d, 0, glow);
+            }
+            function stone(c, x, y, z, size) {
+                place(new THREE.DodecahedronGeometry(1), c, x, y, z, size, size * (0.56 + rand()), size, rand() * 5);
+            }
+            function pine(x, z, h) {
+                block(0x533d56, x, -0.26+h*0.23, z, 0.075, h*0.48, 0.075);
+                [0x125376, 0x20859c, 0x55c9be].forEach(function (c,j) {
+                    var r = h * (0.255 - j * 0.046);
+                    place(new THREE.ConeGeometry(1,1,7), c, x, -0.27 + h*(0.4+0.185*j), z, r,h*0.49,r,rand());
+                });
+            }
+            function lamp(x,z) {
+                block(0x25273e,x,-0.135,z,0.067,0.33,0.067);
+                block(0xffb255,x,0.08,z,0.112,0.135,0.112,true);
+                block(0x865333,x,0.156,z,0.14,0.028,0.14);
+            }
+            [ [3.22, -0.77, 0.16, 0x152a62], [3.19, -0.659, 0.052, 0x3da4fa],
+              [3.18,-0.545,0.18,0x1866a2], [2.72,-0.41,0.23,0x247888],
+              [2.67,-0.296,0.06,0x4fa9a4] ].forEach(function (a,i) {
+                place(new THREE.CylinderGeometry(1, i===0 ? 0.91 : 1,1,40),a[3],0,a[1],0,a[0],a[2],a[0]*0.92,0,i===1);
+            });
+            for (var i=0; i<64; i++) {
+                var a = i*2.4, x = Math.sin(a)*2.59, z = Math.cos(a)*2.34;
+                if (Math.abs(x)<0.58 && z>0) continue;
+                stone([0x324b86,0x4192ad,0x6678a5,0x92a6cc][i%4],x,-0.38,z,rand()*0.18+0.095);
+                if (i%3===1) stone(0x35b59b,x*0.94,-0.23,z*0.94,0.11+rand()*0.12);
+            }
+            [[-2.12,0.86,1.27],[-2.4,0.26,0.83],[-2.23,-0.32,1.56],[-1.33,-1.86,0.96],
+             [1.29,-1.9,1.35],[2.05,-1.19,1.05],[2.35,-0.77,1.45],[2.27,0.32,0.68],
+             [-1.12,1.99,0.68],[-1.48,1.78,0.46],[1.17,1.97,0.43]].forEach(function (v) {pine(v[0],v[1],v[2]);});
+            for(i=0;i<8;i++) {
+                block(i%2 ? 0xb87556:0xd99365,0,-0.055-i*0.031,1.69+0.172*i,0.86,0.099,0.16);
+            }
+            [-1,1].forEach(function (sign) {
+                lamp(sign*0.51,1.99);
+                lamp(sign*2.12,1.14);
+                lamp(sign*2.15,-0.26);
+                lamp(sign*0.47,2.82);
+            });
+            // Strips of reflected light on the water and an orbital path
+            for(i=0;i<78;i++) {
+                a = rand()*6.28;
+                var r = 2.79+rand()*0.32;
+                place(new THREE.BoxGeometry(),i%3 ? 0x599cdf:0xbcefff,Math.sin(a)*r,-0.447,Math.cos(a)*r*0.92,rand()*0.17+0.044,0.009,0.026,a,true);
+            }
+            for(i=0;i<96;i++) {
+                var angle = i * Math.PI / 48;
+                place(new THREE.BoxGeometry(),0x719cf1,Math.sin(angle)*3.56,-0.71,Math.cos(angle)*3.56,0.085,0.009,0.014,angle,true);
+            }
+            for(i=0;i<86;i++) {
+                a = rand()*6.28;
+                var scale = rand()*0.013+0.005;
+                r=rand()*1.64+2.51;
+                place(new THREE.OctahedronGeometry(), i%2?0xffd08a:0x7befff, Math.sin(a)*r, rand()*2.5-0.47, Math.cos(a)*r,scale,scale,scale,0,true);
+            }
+            [solid,lit].forEach(function (batch, i) {
+                var geo = new THREE.BufferGeometry();
+                geo.setAttribute('position',new THREE.Float32BufferAttribute(batch.xyz,3));
+                geo.setAttribute('color',new THREE.Float32BufferAttribute(batch.rgb,3));
+                geo.computeVertexNormals();
+                var mat = i ? new THREE.MeshBasicMaterial({ vertexColors:true, toneMapped:false }) :
+                    new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.77, flatShading:true });
+                island.add(new THREE.Mesh(geo,mat));
+            });
+        })();
+
+        function setDay(day) {
+            skyLight.intensity = day ? 2.45 : 0.94;
+            skyLight.color.setHex(day ? 0xfff3da : 0xcadfff);
+            keyLight.intensity = day ? 2.7 : 1.35;
+            renderer.toneMappingExposure = day ? 1.39 : 1.16;
+            wake();
+        }
+
+        function setView(index) {
+            stopTour();
+            S.spin = false;
+            S.zoom = 1;
+            S.panX = S.panY = 0;
+            cam.targetTheta = [0.62,0,0.04][index];
+            cam.targetPhi = [1.04,1.39,0.26][index];
+            wake();
+        }
+
         /* ---------- 包围盒（装配 / 拆解） ---------- */
 
         var bounds = parts.map(function (p) {
@@ -1427,7 +1538,7 @@
 
             // 垂直 fov 是基准，水平方向按 aspect 换算；margin 是留边。
             // 1.0 = 刚好贴边，取 0.78 让主体占到画面约 8 成，同时给标注留位置。
-            var margin = 0.84;
+            var margin = 0.84 - (1-t) * (camera.aspect < 1.2 ? 0.385 : 0.31);
             var tanV = Math.tan(camera.fov * D2R / 2) * margin;
             var tanH = tanV * Math.max(0.5, camera.aspect);
 
@@ -1465,9 +1576,9 @@
         function updateCamera() {
             var t = currentTarget();
             var want = frameDistance() * S.zoom;
-            cam.radius = cam.radius ? cam.radius + (want - cam.radius) * 0.18 : want;
+            cam.radius = !reduceMotion && cam.radius ? cam.radius + (want - cam.radius) * 0.18 : want;
             var dist = cam.radius;
-            var look = new THREE.Vector3(t.x + S.panX, t.y + S.panY, t.z);
+            var look = new THREE.Vector3(t.x + S.panX, t.y + S.panY - 0.72 * (1-S.explode), t.z);
             var sinPhi = Math.sin(cam.phi);
             camera.position.set(
                 look.x + dist * sinPhi * Math.sin(cam.theta),
@@ -1623,7 +1734,7 @@
             S.selected = key;
             setPartsDim(key);
             if (key) {
-                if (S.explodeTarget < 0.55) S.explodeTarget = 0.94;
+                if (S.explodeTarget < 0.55) setExplode(0.94);
                 var p = partByKey(key);
                 if (p) p.liftTarget = 0.035;
             }
@@ -1696,6 +1807,7 @@
 
         function setExplode(v) {
             S.explodeTarget = clamp(v, 0, 1);
+            if (opts.onLayout) opts.onLayout(S.explodeTarget > 0.5);
             if (reduceMotion) S.explode = S.explodeTarget;
             wake();
         }
@@ -1826,27 +1938,29 @@
             });
 
             var sides = { left: [], right: [] };
+            // Leave the inventory column clear and separate structural
+            // callouts from the seven topic labels in the expanded layout.
+            var inventory = stage.querySelector('.ss-inv');
+            var inset = inventory && inventory.offsetWidth < w / 2 ?
+                inventory.offsetLeft + inventory.offsetWidth + 12 : 12;
             list.forEach(function (it) {
-                sides[it.x > w / 2 ? 'right' : 'left'].push(it);
+                var right = it.p.kind === 'core';
+                if (inset === 12) right = it.x > w / 2;
+                sides[right ? 'right' : 'left'].push(it);
             });
 
             ['left', 'right'].forEach(function (side) {
                 var arr = sides[side].sort(function (a, b) { return a.y - b.y; });
-                var gap = 40;
-                var minY = 70, maxY = h - 92;
-                var cursor = minY;
+                if (!arr.length) return;
+                var minY = 82, maxY = h - (inset === 12 ? 166 : 105);
+                var gap = Math.min(42, (maxY - minY) / Math.max(1, arr.length - 1));
+                var center = arr.reduce(function (sum, item) { return sum + item.y; }, 0) / arr.length;
+                var span = gap * (arr.length - 1);
+                var start = clamp(center - span / 2 - 14, minY, maxY - span);
+                arr.forEach(function (it, index) { it.ly = start + gap * index; });
                 arr.forEach(function (it) {
-                    var ly = clamp(Math.max(it.y - 13, cursor), minY, maxY);
-                    it.ly = ly;
-                    cursor = ly + gap;
-                });
-                var overflow = cursor - gap - maxY;
-                if (overflow > 0) {
-                    arr.forEach(function (it) { it.ly = clamp(it.ly - overflow * 0.6, minY, maxY); });
-                }
-                arr.forEach(function (it) {
-                    var cardW = 186;
-                    var cardX = side === 'right' ? w - cardW - 14 : 14;
+                    var cardW = w < 970 ? Math.min(123, Math.floor(w * 0.36)) : 186;
+                    var cardX = side === 'right' ? w - cardW - 12 : inset;
                     var edgeX = side === 'right' ? cardX : cardX + cardW;
                     it.rec.el.style.left = cardX + 'px';
                     it.rec.el.style.top = it.ly + 'px';
@@ -1884,6 +1998,9 @@
             }
         }
         function applyLayout(e) {
+            island.visible = e < 0.32;
+            island.scale.setScalar(Math.max(0.001, 1 - e * 3.125));
+            island.position.y = -e * 1.8;
             parts.forEach(function (p) {
                 p.subs.forEach(function (s) {
                     s.obj.position.copy(s.base).addScaledVector(s.delta, e);
@@ -2113,6 +2230,8 @@
         }
 
         return {
+            setDay: setDay,
+            setView: setView,
             setHits: setHits,
             selectPart: selectPart,
             selectChunk: selectChunk,

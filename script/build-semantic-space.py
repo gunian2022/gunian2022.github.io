@@ -19,6 +19,7 @@ import math
 import os
 import re
 import sys
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "pages", "AI.html")
@@ -55,7 +56,7 @@ PRESET_QUERIES = [
 # ---------- 1. 解析知识卡 ----------
 
 CARD_RE = re.compile(
-    r'<article class="knowledge-card"[^>]*data-category="([^"]+)"[^>]*>(.*?)</article>',
+    r'<article class="knowledge-card" id="([^"]+)"[^>]*data-category="([^"]+)"[^>]*>(.*?)</article>',
     re.S,
 )
 H3_RE = re.compile(r"<h3>(.*?)</h3>", re.S)
@@ -80,7 +81,7 @@ def parse_cards(path):
         page = fh.read()
 
     docs = []
-    for category, inner in CARD_RE.findall(page):
+    for anchor, category, inner in CARD_RE.findall(page):
         title_m = H3_RE.search(inner)
         body_m = BODY_RE.search(inner)
         if not title_m or not body_m:
@@ -89,24 +90,19 @@ def parse_cards(path):
         body = strip_tags(body_m.group(1))
         if not body:
             continue
-        docs.append({"title": title, "category": category, "body": body})
+        docs.append({"title": title, "category": category, "body": body, "url": "AI.html#" + anchor})
     return docs
 
 
 def parse_projects(path):
-    """首页 6 个项目卡：描述 + 要点 + 问题/做法/结果，算作「项目实践」语料。"""
+    """首页项目卡按 article 独立解析，每个案例保留直达锚点。"""
     with open(path, "r", encoding="utf-8") as fh:
         page = fh.read()
 
-    start = page.find('<section class="section" id="projects"')
-    end = page.find('<section class="section practice-section"', start)
-    if start < 0 or end < 0:
-        return []
-    block = page[start:end]
-
     docs = []
-    for seg in block.split('<div class="project-card')[1:]:
-        title_m = re.search(r'<h3 class="project-title">(.*?)</h3>', seg, re.S)
+    pattern = r'<article class="project-card" id="([^"]+)"[^>]*>(.*?)</article>'
+    for anchor, seg in re.findall(pattern, page, re.S):
+        title_m = H3_RE.search(seg)
         if not title_m:
             continue
         title = strip_tags(title_m.group(1)).strip()
@@ -125,7 +121,7 @@ def parse_projects(path):
                 parts.append(text)
         body = "\n".join(p for p in parts if p)
         if len(body) > 20:
-            docs.append({"title": title, "category": "project", "body": body})
+            docs.append({"title": title, "category": "project", "body": body, "url": "../index.html#" + anchor})
     return docs
 
 
@@ -310,9 +306,11 @@ def separation(coords, labels):
 # ---------- 5. 主流程 ----------
 
 def main():
-    docs = parse_cards(SRC) + parse_projects(os.path.join(ROOT, "index.html"))
-    if not docs:
-        sys.exit("没有解析到语料，先检查 pages/AI.html 的 .knowledge-card 结构")
+    notes = parse_cards(SRC)
+    projects = parse_projects(os.path.join(ROOT, "index.html"))
+    if not notes or not projects:
+        sys.exit("知识卡或项目未解析到，检查 .knowledge-card 和 .project-card 的结构")
+    docs = notes + projects
 
     chunks = []
     for di, doc in enumerate(docs):
@@ -397,8 +395,8 @@ def main():
 
     payload = {
         "meta": {
-            "generated": "2026-10-25",
-            "source": "pages/AI.html",
+            "generated": date.today().isoformat(),
+            "source": "pages/AI.html, index.html",
             "method": "TF-IDF(中文二字切分) → 余弦 → 特征分解 3 维（LSA）",
             "docs": len(docs),
             "chunks": n,
@@ -409,6 +407,7 @@ def main():
             {
                 "id": i,
                 "title": d["title"],
+                "url": d["url"],
                 "category": d["category"],
                 "label": CATEGORY_CN.get(d["category"], d["category"]),
             }

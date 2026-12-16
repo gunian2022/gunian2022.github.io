@@ -1131,3 +1131,57 @@ body.dc-open { overflow: hidden; }
 .dc-stage-note { max-width: 1240px; margin: 0 auto 12px; font-size: 10.5px; color: #79858e; line-height: 1.7; }
 @media (max-width: 860px) { .dc-demo-bar .dc-live-url { display: none; } .dc-cmp-shot { height: 140px; } }
 
+
+/* Size the working demos by their preview column, including in standalone export. */
+.dc-page.d2{container:medical / inline-size}
+.dc-page .d2-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(currentColor .85px,transparent 1px) 0 0/18px 18px;opacity:.09;mask-image:linear-gradient(130deg,black,transparent 55%);pointer-events:none}
+.dc-page .d2-doc,.dc-page .d2-card{box-shadow:0 6px 22px #1f417a0b}
+.dc-page .d2-doc:hover{box-shadow:0 12px 30px #1f417a18}
+@container medical (max-width:980px){
+ .d2 .d2-menu{display:none}
+ .d2 .d2-nav .dc-wrap{gap:10px;justify-content:flex-end}
+ .d2 .d2-nav .d2-logo{margin-right:auto}
+ .d2 .d2-hero-inner>*{min-width:0;max-width:100%}
+ .d2 .d2-doc-foot{flex-wrap:wrap;gap:7px}
+ .d2 .d2-search{flex-wrap:wrap;min-width:0;max-width:100%}
+}
+@container medical (max-width:700px){
+ .d2 .dc-wrap{padding-inline:15px}
+ .d2 .d2-hero .d2-hero-inner{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;padding-block:32px}
+ .d2 .d2-hero .d2-h1{font-size:clamp(26px,8cqw,38px);overflow-wrap:anywhere;line-height:1.13}
+ .d2 .d2-hero .d2-lede{max-width:100%;font-size:13px;line-height:1.7}
+ .d2 .d2-nav .dc-wrap{flex-wrap:wrap;padding:11px 14px;gap:9px}
+ .d2 .d2-nav .d2-nav-cta{font-size:12px;padding:9px 14px;white-space:normal}
+ .d2 .d2-nav-cta svg{width:14px;height:14px}
+ .d2 .d2-nav-icons{justify-content:flex-end}
+ .d2 .d2-doc-foot button,.d2 .d2-actions .d2-btn,.d2 .d2-search button{font-size:12px;padding:10px 13px}
+ .d2 .d2-search{border-radius:14px;gap:6px}
+ .d2 .d2-search :is(input,select){min-height:32px;max-width:100%;flex:1 1 115px}
+ .d2 .d2-actions{gap:7px;flex-wrap:wrap}
+ .d2 .d2-fig{min-width:0;max-width:100%;min-height:0}
+ .d2 .d2-fig>svg{max-width:100%;max-height:255px}
+ .d2 .d2-cart-btn{min-width:34px}
+ .d2 .d2-grid:has(.d2-doc){grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+}
+@container medical (max-width:480px){
+ .d2 .d2-nav .d2-nav-icons{flex:1 0 35%}
+ .d2 .d2-nav .d2-nav-cta{flex:1 0 auto;justify-content:center}
+ .d2 .d2-nav .d2-nav-cta.ghost{flex:0 1 auto}
+ .d2 .d2-logo{font-size:18px}
+ .d2 .d2-topbar .dc-wrap{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:1100px){
+ .dc-shell .dc-tabs{justify-content:flex-start;overflow-x:auto;min-width:0;scrollbar-width:thin}
+ .dc-shell .dc-tab{flex-shrink:0}
+}
+@media(max-width:760px){
+ .dc-overlay .dc-head{padding:10px 12px;gap:7px;justify-content:space-between}
+ .dc-overlay .dc-head-brand{min-width:0;flex:1}
+ .dc-overlay .dc-head-title{font-size:12px}
+ .dc-overlay .dc-head-sub{display:none}
+ .dc-overlay .dc-head-actions{margin-left:auto;gap:6px}
+ .dc-overlay .dc-head .dc-tab{font-size:12px;padding:8px}
+ .dc-overlay .dc-head .dc-head-mark{display:none}
+ .dc-overlay .dc-rail-search{padding-top:8px}
+}
+

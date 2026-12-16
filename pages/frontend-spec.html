@@ -6,6 +6,8 @@
 <title>系统级规范 · 前端设计规范库</title>
 <link rel="stylesheet" href="css/frontend-base.css">
 <link rel="stylesheet" href="css/frontend-spec.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/playground.css">
 </head>
 <body class="spec-page sy-scope">
 <header class="fa-top" style="position:sticky">
@@ -13,12 +15,50 @@
   <div class="fa-brand"><span class="fa-logo" style="background:#4f46e5">S</span><span>系统级组件规范</span></div>
 </header>
 <main class="sy-scope spec-main">
-<section class="spec-intro"><p>THE SYSTEM BEHIND THE INTERFACE / 08</p><h1>好的界面，<br>从一套清晰的规则开始。</h1><span>调一组令牌，看组件如何响应。再进入 13 节规范，查看完整的组件状态与页面范式。</span></section>
-<section class="spec-lab" aria-labelledby="specLabTitle"><div class="spec-controls"><p class="spec-kicker">TOKEN PLAYGROUND</p><h2 id="specLabTitle">亲手调一套组件。</h2><label>圆角 <output id="specRadiusValue">12 px</output><input id="specRadius" type="range" min="0" max="24" value="12"></label><fieldset><legend>界面密度</legend><button type="button" data-lab-density="12" aria-pressed="true">紧凑</button><button type="button" data-lab-density="20" aria-pressed="false">舒展</button></fieldset><fieldset><legend>强调色</legend><button class="spec-color" type="button" data-lab-color="#476658" style="--choice:#476658" aria-label="苔绿色" aria-pressed="true"></button><button class="spec-color" type="button" data-lab-color="#465db2" style="--choice:#465db2" aria-label="鸢尾蓝" aria-pressed="false"></button><button class="spec-color" type="button" data-lab-color="#8761a5" style="--choice:#8761a5" aria-label="灰紫色" aria-pressed="false"></button></fieldset><pre id="specTokenCode"></pre><button class="spec-copy" type="button" id="specCopyTokens">复制这组 CSS 令牌 ↗</button><span class="spec-copy-status" id="specCopyStatus" role="status"></span></div><div class="spec-live-surface"><span class="spec-preview-label">LIVE COMPONENT / 实时预览</span><div id="specLive" class="spec-live"><div class="spec-live-top"><span>项目空间</span><b>进行中</b></div><h3>让每个组件，说同一种语言。</h3><p>间距、圆角与强调色，组成了界面的性格。</p><label>项目名称<input type="text" value="Design System / 2026" aria-label="预览项目名称"></label><div class="spec-live-list"><div><span>令牌与变量</span><b>08</b></div><div><span>组件与状态</span><b>24</b></div><div><span>布局与范式</span><b>07</b></div></div><button type="button" id="specPreviewAction" aria-pressed="false">选择这套风格</button><small>预览按钮可以切换选择状态。</small></div></div></section>
+<section class="spec-intro"><p>BAYSON / DESIGN TOKENS / 08</p><h1>组件与设计令牌</h1><span>实时调整组件和布局，对比不同设备上的效果，导出代码或 AI 提示词。下方保留令牌实验台与 13 节规范。</span></section>
+<section id="playground" aria-label="前端设计工作台">
+ <div class="pg-top"><div><small>BAYSON　/　UI STUDIO</small><h2>设计工作台</h2></div>
+ <div class="pg-ops"><a href="#tokens">令牌实验台 ↓</a><button type="button" id="pgReset">重置</button><button type="button" class="pg-primary" id="pgExport">代码与 AI 提示词 ↗</button></div></div>
+ <div class="pg-desk">
+ <aside class="pg-controls">
+ <h3>01　主题生成器</h3>
+ <div class="pg-scheme"><label>主色 <input type="color" value="#5059dc" id="pgColor"></label><output id="pgHex"></output>
+ <label><input type="checkbox" id="pgDark"> 深色</label></div>
+ <div id="palette" aria-label="点击色块复制色值"></div>
+ <div class="pg-field"><label for="pgRadius">圆角</label><output id="radiusNum"></output></div>
+ <input type="range" id="pgRadius" min="0" max="30" value="14">
+ <div class="pg-field"><label for="pgSpace">间距</label><output id="spaceNum"></output></div>
+ <input type="range" id="pgSpace" min="8" max="28" value="16">
+ <h3>02　组件与布局</h3>
+ <label>组件 <select id="pgComponent"><option value="board">业务看板</option><option value="button">按钮状态</option><option value="form">录入表单</option><option value="table">数据表格</option><option value="modal">弹窗反馈</option></select></label>
+ <label>导航 <select id="pgLayout"><option value="side">左侧栏</option><option value="top">顶部导航</option><option value="split">多栏布局</option></select></label>
+ <h3>03　动效实验室</h3>
+ <label>动效 <select id="pgMotion"><option value="rise">上移淡入</option><option value="load">加载进度</option><option value="zoom">缩放过渡</option><option value="scroll">滚动显现</option><option value="press">点击反馈</option><option value="none">无动画</option></select></label>
+ <div class="pg-field"><label for="pgSpeed">时长</label><output id="speedNum"></output></div>
+ <input type="range" min="100" max="1500" step="50" id="pgSpeed" value="450">
+ <button type="button" id="pgReplay">重播动效 ↻</button>
+ </aside>
+ <div class="pg-main">
+ <div class="pg-bar"><div class="pg-sizes" role="group" aria-label="预览尺寸"><button type="button" data-size="1200" aria-pressed="true">电脑</button><button type="button" data-size="768" aria-pressed="false">平板</button><button type="button" data-size="390" aria-pressed="false">手机</button></div><span id="pgSize"></span></div>
+ <div id="pgFrames">
+  <div class="pg-window" id="pgOld" hidden><small>A / 已固定</small><div class="pg-view"><iframe title="已固定的设计" sandbox="allow-scripts allow-forms"></iframe></div></div>
+  <div class="pg-window" id="pgNew"><small>B / 当前设计</small><div class="pg-view"><iframe title="当前设计" sandbox="allow-scripts allow-forms"></iframe></div></div>
+ </div>
+ <div class="pg-bar pg-bottom"><button id="pgPin" type="button">固定当前版本 A</button><button type="button" id="pgCompare" aria-pressed="false">对比初始设计</button><span>本地交互预览 · 演示数据</span></div>
+ <p id="pgTip" role="status"></p>
+ </div></div>
+ <dialog id="pgCode" aria-label="代码与 AI 提示词">
+ <div class="pg-top"><h2>导出设计</h2><button type="button" id="pgClose" aria-label="关闭">×</button></div>
+ <div class="pg-ops" id="pgTypes"><button type="button" data-type="prompt">AI 提示词</button><button type="button" data-type="full">完整页面</button><button type="button" data-type="html">HTML</button><button type="button" data-type="css">CSS</button><button type="button" data-type="js">JS</button></div>
+ <textarea id="pgSource" readonly aria-label="导出内容" spellcheck="false"></textarea>
+ <div class="pg-ops"><button type="button" class="pg-primary" id="pgCopy">复制内容</button><button type="button" id="pgSave">下载完整 HTML</button><span role="status" id="pgStatus"></span></div>
+ </dialog>
+</section>
+<section id="tokens" class="spec-lab" aria-labelledby="specLabTitle"><div class="spec-controls"><p class="spec-kicker">TOKEN PLAYGROUND</p><h2 id="specLabTitle">组件参数</h2><button type="button" class="lab-reset" id="specReset">恢复默认</button><label>圆角 <output id="specRadiusValue">12 px</output><input id="specRadius" type="range" min="0" max="24" value="12"></label><fieldset><legend>界面密度</legend><button type="button" data-lab-density="12" aria-pressed="true">紧凑</button><button type="button" data-lab-density="20" aria-pressed="false">舒展</button></fieldset><fieldset><legend>强调色</legend><button class="spec-color" type="button" data-lab-color="#476658" style="--choice:#476658" aria-label="苔绿色" aria-pressed="true"></button><button class="spec-color" type="button" data-lab-color="#465db2" style="--choice:#465db2" aria-label="鸢尾蓝" aria-pressed="false"></button><button class="spec-color" type="button" data-lab-color="#8761a5" style="--choice:#8761a5" aria-label="灰紫色" aria-pressed="false"></button></fieldset><pre id="specTokenCode"></pre><button class="spec-copy" type="button" id="specCopyTokens">复制这组 CSS 令牌 ↗</button><span class="spec-copy-status" id="specCopyStatus" role="status"></span></div><div class="spec-live-surface"><span class="spec-preview-label">LIVE COMPONENT / 实时预览</span><div id="specLive" class="spec-live"><div class="spec-live-top"><span>项目空间</span><b>进行中</b></div><h3>让每个组件，说同一种语言。</h3><p>间距、圆角与强调色，组成了界面的性格。</p><label>项目名称<input type="text" value="Design System / 2026" aria-label="预览项目名称"></label><div class="spec-live-list"><div><span>令牌与变量</span><b>08</b></div><div><span>组件与状态</span><b>24</b></div><div><span>布局与范式</span><b>07</b></div></div><button type="button" id="specPreviewAction" aria-pressed="false">选择这套风格</button><small>预览按钮可以切换选择状态。</small></div></div></section>
 <div class="spec-systems"><a href="frontend-ERP.html"><small>01 / OPERATIONS</small><b>工业工作台 ↗</b></a><a href="frontend-CRM.html"><small>02 / RELATIONSHIPS</small><b>销售画布 ↗</b></a><a href="frontend-SOP.html"><small>03 / PLAYBOOK</small><b>纸张手册 ↗</b></a><a href="frontend-BI.html"><small>04 / ANALYTICS</small><b>数据观测台 ↗</b></a><a href="frontend-OA.html"><small>05 / TEAMWORK</small><b>审批收件箱 ↗</b></a><a href="frontend-FIN.html"><small>06 / LEDGER</small><b>资金账簿 ↗</b></a></div>
     <article class="fs-category" id="syCategory">
       <header class="fs-cat-head">
-        <span class="fs-cat-icon">🧩</span>
+        <span class="fs-cat-icon">13</span>
         <div class="fs-cat-text">
           <h3 class="fs-cat-name">系统级规范 <span class="fs-cat-en">Enterprise UI</span></h3>
           <p class="fs-cat-desc">继续查阅 13 节完整规范：令牌、组件状态、反馈与页面范式。</p>
@@ -898,6 +938,7 @@
 
 
 <script src="js/frontend-spec.js"></script>
+<script src="js/playground.js"></script>
 <script src="js/frontend-token-lab.js"></script>
 </body>
 </html>

@@ -3,36 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="把 41 份笔记、78 个语义片段装进一间能拆开的小房子：7 个主题展台各有一个形态，拆解后能看清单个部件、它代表什么、命中了哪些片段。">
+    <meta name="description" content="把 42 份笔记、83 个语义片段装进一间能拆开的小房子：7 个主题展台各有一个形态，拆解后能看清单个部件、它代表什么、命中了哪些片段。">
     <meta name="theme-color" content="#070c12">
     <title>内容小屋 · 把知识装进一间能拆开的房子 | 陈柏贤</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="../images/sky/plane.svg">
     <link rel="stylesheet" href="../css/semantic-space.css">
+<style>.ss-arch{color:#91dcff;font-size:13px;white-space:nowrap;margin-left:auto}.ss-arch:hover{text-decoration:underline}@media(max-width:640px){.ss-brand em{display:none}}</style>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主内容</a>
 
     <header class="ss-top">
         <a class="ss-back" href="../index.html"><span aria-hidden="true">↖</span> 返回首页</a>
-        <span class="ss-brand">内容小屋 <em>CONTENT HOUSE</em></span>
-        <span class="ss-top-meta">41 DOCS / 78 CHUNKS / 7 DIORAMAS</span>
+        <span class="ss-brand">内容小屋 <em>bayson / CONTENT HOUSE</em></span>
+        <a class="ss-arch" href="islands.html">知识群岛 ↗</a><span class="ss-top-meta">42 DOCS / 83 CHUNKS / 7 DIORAMAS</span>
     </header>
 
     <main class="ss-main" id="main">
         <section class="ss-hero">
             <div>
-                <p class="ss-kicker">Lab / 01 <span>/</span> 可拆解的知识小屋</p>
-                <h1>把 <b data-stat="chunks">78</b> 段笔记，<br>装进一间能拆开的房子。</h1>
-                <p class="ss-lede">
-                    这 78 个片段来自 <strong>41 份笔记与项目案例</strong>，先切块、再向量化，最后按主题摆进屋里 7 个展台。
-                    每个展台有自己的形态——机器人、控制台、小工厂、数据塔——<strong>形态对应内容的性格，不按数量排座次</strong>。
-                    点一下房子，整间屋会按层拆开，能看清单个部件、它代表什么、背了哪些片段。
-                </p>
+                <p class="ss-kicker">LAB 01　 /　 KNOWLEDGE ISLAND</p>
+                <h1>内容小屋<span> · </span>知识岛</h1>
+                <p class="ss-lede">点开小屋，探索 <b data-stat="chunks">83</b> 个语义片段。也可以<a href="#ssForm">从一个问题出发 ↗</a></p>
             </div>
             <dl class="ss-stats">
-                <div><dt>笔记与案例</dt><dd data-stat="docs">41</dd></div>
-                <div><dt>语义片段</dt><dd data-stat="chunks">78</dd></div>
-                <div><dt>词表维度</dt><dd data-stat="vocab">2429</dd></div>
+                <div><dt>笔记与案例</dt><dd data-stat="docs">42</dd></div>
+                <div><dt>语义片段</dt><dd data-stat="chunks">83</dd></div>
+                <div><dt>词表维度</dt><dd data-stat="vocab">2621</dd></div>
                 <div><dt>展台</dt><dd>7 <small>DIORAMA</small></dd></div>
             </dl>
         </section>
@@ -43,9 +40,14 @@
                 <canvas class="ss-canvas" id="ssCanvas"></canvas>
                 <div class="ss-labels" id="ssLabels"><svg class="ss-leaders" aria-hidden="true"></svg></div>
 
+                <div class="ss-views se-ui" aria-label="场景控制">
+                    <button type="button" id="ssView">斜视</button>
+                    <button type="button" id="ssLight">切换白天</button>
+                    <button type="button" id="ssHelp" aria-controls="ssGuide" aria-expanded="false">操作指南</button>
+                </div>
                 <div class="ss-hud">
-                    <p class="ss-hud-k">内容小屋 <em>CONTENT HOUSE</em></p>
-                    <p class="ss-hud-m">本站 <b data-stat="docs">41</b> 份笔记 → <b>7</b> 个展台 · <b data-stat="chunks">78</b> 道片段灯条</p>
+                    <p class="ss-hud-k"><em>01</em>　ISLAND STUDIO</p>
+                    <p class="ss-hud-m">本站 <b data-stat="docs">42</b> 份笔记 → <b>7</b> 个展台 · <b data-stat="chunks">83</b> 道片段灯条</p>
                     <p class="ss-hud-hint">拖拽旋转 · 滚轮缩放 · 点部件看详情</p>
                 </div>
 
@@ -56,14 +58,14 @@
                         <span id="ssExplodeTxt">拆开房子</span>
                     </button>
                     <button class="ss-dock-btn" id="ssTour" type="button">自动演示</button>
-                    <button class="ss-dock-btn" id="ssLabels" type="button" aria-pressed="true">标注</button>
+                    <button class="ss-dock-btn" id="ssLabelToggle" type="button" aria-pressed="true">标注</button>
                     <button class="ss-dock-btn" id="ssSpin" type="button" aria-pressed="false">自转</button>
                     <button class="ss-dock-btn" id="ssReset" type="button">复位</button>
                 </div>
 
                 <div class="ss-inv se-ui" id="ssInv" aria-label="部件清单"></div>
 
-                <div class="ss-guide" id="ssGuide" hidden>
+                <div class="ss-guide se-ui" id="ssGuide" hidden>
                     <div class="ss-guide__card">
                         <p class="ss-guide__k">快速上手 <em>QUICK START</em></p>
                         <ul class="ss-guide__list">

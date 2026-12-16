@@ -1,192 +1,4 @@
-const canvas = document.getElementById('canvas-bg');
-const ctx = canvas ? canvas.getContext('2d') : null;
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-let particles = [];
-let animationFrameId = null;
-
-function resizeCanvas() {
-    if (!canvas || !ctx) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-
-class Particle {
-    constructor() { this.reset(); }
-
-    reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = (Math.random() - 0.5) * 0.5;
-        this.speedY = (Math.random() - 0.5) * 0.5;
-        this.opacity = Math.random() * 0.5 + 0.2;
-        this.pulse = Math.random() * Math.PI * 2;
-    }
-
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        this.pulse += 0.02;
-        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
-    }
-
-    draw() {
-        const glowSize = this.size + Math.sin(this.pulse) * 0.5;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, glowSize, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, glowSize * 2, 0, Math.PI * 2);
-        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, glowSize * 2);
-        gradient.addColorStop(0, `rgba(99, 102, 241, ${this.opacity * 0.3})`);
-        gradient.addColorStop(1, 'rgba(99, 102, 241, 0)');
-        ctx.fillStyle = gradient;
-        ctx.fill();
-    }
-}
-
-function initParticles() {
-    if (!canvas || !ctx || motionPreference.matches) {
-        particles = [];
-        if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
-        return;
-    }
-    particles = [];
-    const particleCount = Math.floor((canvas.width * canvas.height) / 22000);
-    for (let i = 0; i < Math.min(particleCount, 90); i++) particles.push(new Particle());
-}
-
-function animate() {
-    animationFrameId = null;
-    if (!canvas || !ctx || motionPreference.matches || document.hidden) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(particle => { particle.update(); particle.draw(); });
-    particles.forEach((p1, i) => {
-        particles.slice(i + 1).forEach(p2 => {
-            const dx = p1.x - p2.x;
-            const dy = p1.y - p2.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 150) {
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.strokeStyle = `rgba(99, 102, 241, ${0.1 * (1 - dist / 150)})`;
-                ctx.stroke();
-            }
-        });
-    });
-    animationFrameId = window.requestAnimationFrame(animate);
-}
-
-function startAnimation() {
-    if (!animationFrameId && !motionPreference.matches && !document.hidden) {
-        animationFrameId = window.requestAnimationFrame(animate);
-    }
-}
-
-if (canvas && ctx) {
-    resizeCanvas();
-    initParticles();
-    startAnimation();
-    window.addEventListener('resize', () => {
-        resizeCanvas();
-        initParticles();
-        startAnimation();
-    }, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden && animationFrameId) {
-            window.cancelAnimationFrame(animationFrameId);
-            animationFrameId = null;
-        } else {
-            startAnimation();
-        }
-    });
-    const onMotionPreferenceChange = () => {
-        if (motionPreference.matches && animationFrameId) {
-            window.cancelAnimationFrame(animationFrameId);
-            animationFrameId = null;
-        }
-        initParticles();
-        startAnimation();
-    };
-    if (motionPreference.addEventListener) motionPreference.addEventListener('change', onMotionPreferenceChange);
-    else if (motionPreference.addListener) motionPreference.addListener(onMotionPreferenceChange);
-}
-
-// Project cards get a gentle reveal and pointer-following light, with safe fallbacks.
-const projectCards = document.querySelectorAll('.project-card');
-projectCards.forEach(card => {
-    const detail = card.querySelector('.project-detail');
-    card.querySelectorAll('.project-expand-btn').forEach(button => {
-        button.setAttribute('aria-expanded', 'false');
-        if (detail && detail.id) button.setAttribute('aria-controls', detail.id);
-    });
-});
-
-if (!motionPreference.matches && 'IntersectionObserver' in window) {
-    const projectObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.remove('is-reveal-pending');
-                entry.target.classList.add('is-revealed');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-    projectCards.forEach(card => {
-        card.classList.add('is-reveal-pending');
-        projectObserver.observe(card);
-    });
-}
-
-if (!motionPreference.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    projectCards.forEach(card => {
-        card.addEventListener('pointermove', event => {
-            const bounds = card.getBoundingClientRect();
-            card.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
-            card.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
-        });
-        card.addEventListener('pointerleave', () => {
-            card.style.removeProperty('--pointer-x');
-            card.style.removeProperty('--pointer-y');
-        });
-    });
-}
-
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        const loading = document.getElementById('loading');
-        if (loading) loading.classList.add('hidden');
-    }, 800);
-});
-
-const sections = document.querySelectorAll('.section');
-if (motionPreference.matches || !('IntersectionObserver' in window)) {
-    sections.forEach(section => {
-        section.style.animationPlayState = 'running';
-        if (motionPreference.matches) {
-            section.style.opacity = '1';
-            section.style.transform = 'none';
-        }
-    });
-} else {
-    const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animationPlayState = 'running';
-                sectionObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    sections.forEach(section => {
-        section.style.animationPlayState = 'paused';
-        sectionObserver.observe(section);
-    });
-}
-
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 // ========== 工作经历展开与全屏阅读 ==========
 function syncExpButtons(box, expanded) {
     const detail = box.querySelector('.exp-box-detail');
@@ -241,21 +53,6 @@ expFullscreenModalEl?.addEventListener('close', () => {
     experienceOpener = null;
 });
 
-// ========== 项目卡片展开/收起 ==========
-function toggleProject(projId) {
-    const card = document.getElementById(projId);
-    if (!card) return;
-    setProjectExpanded(card, !card.classList.contains('expanded'));
-}
-
-function setProjectExpanded(card, expanded) {
-    card.classList.toggle('expanded', expanded);
-    const detail = card.querySelector('.project-detail');
-    card.querySelectorAll('.project-expand-btn').forEach(button => {
-        button.setAttribute('aria-expanded', String(expanded));
-        if (detail && detail.id) button.setAttribute('aria-controls', detail.id);
-    });
-}
 // ========== ERP 项目截图大图查看 ==========
 const erpImageDialog = document.getElementById('erpImageDialog');
 const erpImageTrigger = document.querySelector('.project-image-trigger[aria-controls="erpImageDialog"]');
@@ -284,7 +81,7 @@ if (erpImageDialog && erpImageTrigger && erpImageClose && typeof erpImageDialog.
     });
 }
 
-// 首屏流程：手动切换，支持方向键与 Home / End。
+// 关于我：手动切换，支持方向键与 Home / End。
 const labTabList = document.querySelector('.lab-flow[role="tablist"]');
 if (labTabList) {
     const tabs = Array.from(labTabList.querySelectorAll('[role="tab"]'));
@@ -317,135 +114,6 @@ if (labTabList) {
     selectLabTab(1);
     document.querySelector('.lab-stories').classList.add('is-interactive');
     labTabList.hidden = false;
-}
-
-// 分类使用现有项目数据；同一项目可以属于多个方向。
-const projectToolbar = document.querySelector('.project-toolbar');
-const projectFilters = Array.from(document.querySelectorAll('[data-project-filter]'));
-const filterStatus = document.querySelector('.project-filter-status');
-const filterAnimations = new WeakMap();
-let activeProjectFilter = 'all';
-function matchesProjectFilter(card, filter) {
-    return filter === 'all' || (card.dataset.categories || '').split(' ').includes(filter);
-}
-function applyProjectFilter(filter, animate = true) {
-    activeProjectFilter = filter;
-    let count = 0;
-    projectCards.forEach(card => {
-        filterAnimations.get(card)?.cancel();
-        const visible = matchesProjectFilter(card, filter);
-        card.hidden = !visible;
-        if (!visible) return;
-        // 筛选展示的卡片直接可见，避免滚动观察器留下待显示状态。
-        card.classList.remove('is-reveal-pending');
-        card.classList.add('is-revealed');
-        if (animate && !motionPreference.matches && typeof card.animate === 'function') {
-            filterAnimations.set(card, card.animate([
-                { opacity: 0, transform: 'translateY(10px)' },
-                { opacity: 1, transform: 'translateY(0)' }
-            ], { duration: 260, delay: Math.min(count * 30, 120), fill: 'backwards', easing: 'ease-out' }));
-        }
-        count++;
-    });
-    projectFilters.forEach(button => {
-        button.setAttribute('aria-pressed', String(button.dataset.projectFilter === filter));
-    });
-    if (filterStatus) filterStatus.textContent = filter === 'all'
-        ? `展示全部 ${count} 个项目` : `展示 ${count} 个相关项目`;
-}
-if (projectToolbar) {
-    projectFilters.forEach(button => {
-        const filter = button.dataset.projectFilter;
-        button.querySelector('.filter-count').textContent = Array.from(projectCards)
-            .filter(card => matchesProjectFilter(card, filter)).length;
-        button.addEventListener('click', () => applyProjectFilter(filter));
-    });
-    projectToolbar.hidden = false;
-}
-
-// 实践笔记与首屏案例链接共用定位逻辑。
-let caseHighlightTimer;
-let highlightedCase = null;
-function revealProjectCase(card, moveFocus = false) {
-    if (!matchesProjectFilter(card, activeProjectFilter)) applyProjectFilter('all', false);
-    if (card.classList.contains('project-card-expandable')) setProjectExpanded(card, true);
-    card.classList.remove('is-reveal-pending');
-    card.classList.add('is-revealed');
-    filterAnimations.get(card)?.cancel();
-    highlightedCase?.classList.remove('is-case-target');
-    clearTimeout(caseHighlightTimer);
-    highlightedCase = card;
-    card.classList.add('is-case-target');
-    caseHighlightTimer = setTimeout(() => {
-        card.classList.remove('is-case-target');
-        highlightedCase = null;
-    }, 2600);
-    if (moveFocus) {
-        const heading = card.querySelector('.project-title');
-        if (heading) {
-            heading.tabIndex = -1;
-            heading.focus({ preventScroll: true });
-        }
-    }
-    card.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start' });
-}
-function projectFromHash(hash) {
-    if (!hash) return null;
-    let id;
-    try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
-    const target = document.getElementById(id);
-    return target?.matches('.project-card') ? target : null;
-}
-document.querySelectorAll('a[href^="#proj"]').forEach(link => {
-    link.addEventListener('click', event => {
-        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const hash = link.getAttribute('href');
-        const card = projectFromHash(hash);
-        if (!card) return;
-        event.preventDefault();
-        if (window.location.hash !== hash) history.pushState(null, '', hash);
-        revealProjectCase(card, true);
-    });
-});
-window.addEventListener('hashchange', () => {
-    const card = projectFromHash(window.location.hash);
-    if (card) revealProjectCase(card);
-});
-const initialProjectCase = projectFromHash(window.location.hash);
-if (initialProjectCase) {
-    // 等待首次布局与浏览器的原生锚点定位后再校正位置。
-    window.addEventListener('load', () => requestAnimationFrame(() => revealProjectCase(initialProjectCase)), { once: true });
-}
-
-// 关于我：观察器就绪后才启用依次入场，无 JS 时内容保持可读。
-const aboutLayout = document.querySelector('.about-layout');
-if (aboutLayout && !motionPreference.matches && 'IntersectionObserver' in window) {
-    const aboutObserver = new IntersectionObserver((entries, observer) => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        aboutLayout.classList.remove('is-about-pending');
-        aboutLayout.classList.add('is-about-visible');
-        observer.disconnect();
-    }, { threshold: 0.08 });
-    aboutLayout.classList.add('is-about-pending');
-    aboutObserver.observe(aboutLayout);
-}
-
-// 后半页卡片依次出现；减少动态效果或无观察器时直接展示。
-const footerRevealCards = document.querySelectorAll('[data-footer-reveal]');
-if (!motionPreference.matches && 'IntersectionObserver' in window) {
-    const footerObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.remove('is-footer-pending');
-            entry.target.classList.add('is-footer-visible');
-            observer.unobserve(entry.target);
-        });
-    }, { threshold: 0.05 });
-    footerRevealCards.forEach((card, index) => {
-        card.style.setProperty('--footer-delay', ((index % 3) * 55) + 'ms');
-        card.classList.add('is-footer-pending');
-        footerObserver.observe(card);
-    });
 }
 
 // 复制仅在访客点击时执行；失败时展示可手动复制的地址。
@@ -482,3 +150,103 @@ if (copyGithubButton && contactCopyStatus) {
         }
     });
 }
+
+// Keep the original project anchors shareable, including links from the demo gallery.
+const cards = [...document.querySelectorAll('.project-card')];
+const filters = [...document.querySelectorAll('.project-filter')];
+const more = document.querySelector('.more-projects');
+let filter = 'featured';
+function showProjects() {
+    const expanded = filter === 'all';
+    const shown = filter === 'featured' ? cards.slice(0,3)
+        : cards.filter(card => expanded || card.dataset.categories.split(' ').includes(filter));
+    cards.forEach(card => card.hidden = !shown.includes(card));
+    filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.projectFilter === filter));
+    more.hidden = !['featured','all'].includes(filter) || cards.length <= 3;
+    more.textContent = expanded ? '收起项目 ↑' : '查看全部 ' + cards.length + ' 个项目 ↓';
+    more.setAttribute('aria-expanded', expanded);
+    document.getElementById('filterStatus').textContent = '当前展示 ' + shown.length + ' 个项目';
+}
+filters.forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.projectFilter;
+    showProjects();
+}));
+more.addEventListener('click', () => {
+    filter = filter === 'all' ? 'featured' : 'all';
+    showProjects();
+    if (filter === 'all') cards[3].querySelector('a').focus({preventScroll:true});
+    else document.getElementById('projects').scrollIntoView();
+});
+function openProject() {
+    const target = cards.find(card => '#' + card.id === location.hash);
+    for (const card of cards) {
+        const dialog = card.querySelector('dialog');
+        if (card !== target && dialog.open) dialog.close();
+    }
+    if (!target) return;
+    if (target.hidden) {
+        filter = 'all';
+        showProjects();
+    }
+    const dialog = target.querySelector('dialog');
+    if (!dialog.open) {
+        target.scrollIntoView({block:'center',behavior:'instant'});
+        dialog.showModal();
+        dialog.scrollTop = 0;
+    }
+}
+for (const card of cards) {
+    const dialog = card.querySelector('dialog');
+    dialog.querySelector('.case-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+        if (location.hash === '#' + card.id) {
+            history.replaceState(null,'',location.pathname + location.search + '#projects');
+            card.querySelector('a').focus({preventScroll:true});
+        }
+    });
+}
+showProjects();
+addEventListener('hashchange', openProject);
+openProject();
+
+const egg = document.querySelector('#eggModal');
+const select = document.querySelector('#eggSelect');
+const routes = {life:'life-guide',work:'work',design:'frontend-style',troubleshooting:'troubleshooting',docs:'doc-templates',snippets:'snippets'};
+const eggMessage = document.querySelector('#eggMsg');
+const places = document.querySelector('.egg-places');
+const placeNames = ['人生指南','工作经验','前端设计规范库','问题排查','文档模板','命令与代码片段'];
+const placeIcons = [
+    'M12 20C9 17 6 17 2 17V4c4 0 7 0 10 3 3-3 6-3 10-3v13c-4 0-7 0-10 3Zm0 0V7',
+    'M3 7h18v13H3zM9 7V4h6v3M3 12h18m-9-1v3',
+    'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+    'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 11h2l2-4 2 6 2-3',
+    'M5 3h10l4 5v13H5z M14 3v6h5 M9 12h6m-6 4h6',
+    'M7 7l-5 5 5 5m10-10 5 5-5 5m-3-14-4 18'
+];
+Object.keys(routes).forEach((key,index) => {
+    const link = document.createElement('a');
+    link.href = 'pages/'+routes[key]+'.html?requirePassword=1';
+    link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+placeIcons[index]+'"/></svg>'+placeNames[index];
+    places.append(link);
+});
+let taps = 0, lastTap = 0;
+document.querySelector('.avatar').addEventListener('click', () => {
+    if (Date.now() - lastTap > 800) taps = 0;
+    lastTap = Date.now();
+    if (++taps < 3) return;
+    taps = 0;
+    select.value = '';
+    eggMessage.textContent = '';
+    egg.showModal();
+    select.focus();
+});
+document.querySelectorAll('#eggClose,#eggCancel').forEach(button => button.addEventListener('click', () => egg.close()));
+document.querySelector('#eggConfirm').addEventListener('click', () => {
+    if (routes[select.value]) location.href = 'pages/'+routes[select.value]+'.html?requirePassword=1';
+    else eggMessage.textContent = '请先选择要访问的内容。';
+});
+document.querySelectorAll('.case-dialog,#eggModal,#expFullscreenModal').forEach(dialog => {
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
+});

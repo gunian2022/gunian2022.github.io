@@ -1,0 +1,13 @@
+/* Local access screens share a single visual identity. */
+#gate{--key:#8bbcff;background:radial-gradient(ellipse 42% 60% at 50% 46%,#273e70,transparent),radial-gradient(circle,#a2c6ff26 .8px,transparent 1px) 50% 50%/23px 23px,#0a1326;color-scheme:dark;overflow-y:auto;z-index:999;padding:20px}
+#gate .gate-card{border-radius:24px;width:min(394px,calc(100vw - 40px));max-width:100%;background:linear-gradient(130deg,#1e3150f5,#101d34);border:1px solid #e1f1ff30;box-shadow:0 30px 80px #03071160,inset 0 1px #ffffff0d;padding:clamp(24px,5vw,36px);text-align:left;color:#eef6ff}
+#gate .entry-home{display:flex;align-items:center;font:700 22px/1.2 system-ui,sans-serif;text-decoration:none;color:#fff;letter-spacing:-1px;margin-bottom:28px;gap:8px}
+#gate .entry-home span{margin-left:auto;font-size:13px;color:#d7e8ff;letter-spacing:0;font-weight:500}
+#gate .entry-home:hover span{color:var(--key)}
+#gate h2{font:700 25px/1.4 "Microsoft YaHei",sans-serif;color:white;margin:0 0 6px}
+#gate p,#gate label{color:#b9c9de;font-size:13px}
+#gate input{display:block;width:100%;margin:14px 0 0;border:1px solid #b2d3ff35;border-radius:11px;background:#0b182e;color:white;padding:0 15px;height:47px;text-align:left;font-size:16px;letter-spacing:normal}
+#gate input:focus{border-color:var(--key);outline:3px solid #83bfff24}
+#gate button{margin:16px 0 0;width:100%;font-size:15px;font-weight:700;border:none;cursor:pointer;color:#08162c;background:var(--key);border-radius:11px;min-height:45px}
+#gate button:hover{filter:brightness(1.09)}
+#gate .gate-error,#gate #gateMsg{color:#ffacb3;margin:9px 0 0;font-size:13px}

@@ -17,10 +17,11 @@
 | 第三方库 | [`js/vendor/three/three.min.js`](../../../js/vendor/three/three.min.js)（Three.js r149 UMD，本地 vendor，608 KB） |
 | 数据文件 | [`data/semantic-space/space.js`](../../../data/semantic-space/space.js)（`window.SS_DATA`）、`space.json`（同内容，供工具读取） |
 | 数据管线 | [`script/build-semantic-space.py`](../../../script/build-semantic-space.py)（纯标准库，可离线重跑） |
-| 语料来源 | `pages/AI.html` 的 35 条知识卡 + `index.html` 的 6 个项目案例，共 41 份 |
-| 规模 | 78 个片段 · 词表 2429 维 · 7 个主题展台 · 5 个结构壳 · 12 个预设问题 |
+| 语料来源 | `pages/AI.html` 的 35 条知识卡 + `index.html` 的 7 个项目案例，共 42 份 |
+| 规模 | 83 个片段 · 词表 2621 维 · 7 个主题展台 · 5 个结构壳 · 12 个预设问题 |
+| 图标 | images/sky/plane.svg |
 | 访问控制 | 无 |
-| 文档更新 | 2026-10-26 |
+| 文档更新 | 2026-12-16 |
 
 ## 2. 页面定位
 
@@ -34,8 +35,8 @@
 | # | 区块 | 锚点 / 标识 | 主要内容 | 源码位置 |
 | --- | --- | --- | --- | --- |
 | 1 | 跳转链接 | `.skip-link` | 跳到主内容 | 第 12 行 |
-| 2 | 顶栏 | `.ss-top` | 返回首页、「内容小屋 / CONTENT HOUSE」、右侧 `41 DOCS / 78 CHUNKS / 7 DIORAMAS` | 第 15–19 行 |
-| 3 | 首屏 | `.ss-hero` | 眉题、标题、说明、右侧 2×2 统计（41 / 78 / 2429 / 7） | 第 22–39 行 |
+| 2 | 顶栏 | `.ss-top` | 返回首页、知识群岛、「内容小屋 / CONTENT HOUSE」、右侧 `42 DOCS / 83 CHUNKS / 7 DIORAMAS` | 第 15–19 行 |
+| 3 | 首屏 | `.ss-hero` | 眉题、标题、说明、横排统计（42 / 83 / 2621 / 7） | 第 22–39 行 |
 | 4 | 三维舞台 | `.ss-rig` `#ssStage` `#ssCanvas` | Three.js 小屋、标注层、HUD、状态条、工具条、部件清单、引导卡、加载态 | 第 41–84 行 |
 | 5 | 检索带 | `.ss-search` | 左查询卡 + 右面板两栏 | 第 86 行 |
 | 6 | 查询卡 | `.ss-query` `#ssForm` | 输入框、向量 / BM25 模式切换、12 个预设问题 +「看另外 6 个问题」、命中分布 | 第 87–105 行 |
@@ -47,9 +48,10 @@
 
 ## 4. 布局
 
+- 群岛入口位于小屋品牌右侧，窄屏保留跳转。
 - **容器**：`.ss-main` `width: min(1180px, calc(100% - 56px))` 居中。
-- **首屏**：`grid-template-columns: minmax(0,1fr) 300px`，`align-items: end`，`padding: 52px 0 30px`。
-- **三维舞台**：`.ss-stage` 固定 `640px`；`overflow: hidden`，`touch-action: none`。
+- **首屏**　横排标题与统计，760px 以下纵排并将统计压为一行。
+- **三维舞台**　桌面使用 `clamp(565px,calc(100svh - 252px),790px)`，窄屏使用 `clamp(465px,65svh,620px)`。
 - **检索带**：`grid-template-columns: 372px minmax(0, 1fr)`，`gap: 18px`；右面板固定 `470px`，内部 `flex` 分三段，召回列表 `flex: 1` 内部滚动。
 - **舞台浮层**：HUD 左上（`top:16 left:20`）；部件清单左侧（`left:14 top:96`，宽 `180px`，`max-height: calc(100% - 190px)`）；状态条底部居中（`bottom:66`）；工具条底部居中（`bottom:15`）；引导卡右下（`right:16 bottom:62`）。z-index 依次为标注 3、HUD/清单/状态 4、工具条/提示 5、加载 6、引导 7。
 - **上下文装配**：整宽卡片，`grid` 行高 8 条；槽位 `grid-template-columns: 18px minmax(0,1fr) 54px`。
@@ -60,15 +62,16 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 群岛链接 | .ss-arch | #91dcff |
 | 页面底色 | `--ss-bg` | `#070c12` |
 | 纸面 | `--ss-paper` | `#0a1119` |
 | 卡片表面 | `--ss-surface` | `#0e1722` |
 | 凹陷底（输入框、模式切换） | `--ss-sink` | `#0b1420` |
 | 正文 | `--ss-ink` | `#e6eef6` |
-| 次要文字 | `--ss-muted` | `#93a7b8` |
-| 极弱标注 | `--ss-faint` | `#6b8092` |
+| 次要文字 | `--ss-muted` | `#aabbd8` |
+| 极弱标注 | `--ss-faint` | `#96a8c9` |
 | 描边 | `--ss-line` | `rgba(140,180,205,.16)` |
-| 主色（发光、命中、主按钮） | `--ss-primary` | `#4ff0dc` |
+| 主色（发光、命中、主按钮） | `--ss-primary` | `#8adfff` |
 | 辅色 | `--ss-secondary` | `#7fb4ff` |
 | 溢出 / 丢弃 | `--ss-warn` | `#ff8a6b` |
 | 主题色 · 提示词 | `--ss-c-prompts` | `#4f7ef0` |
@@ -85,7 +88,7 @@
 
 | 角色 | 字号 / 字重 | 说明 |
 | --- | --- | --- |
-| 首屏 `h1` | `clamp(30px, 4vw, 47px)` / 650 | 关键词数字用主色 + `text-shadow` 发光 |
+| 首屏 `h1` | `clamp(26px,3vw,40px)` | 内容小屋 · 知识岛 |
 | 区块标题 | 22px / 650 | 上下文装配 `h2` |
 | 面板标题 | 12–16px / 600 | 查询卡、召回列表头、部件名 |
 | 正文 | 12–13.5px，行高 1.7–1.85 | 详情原文保留换行 |
@@ -117,11 +120,13 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 海图入口 | .ss-arch | 返回知识群岛 |
+| 舞台设置 | `#ssView、#ssLight、#ssHelp` | Three.js 知识岛增加地形、松树、栈桥、昼夜照明和三种视角，修复标注开关 |
 | 三维引擎入口 | `SSEngine.create()` | 创建 renderer / scene / camera，程序化生成全部几何与材质 |
 | 结构壳 | `buildBase()` `buildFloor()` `buildWalls()` `buildRoof()` `buildChimney()` | 5 个 shell 部件，各自的位移方向写在 `delta` / `dRot` 里 |
 | 主题展台 | `DIO.rules/prompts/design/agent/automation/product/project()` | 7 个专属形态；返回 `{ group, anchorY, accent, spin }` |
 | 展台布置 | `buildDioramas()` | 7 个展台按环均匀排在 `RING_R = 0.78` 的圆上，`inner.rotation.y` 朝向圆心 |
-| 片段灯条 | `buildCells()` | 每个展台背部一根竖列，段数 = 该主题片段数，合计 78 道 |
+| 片段灯条 | `buildCells()` | 每个展台背部一根竖列，段数 = 该主题片段数，合计 83 道 |
 | 部件注册 | `registerPart()` | 统一管理 `subs`（可独立位移的子对象）与 `mats`（可调透明度的材质） |
 | 布局应用 | `applyLayout(e)` | 按拆解进度 `e` 插值每个 sub 的 `position` 与 `rotation` |
 | 包围盒 | `collectFrameBoxes()` `boundsBoxAt()` | 收集「真实」子包围盒；避免联合 AABB 造出幽灵角 |
@@ -131,7 +136,7 @@
 | 选中描边 | `buildOutline()` | `EdgesGeometry` 描边，`userData.noOutline` 的灯条跳过 |
 | 选中光晕 | `buildGlow()` | Sprite + 径向纹理，跟随部件包围盒尺寸 |
 | 部件清单 | `renderInventory()` `syncInventory()` | 左下常驻，分「结构壳 / 主题展台」两组，点击跳转选中 |
-| 标注层 | `ensureLabel()` `updateLabels()` | DOM 叠层 + SVG 引线；左右分列按 y 排序避让 |
+| 标注层 | `ensureLabel()` `updateLabels()` | DOM 叠层 + SVG 引线；桌面为清单预留空间，结构在左，主题在右。窄屏按投影左右分列 |
 | 主题形态表 | `TOPIC_FORM` | 每个主题的形态名与设计说明，同时喂给部件详情面板 |
 | 结构壳文案 | `SHELL_META` | 5 个 shell 的 `name` / `desc` / `specs` |
 | 预设问题 | `renderPresets()` `runPreset()` | 12 个，默认显示 6 个，`#ssMore` 展开 |
@@ -144,10 +149,12 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 航行 | 知识群岛 ↗ | .ss-arch | 打开群岛 | islands.html |
+| 舞台设置 | 视角、昼夜、操作指南 | `#ssView、#ssLight、#ssHelp` | 切换相机、光照或展开帮助 | 本页 |
 | 返回首页 | ↖ 返回首页 | `.ss-back` | 跳转 | `../index.html` |
 | 拆开 / 合上房子 | 拆开房子 / 合上房子 | `#ssExplode` | 切换拆解状态（`aria-pressed`） | 本页 |
 | 自动演示 | 自动演示 | `#ssTour` | 逐个展台选中巡览 | 本页 |
-| 标注 | 标注 | `#ssLabels` | 开关标注层（`aria-pressed`） | 本页 |
+| 标注 | 标注 | `#ssLabelToggle` | 开关标注层（`aria-pressed`） | 本页 |
 | 自转 | 自转 | `#ssSpin` | 开关自动旋转（`aria-pressed`） | 本页 |
 | 复位 | 复位 | `#ssReset` | 相机回默认角度、合上、取消选中 | 本页 |
 | 部件清单项 | 基座 / 地板 / … / 代理规则 / … | `.ss-inv__item` | 选中该部件并拆解、右侧显示参数 | 本页 |
@@ -157,13 +164,18 @@
 | 展开问题 | 看另外 6 个问题 / 收起问题 | `#ssMore` | 显示或隐藏后 6 个 | 本页 |
 | 召回条目 | 标题 / 分数 / 摘要 | `.ss-hit` | 选中片段并替换右侧为详情 | 本页 |
 | 返回列表 | ← 返回召回列表 | `#ssDetailClose` `#ssPartClose` | 关闭详情 / 部件面板 | 本页 |
-| 原文链接 | 在原文里查看 ↗ | `#ssDetailLink` `#ssPartLink` | 按主题跳到 `AI.html#prompts` 等锚点；项目实践跳 `index.html#projects` | 新窗口 |
+| 原文链接 | 在原文里查看 ↗ | `#ssDetailLink` `#ssPartLink` | 片段直达具体笔记或项目，展台按主题跳到 `AI.html#prompts` 等锚点；项目实践跳 `index.html#projects` | 新窗口 |
 | 部件内片段 | `#01 标题` | `.ss-part-chunks li` | 选中该片段并在屋里定位 | 本页 |
 | 预算滑块 | 窗口预算 | `#ssBudget` | 120–480 tokens，步长 20 | 本页 |
 | 引导关闭 | 开始探索 | `#ssGuideOk` | 关闭并写 `localStorage['ss-guide-seen']` | 本页 |
 | 页脚 | 继续看项目案例 ↗ | `.ss-foot a` | 跳转 | `../index.html#projects` |
 
 ## 8. 交互与状态
+
+- 通过顶栏链接进入群岛，原查询和拆解不依赖航行状态。
+- 初始为夜景与斜视。`#ssLabels` 只承载标注。点击操作指南打开帮助。岛屿由两组静态几何体组成，拆解时缩回，不参与片段拾取。
+
+- 初始化时立即运行首次示例，避免异步覆盖已输入的查询。详情链接从 docs[].url 获取，旧数据回退到主题锚点。
 
 - **进入页面**：加载数据 → 建场景 → 520ms 后自动跑第 1 个预设问题，让空间立刻有意义。
 - **点击舞台**：点到空白处取消选中；点到片段灯条先选部件再选片段；点到其他部件直接选部件。
@@ -181,8 +193,9 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤640px | 隐藏品牌英文，保留群岛入口 |
 | `max-width: 1160px` | 检索带改 `340px + 1fr` |
-| `max-width: 1080px` | 检索带单列；舞台 580px；首屏单栏、统计卡最宽 420px |
+| `max-width: 1080px` | 检索带单列，920px 以下舞台高 545px，900px 以下标注初始关闭 |
 | `max-width: 880px` | 舞台 520px；工具条收紧；部件清单收窄到 156px |
 | `max-width: 760px` | 容器 32px 边距；顶栏 54px、隐藏右侧技术标注；舞台 470px；部件清单变底部横向一行（`max-height: 34px`，隐藏 meta）；状态条上移到 `bottom: 100px`；隐藏「自转」；标注降为紧凑卡 |
 | `max-width: 420px` | 工具条撑满并均分 |
@@ -192,7 +205,8 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
-| 语料范围（多收哪些页） | `script/build-semantic-space.py` 的 `parse_cards()` / `parse_projects()` |
+| 群岛入口 | pages/semantic-space.html 的 .ss-arch |
+| 语料范围（多收哪些页） | `script/build-semantic-space.py` 的 `parse_cards()` / `parse_projects()`，保留 article 起始标签的 class、id 属性及顺序 |
 | 切块粒度（片段多少） | 同文件 `chunk_doc()` 的 `min_len / target / hard_max` |
 | 预设问题 | 同文件 `PRESET_QUERIES`，改完必须重跑脚本 |
 | 三维布局 | 同文件 `layout()` / `normalize_coords()`；`mode` 可选 `whiten` / `scaled` |
@@ -214,6 +228,6 @@
 - **拆解不能穿模**：屋顶抬升量必须让屋面最低点高于展台最高点（当前 2.64 > 2.21）。改 `RING_Y`、`ROOF_DY` 或展台高度后，必须重新核对这条；`explode=1` 时的层级关系是这页的硬约束。
 - **取景不要退回二分法**：`frameDistance()` 用解析法逐「真实子包围盒」解算。若退回「联合 AABB 8 角 + project 二分」，拆解态会被幽灵角推远，模型缩成一小块——这是已经踩过的坑。
 - **机械件运转与停帧**：`tick()` 里 `S.explode > 0.35` 会强制逐帧渲染，因为齿轮在转。把这段删掉，拆解后机械件会卡住。
-- **数字一致性**：首屏 `78` / `41` / `2429` 来自数据，改语料后页面会自动变；但 `.ss-lede` 里的「41 份笔记与项目案例」是写死的，要一起改。
+- **数字一致性**　统计取自数据。改语料后同步检查页头统计和预设问题。
 - **诚实边界**：向量是 TF-IDF + SVD（LSA），不是神经 embedding。原先页面「方法说明」区块里有这条说明，该区块已移除；若日后重新展示方法说明，这句话要一起带上，否则等于虚假宣传。
 - **必须同步**：本文件 + [`docs/design/README.md`](../README.md) 页面索引 + [`docs/change.md`](../../change.md) 的「语义空间」章节。

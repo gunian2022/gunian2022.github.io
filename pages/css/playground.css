@@ -1,0 +1,47 @@
+:root{--pg-soft:#f1f2ff;--pg-line:#dde1f1;--pg-note:#53627f;--pg-radius:12px}
+#tokens,#playground{scroll-margin-top:80px}
+#playground{background:white;color:var(--atlas-ink);border-radius:20px;border:1px solid var(--pg-line);margin-bottom:35px;box-shadow:0 12px 36px #3a449b09;overflow:clip;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+#playground :is(h2,h3,p){margin:0}
+#playground h2{font-size:23px;letter-spacing:-.035em}
+#playground small{font:600 11px/1.6 Consolas,monospace;color:var(--violet);letter-spacing:.13em}
+.pg-top,.pg-ops,.pg-desk,.pg-bar,.pg-scheme,.pg-field,.pg-sizes,.pg-controls label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pg-top,.pg-field,.pg-bar,.pg-controls label,.pg-scheme{justify-content:space-between}
+.pg-top{padding:20px 26px;border-bottom:1px solid var(--pg-line)}
+#playground a{font-size:13px;color:var(--violet);padding-right:10px}
+#playground button,#playground select{cursor:pointer;color:inherit;background:white;border:1px solid var(--pg-line);font-weight:600;line-height:1.5;font-family:inherit;font-size:13px;padding:9px 13px;min-height:37px;border-radius:10px}
+#playground button:is(:hover,[aria-pressed=true],.pg-primary){background:var(--violet);border-color:var(--violet);color:white}
+#playground :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.pg-desk{display:grid;grid-template-columns:275px minmax(0,1fr);gap:0;align-items:stretch}
+.pg-controls{padding:23px;border-right:1px solid var(--pg-line)}
+#playground h3{font-size:15px;margin-bottom:16px}
+#playground h3:not(:first-child){border-top:1px solid var(--pg-line);padding-top:18px;margin-top:20px}
+.pg-controls>label,.pg-field{margin-top:11px}
+.pg-controls label{font-size:13px;color:var(--pg-note);gap:6px}
+.pg-controls select{width:70%}
+.pg-controls input{accent-color:var(--violet);cursor:pointer}
+.pg-controls input[type=range]{width:100%;margin:6px 0}
+.pg-controls input[type=color]{width:31px;height:31px;padding:0;border:none;background:none}
+.pg-controls output{font:13px Consolas,monospace;color:var(--pg-note)}
+#palette{display:flex;gap:3px;margin:8px 0 15px}
+#playground #palette button{width:12%;padding:0;min-height:26px;border-radius:6px}
+#playground #pgReplay{width:100%;margin-top:10px}
+.pg-main{min-width:0;background:radial-gradient(#c5c9eb96 .8px,transparent 1px) 0 0/15px 15px,#f4f5fe;padding:21px}
+.pg-bar{font-size:12px;color:var(--pg-note)}
+.pg-bottom{justify-content:flex-start}
+.pg-bottom span{margin-left:auto}
+#pgFrames{display:flex;align-items:flex-start;gap:16px;margin:20px 0}
+.pg-window{flex:1;min-width:0}
+.pg-window[hidden]{display:none}
+#playground .pg-window small{display:block;color:var(--pg-note);margin-bottom:7px}
+.pg-view{position:relative;width:100%;max-width:100%;overflow:hidden;box-shadow:0 6px 27px #24348315;border-radius:12px;outline:1px solid var(--pg-line)}
+.pg-view iframe{display:block;position:absolute;left:50%;translate:-50% 0;transform-origin:top center;background:white;border:0;max-width:none}
+#playground #pgTip{color:var(--pg-note);font-size:12px;margin-top:10px}
+#pgCode{margin:auto;border:none;padding:22px;color:inherit;width:min(94vw,810px);max-height:90svh;border-radius:20px;box-shadow:0 18px 100px #16163350}
+#pgCode::backdrop{background:#11192f88;backdrop-filter:blur(6px)}
+#pgCode .pg-top{padding:0 0 14px;margin-bottom:15px}
+#pgSource{display:block;width:100%;background:#101932;color:#dcf5ff;resize:vertical;height:42svh;font:14px/1.8 Consolas,monospace;padding:18px;border:none;border-radius:14px;margin:18px 0}
+@media(max-width:1050px){.pg-desk{grid-template-columns:245px minmax(0,1fr)}.pg-controls,.pg-main{padding:16px}#pgFrames{display:grid;grid-template-columns:minmax(0,1fr)}.pg-bottom span{margin:0}}
+@media(max-width:760px){.pg-desk{display:flex;flex-direction:column}.pg-top{padding:16px}.pg-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;border:none}.pg-controls>*{min-width:0}.pg-controls>:is(h3,.pg-scheme,#palette,#pgReplay){grid-column:1/-1}#playground .pg-controls h3{margin:0;padding-top:8px}.pg-controls .pg-field,.pg-controls>label{margin:0}.pg-controls>label{display:grid;grid-template-columns:100%}.pg-controls select{width:100%}.pg-controls input[type=range]{margin:auto}#palette{margin:0}#playground button{font-size:12px;padding:8px 10px}.pg-ops,.pg-sizes{gap:5px}.pg-bottom span{width:100%}#pgCode{padding:16px}#playground .pg-controls>label:has(#pgMotion){grid-column:1/-1}}
+
+
+.pg-view iframe{border-radius:0}

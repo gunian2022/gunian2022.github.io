@@ -74,10 +74,11 @@
         bindUI();
         initEngine();
 
-        maybeShowGuide();
+
 
         var first = DATA.queries && DATA.queries[0];
-        if (first) window.setTimeout(function () { runPreset(first); }, 520);
+        // Initialize before user input so the preset cannot replace a live search.
+        if (first) runPreset(first);
     }
 
     function fail(title, detail) {
@@ -119,6 +120,7 @@
             labelLayer: $('#ssLabels'),
             data: DATA,
             colors: COLORS,
+            onLayout: syncExplode,
             onSelectPart: function (key) {
                 if (key) showPart(key);
                 else showResults();
@@ -134,6 +136,7 @@
             return;
         }
 
+        engine.setLabels($("#ssLabelToggle").getAttribute("aria-pressed") === "true");
         PART_INDEX = {};
         engine.parts.forEach(function (p) { PART_INDEX[p.key] = p; });
 
@@ -148,6 +151,9 @@
         var cv = $('#ssCanvas');
         if (cv) cv.style.display = 'none';
         if ($('#ssLabels')) $('#ssLabels').style.display = 'none';
+        stage.querySelectorAll('.ss-dock,.ss-views,.ss-inv,.ss-hud,.ss-status').forEach(function (el) {
+            el.hidden = true;
+        });
 
         var box = document.createElement('div');
         box.className = 'ss-fallback';
@@ -408,7 +414,7 @@
         $('#ssDetailLen').textContent = (c.x || '').length + ' 字 / ' + tokensOf(c) + ' tok';
         $('#ssDetailSource').textContent = (DOC_BY_ID[c.d] && DOC_BY_ID[c.d].title) || '笔记片段';
         $('#ssDetailText').textContent = c.x || '';
-        $('#ssDetailLink').href = ANCHORS[c.c] || '../pages/AI.html';
+        $('#ssDetailLink').href = (DOC_BY_ID[c.d] && DOC_BY_ID[c.d].url) || ANCHORS[c.c] || '../pages/AI.html';
 
         v.results.hidden = true;
         v.part.hidden = true;
@@ -787,17 +793,11 @@
             : '点一下房子，整间屋会拆开';
     }
 
-    function maybeShowGuide() {
-        var g = $('#ssGuide');
-        if (!g) return;
-        try { if (localStorage.getItem('ss-guide-seen')) return; } catch (e) { return; }
-        g.hidden = false;
-    }
-
     function dismissGuide() {
         var g = $('#ssGuide');
         if (!g || g.hidden) return;
         g.hidden = true;
+        $('#ssHelp').setAttribute('aria-expanded','false');
         try { localStorage.setItem('ss-guide-seen', '1'); } catch (e) {}
     }
 
@@ -846,7 +846,9 @@
         }
         var stageEl = $('#ssStage');
         if (stageEl) {
-            stageEl.addEventListener('pointerdown', dismissGuide, { once: true });
+            stageEl.addEventListener('pointerdown', function (event) {
+                if (!event.target.closest('#ssGuide, #ssHelp')) dismissGuide();
+            });
         }
 
         var detailClose = $('#ssDetailClose');
@@ -868,24 +870,44 @@
         bindDock();
     }
 
+    function syncExplode(expanded) {
+        $('#ssExplode').setAttribute('aria-pressed', String(expanded));
+        $('#ssExplodeTxt').textContent = expanded ? '合上房子' : '拆开房子';
+    }
+
     function bindDock() {
+        var angle = 0;
+        $('#ssView').title = '切换斜视、正视或俯视';
+        $('#ssView').addEventListener('click', function () {
+            if (!engine) return;
+            angle = (angle + 1) % 3;
+            engine.setView(angle);
+            this.textContent = ['斜视','正视','俯视'][angle];
+            $('#ssSpin').setAttribute('aria-pressed', 'false');
+        });
+        $('#ssLight').addEventListener('click', function () {
+            if (!engine) return;
+            var day = $('#ssStage').classList.toggle('daylight');
+            engine.setDay(day);
+            this.textContent = day ? '切换夜晚' : '切换白天';
+        });
+        $('#ssHelp').addEventListener('click', function () {
+            var g = $('#ssGuide');
+            if (!g.hidden) return dismissGuide();
+            g.hidden = false;
+            this.setAttribute('aria-expanded','true');
+        });
         var explode = $('#ssExplode');
         var tour = $('#ssTour');
-        var labels = $('#ssLabels');
+        var labels = $('#ssLabelToggle');
         var spin = $('#ssSpin');
         var reset = $('#ssReset');
 
-        function syncExplode() {
-            var on = engine ? engine.state.explodeTarget > 0.5 : false;
-            explode.setAttribute('aria-pressed', String(on));
-            $('#ssExplodeTxt').textContent = on ? '合上房子' : '拆开房子';
-        }
 
         if (explode) {
             explode.addEventListener('click', function () {
                 if (!engine) return;
                 engine.toggleExplode();
-                window.setTimeout(syncExplode, 40);
                 if (engine.state.explodeTarget === 0) showResults();
                 syncStatus();
             });
@@ -895,11 +917,12 @@
             tour.addEventListener('click', function () {
                 if (!engine) return;
                 engine.tour();
-                syncExplode();
             });
         }
 
         if (labels) {
+            var initialLabels = !window.matchMedia('(max-width: 900px)').matches;
+            labels.setAttribute('aria-pressed', String(initialLabels));
             labels.addEventListener('click', function () {
                 if (!engine) return;
                 var on = labels.getAttribute('aria-pressed') !== 'true';
@@ -921,10 +944,12 @@
             reset.addEventListener('click', function () {
                 if (!engine) return;
                 engine.reset();
-                syncExplode();
+                angle = 0;
+                $('#ssView').textContent = '斜视';
                 showResults();
                 syncStatus();
-                labels.setAttribute('aria-pressed', 'true');
+                labels.setAttribute('aria-pressed', String(initialLabels));
+                engine.setLabels(initialLabels);
                 spin.setAttribute('aria-pressed', 'false');
                 hideNotice();
             });
@@ -932,11 +957,11 @@
 
         window.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && engine) {
-                window.setTimeout(syncExplode, 60);
+                dismissGuide();
             }
         });
 
-        syncExplode();
+        syncExplode(false);
     }
 
     if (document.readyState === 'loading') {

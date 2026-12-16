@@ -19,11 +19,13 @@
     .command-tools{display:flex;gap:8px;align-items:center}.copy-command{flex:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:30px;padding:6px 13px;border:1px solid #80e0c140;border-radius:999px;background:#80e0c110;color:var(--mint);font:600 11px var(--mono);cursor:pointer}.copy-command:hover{background:#80e0c125}.copy-command:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.verification{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}.verification h3{font-size:14px;margin:0 0 8px}.verification>p{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 14px}.verification .command{margin-top:12px}.verification .command-head{flex-wrap:wrap}.verification .command-head strong{color:var(--mint)}.command .command-head{flex-wrap:wrap}.command-head>button{margin-left:auto}.cleanup{margin-top:16px;color:var(--muted);font-size:12px}.cleanup>summary{cursor:pointer;color:var(--mint)}.cleanup .command-head strong{font-size:12px}.studio-toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,12px);max-width:calc(100vw - 32px);padding:12px 22px;border:1px solid #80e0c140;border-radius:999px;background:#172832;color:var(--text);font-size:12px;opacity:0;pointer-events:none;z-index:100;transition:opacity .2s,transform .2s}.studio-toast.is-visible{opacity:1;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){.studio-toast{transition:none}}@media(max-width:640px){.command .command-head{flex-direction:row;align-items:center}.command-head>span{flex-basis:100%;order:3}.command-head>button{font-size:10px}}
 .hub-links{width:min(1080px,calc(100% - 40px));margin:16px auto 0;display:flex;gap:8px;flex-wrap:wrap}.hub-links a{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;transition:.2s}.hub-links a:hover{color:var(--mint);border-color:#80e0c166}@media(max-width:640px){.hub-links{width:calc(100% - 32px)}}
   </style>
+<link rel="stylesheet" href="../css/entry.css">
+<link rel="stylesheet" href="../css/desk.css">
 </head>
-<body>
+<body class="desk desk-work">
   <div class="gate" id="gate" aria-labelledby="gateTitle">
-    <form class="gate-card" id="gateForm">
-      <div class="gate-icon" aria-hidden="true">🔐</div>
+    <form class="gate-card" id="gateForm"><a class="entry-home" href="../index.html" aria-label="返回首页"><img src="../images/sky/plane.svg" width="44" height="44" alt="">bayson<span>↖ 首页</span></a>
+
       <h2 id="gateTitle">工作经验库</h2>
       <p>请输入访问密码以继续</p>
       <input id="gatePassword" type="password" placeholder="访问密码" autocomplete="off" autofocus>
@@ -31,12 +33,12 @@
       <p class="gate-error" id="gateError" aria-live="polite"></p>
     </form>
   </div>
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark">W</div><div><strong>个人工作经验库</strong><small>WORK NOTES · FIELD LOG</small></div></div>
-    <a class="back" href="../index.html">← 返回首页</a>
-  </header>
-  <nav class="hub-links" aria-label="工作工具"><a href="troubleshooting.html">问题排查库</a><a href="doc-templates.html">开发文档模板台</a><a href="snippets.html">常用命令与代码片段</a></nav>
-  <main>
+  <header class="desk-side">
+    <a class="desk-mark" href="../index.html"><img src="../images/sky/plane.svg" width="36" height="36" alt=""><span>bayson<small>WORKSPACE</small></span></a>
+    <nav aria-label="工作台导航"><a href="work.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z M8 11h8m-8 4h5"/></svg>工作经验</a><a href="troubleshooting.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 11h2l2-4 2 6 2-3"/></svg>问题排查</a><a href="doc-templates.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 5v13H5z M14 3v6h5 M9 12h6m-6 4h6"/></svg>文档模板</a><a href="snippets.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg>命令片段</a></nav>
+    <a class="desk-back" href="../index.html">← 返回首页</a></header>
+
+  <main class="hub-wrap">
     <section class="hero"><div class="eyebrow">A growing collection</div><h1>把踩过的坑，<br>变成下次的捷径。</h1><p>记录真实遇到的问题、有效的解决路径，以及值得复用的小经验。</p><div class="count"><i></i> 当前收录 02 条工作经验</div></section>
     <details class="experience">
       <summary class="card-head"><div class="card-title"><div class="card-number">01</div><div><h2>境外节点资源 clone 解决方法</h2><p>Git · 代理配置 · 网络排查</p></div></div><span class="tag">点击展开</span></summary>

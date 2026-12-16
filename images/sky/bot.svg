@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 206" fill="none">
+<defs>
+<linearGradient id="bg" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#e3e6ff"/><stop offset="1" stop-color="#a3b5ff"/></linearGradient>
+<linearGradient id="primary" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#6263f1"/><stop offset="1" stop-color="#2d2981"/></linearGradient>
+<linearGradient id="chip" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3e6ff"/></linearGradient>
+<linearGradient id="glass" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#a3b5ff"/><stop offset="1" stop-color="#6263f1"/></linearGradient>
+<linearGradient id="gold" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#fff59d"/><stop offset="1" stop-color="#ff9f31"/></linearGradient>
+<filter id="shade" x="-60%" y="-60%" width="220%" height="220%">
+<feDropShadow dx="2" dy="11" stdDeviation="10" flood-color="#2d2981" flood-opacity=".32"/>
+</filter>
+<path id="spark" d="M0 -16Q2 -2 14 0Q2 2 0 16Q-2 2 -14 0Q-2 -2 0 -16"/>
+</defs>
+<path fill="url(#bg)" d="M0 0H400V206H0Z"/>
+<g stroke="white" opacity=".43"><ellipse cx="210" cy="120" rx="220" ry="82" transform="rotate(-18 210 120)"/>
+<ellipse cx="210" cy="120" rx="235" ry="88" transform="rotate(-18 210 120)"/></g>
+<circle cx="68" cy="122" r="7" fill="url(#glass)"/>
+<circle cx="317" cy="53" r="10" fill="url(#chip)"/>
+<use href="#spark" transform="translate(348 120) scale(.54)" fill="white"/>
+<use href="#spark" transform="translate(97 57) scale(.8)" fill="white"/>
+<use href="#spark" transform="translate(61 77) scale(.36)" fill="white"/>
+<g filter="url(#shade)">
+<g transform="translate(201 107) rotate(-8)">
+<rect x="-87" y="-29" width="174" height="58" rx="18" fill="url(#primary)"/>
+<path d="M0 -65V0" stroke="white" stroke-width="7"/><circle cy="-68" r="11" fill="url(#glass)"/>
+<rect x="-72" y="-52" width="144" height="112" rx="40" fill="url(#chip)" stroke="white" stroke-width="3"/>
+<rect x="-57" y="-37" width="114" height="72" rx="30" fill="#272666"/>
+<path d="M-23 -10V6M23 -10V6" stroke="#6bfafa" stroke-width="11" stroke-linecap="round"/></g>
+</g></svg>

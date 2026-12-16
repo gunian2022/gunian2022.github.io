@@ -1,0 +1,49 @@
+/* Shared journal, signature and terminal */
+:root{--bi-blue:#2966ed;--bi-code:#0a1930;--bi-mint:#72edca;--bi-night:#101e34}
+.island-sign{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:min(92%,1160px);margin:28px auto 8px;padding:15px 0;border-top:1px solid var(--line,#9bc5ff33)}
+.island-sign>svg{width:128px;margin-right:auto;stroke:var(--blue,#75ceff);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.island-sign.signed>svg path{animation:write-name 2s ease both;stroke-dasharray:700}
+@keyframes write-name{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+.island-sign button,.bi-dialog button{cursor:pointer;background:transparent;border:1px solid var(--line,#9bc5ff44);font:600 13px/1.5 system-ui;color:inherit;border-radius:11px;padding:9px 14px}
+.island-sign button:hover,.bi-dialog button:hover{color:white;background:var(--bi-blue)}
+.bi-toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#122441f5;border:1px solid #ffffff33;color:white;padding:11px 21px;border-radius:24px;box-shadow:0 6px 30px #10244933;font:500 14px/1.5 system-ui;z-index:999;transition:.22s;max-width:94%;width:max-content}
+.bi-toast.show{opacity:1;transform:translate(-50%,0)}
+.bi-flight{position:fixed;inset:0 auto auto 0;width:42px;height:42px;z-index:1000;pointer-events:none}
+dialog.bi-dialog{width:min(94vw,520px);padding:0;background:var(--card,#14223c);color:var(--ink,#eff6ff);font:15px/1.65 system-ui;margin:auto;max-height:88dvh;border:1px solid var(--line,#adc6ff36);box-shadow:0 30px 100px #03143142;border-radius:21px;overflow:auto}
+dialog.bi-dialog::backdrop{background:#0c1d39a6;backdrop-filter:blur(5px)}
+.bi-dialog>header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line,#cbdfff26)}
+.bi-dialog>header button{border:0;font-size:22px;line-height:1;padding:8px 12px}
+.journal-inner{padding:20px}
+.journal-inner p,.journal-inner small{font-size:13px;color:var(--muted,#bbd2f7)}
+.journal-inner ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.journal-inner li{display:grid;justify-items:center;gap:8px;text-align:center;padding:16px 3px;border:1px dashed var(--line,#9bc5ff55);font-size:12px;border-radius:14px}
+.journal-inner li b{font:700 19px monospace;opacity:.55}
+.journal-inner .earned{background:var(--tint,#244064);color:var(--blue,#99d9ff);border:1px solid currentColor}
+.journal-inner .earned b{opacity:1}
+.journal-inner textarea{display:block;border:1px solid var(--line,#9bc5ff55);color:inherit;background:var(--paper,#102341);padding:12px;border-radius:12px;margin-top:12px;font:inherit;width:100%;resize:vertical}
+.journal-actions{display:flex;gap:10px;margin-top:17px}
+.journal-actions button:first-child{background:var(--bi-blue);color:white}
+#baysonTerminal{background:var(--bi-code);color:#dfedff;width:min(94vw,670px);border-color:#abcaff38;font:14px/1.9 Consolas,monospace;--line:#abcaff38}
+#baysonTerminal header{background:#132949;color:#bccef1}
+.term-log{overflow:auto;min-height:190px;max-height:48svh;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px}
+.term-bright,.term-wrap label{color:var(--bi-mint)}
+.term-note{color:#9cc5ff}
+.term-error{color:#ffad94}
+.term-wrap form{display:flex;gap:12px;align-items:center;border-top:1px solid #abcaff33;padding:12px 20px}
+#termCommand{flex:1;min-width:0;background:none;color:white;border:0;font:16px Consolas,monospace;caret-color:var(--bi-mint)}
+#termCommand:focus{outline:0}
+.term-wrap form:focus-within{box-shadow:inset 0 -3px #62dbc3}
+.bitworld body{--blue:#3255e4;--tint:#d8f4e3;--ink:#151f2c;--card:#fffef2;--paper:#edf4dc;--muted:#475260;--line:#344c5e;--glass:#fffff4eb;--sans:Consolas,"SimSun",monospace;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.bitworld body :is(button,.btn,article,.section-title,.project-card,.tool-card,dialog,section){border-radius:0}
+.bitworld body :is(.project-card,.btn,.knowledge-card,.tool-card,.metro,.now-card,.island-sign button){border:2px solid #18234b;box-shadow:5px 5px 0 #18234b}
+.bitworld body :is(h1,h2,.nav-logo,.name){font-family:var(--sans);text-shadow:2px 2px #49baad4d}
+.bitworld body img,.bitworld canvas{image-rendering:pixelated}
+.bitworld body:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(transparent 0 3px,#050a2412 3px 4px);z-index:900;pointer-events:none}
+@media(max-width:550px){.island-sign>svg{width:90px}.island-sign button{padding-inline:9px;font-size:12px}.journal-inner{padding:13px}.journal-inner li{font-size:11px}.term-wrap form{padding:10px}}
+@media(prefers-reduced-motion:reduce){.island-sign.signed>svg path{animation:none}.bi-toast{transition:none}}
+
+
+.island-sign button.island-pal{padding:0;border:0;background:none;box-shadow:none;color:inherit}
+.island-sign .island-pal svg{display:block;width:95px}
+@media(max-width:520px){.island-sign{gap:6px}.island-sign .island-pal svg{width:54px}.island-sign>svg{width:76px}}
+@media(max-width:360px){.island-sign>svg{width:62px}.island-sign .island-pal svg{width:45px}.island-sign button{padding-inline:6px}}

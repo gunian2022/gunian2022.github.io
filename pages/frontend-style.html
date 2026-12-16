@@ -6,11 +6,13 @@
 <link rel="stylesheet" href="css/frontend-hub.css">
 <link rel="stylesheet" href="css/frontend-doccure.css">
 <link rel="stylesheet" href="css/frontend-refs.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="../css/entry.css">
 </head>
-<body class="gate-locked">
+<body class="library gate-locked">
 <div class="gate" id="gate" data-pw-field="design-PW">
-  <div class="gate-card">
-    <div class="gate-icon">🔐</div>
+  <div class="gate-card"><a class="entry-home" href="../index.html" aria-label="返回首页"><img src="../images/sky/plane.svg" width="44" height="44" alt="">bayson<span>↖ 首页</span></a>
+
     <h2 class="gate-title">前端设计规范库</h2>
     <p class="gate-desc">请输入访问密码以进入</p>
     <input type="password" id="gatePw" class="gate-input" placeholder="访问密码" autocomplete="off">
@@ -27,18 +29,18 @@
     <span class="hub-logo">F</span>
     <div>
       <div class="hub-title">前端设计规范库</div>
-      <div class="hub-sub">Financial &amp; Enterprise UI · 9 个类目</div>
+      <div class="hub-sub">bayson / UI collection</div>
     </div>
   </div>
-  <div class="hub-meta">2026 · v3</div>
+  <div class="hub-meta">09 COLLECTIONS</div>
 </header>
 
 <main class="hub-main">
-  <section class="hub-hero"><p class="hub-eyebrow">DESIGN INDEX / PATTERNS &amp; SYSTEMS</p><h1>八种场景，<br>八种界面的性格。</h1><p class="hub-intro">从工业工作台到纸张手册，从销售画布到数据观测台。每一套示例都有自己的布局、字体、材质与交互，你可以打开它们，亲手操作并比较差异。</p></section><div class="hub-toolbar"><label class="hub-search"><span aria-hidden="true">⌕</span><input id="hubSearch" type="search" placeholder="搜索场景、组件，如：票据、审批、看板" aria-label="搜索设计规范"><button type="button" id="hubClear" hidden="">清除</button></label><div class="hub-filters" role="group" aria-label="设计类型"><button type="button" data-group="all" aria-pressed="true">全部 08</button><button type="button" data-group="skin" aria-pressed="false">卡片与皮肤</button><button type="button" data-group="system" aria-pressed="false">业务系统</button><button type="button" data-group="spec" aria-pressed="false">系统规范</button><button type="button" data-group="medical" aria-pressed="false">医疗模板</button></div><p id="hubCount" role="status" aria-live="polite">共 9 个类目</p></div>
+  <section class="hub-hero"><p class="hub-eyebrow">bayson　 /　 DESIGN SYSTEMS</p><h1>前端设计<span>规范库</span></h1><p class="hub-intro">从界面材质到业务流程，打开示例，亲手试用。</p><div class="hub-shortcuts"><a href="frontend-spec.html#playground">打开设计工作台　↗</a><a href="#hubSearch">浏览全部　↓</a></div></section><div class="hub-toolbar"><label class="hub-search"><span aria-hidden="true">⌕</span><input id="hubSearch" type="search" placeholder="搜索场景、组件，如：票据、审批、看板" aria-label="搜索设计规范"><button type="button" id="hubClear" hidden="">清除</button></label><div class="hub-filters" role="group" aria-label="设计类型"><button type="button" data-group="all" aria-pressed="true">全部 09</button><button type="button" data-group="skin" aria-pressed="false">卡片与皮肤</button><button type="button" data-group="system" aria-pressed="false">业务系统</button><button type="button" data-group="spec" aria-pressed="false">系统规范</button><button type="button" data-group="medical" aria-pressed="false">医疗模板</button></div><p id="hubCount" role="status" aria-live="polite">共 9 个类目</p></div>
 
   <section class="dc-banner" aria-label="Doccure 18 套 Demo 浏览器入口">
     <div class="dc-banner-copy">
-      <p class="dc-banner-eyebrow">NEW / HEALTHCARE UI STUDY</p>
+      <p class="dc-banner-eyebrow">HEALTHCARE　 /　 18 DEMOS</p>
       <h2>Doccure 18 套首页 Demo · 组件库</h2>
       <p>以 <a href="https://doccure.dreamstechnologies.com/index.html#demo-pages" target="_blank" rel="noopener noreferrer" style="color:#7fe0d4">线上 18 个 View Demo 入口</a> 一一对应：每套独立配色、首屏构图与区块序列，含完整交互与一键复制的自包含整页源码。另附对比画廊、23 个组件与配色令牌；全部自主实现，无外部资源，<code style="font-size:11px">file://</code> 直接可用。</p>
     </div>
@@ -53,8 +55,8 @@
     <button type="button" class="dc-banner-go" data-dc-open="1">打开 Demo 浏览器 ↗</button>
   </section>
 
-  <div class="hub-grid">
-    <a class="hub-card" href="frontend-finance.html" style="--c:#ff2442" data-group="skin"><span class="hub-preview hub-art art-0" aria-hidden="true"><span class="mini-wallet"><small>ASSET STUDIO</small><b>¥ 1,284,560</b><i></i><em>ACCOUNT / 01</em></span><span class="mini-ticket"><i></i><b>认购凭证</b><small>500,000.00</small><em>待存根</em></span></span>
+  <div class="hub-grid" id="hubGrid">
+    <a class="hub-card" href="frontend-finance.html" style="--c:#ff2442" data-group="skin"><span class="hub-preview art-0"><img alt="" loading="lazy" width="822" height="522" src="../images/library/finance.jpg"></span>
       <span class="hub-no">01</span>
       <span class="hub-name">金融类</span>
       <span class="hub-desc">五种材质可直接预览切换，账户组件与纸面票据各有自己的表达。</span>
@@ -62,7 +64,7 @@
       <span class="hub-go">打开示例 ↗</span>
     </a>
 
-    <a class="hub-card" href="frontend-ERP.html" style="--c:#2563eb" data-group="system"><span class="hub-preview hub-art art-1" aria-hidden="true"><span class="mini-rail"><b>E</b><i></i><i></i><i></i><i></i></span><span class="mini-erp"><small>OPERATIONS / 10</small><span class="mini-numbers"><b>2.84M</b><b>18</b><b>07</b></span><span class="mini-matrix"><i class="low"></i><i></i><i></i><i></i><i></i><i class="low"></i><i></i><i></i><i></i><i></i><i class="low"></i><i></i><i></i><i></i><i></i><i class="low"></i><i></i><i></i></span></span></span>
+    <a class="hub-card" href="frontend-ERP.html" style="--c:#2563eb" data-group="system"><span class="hub-preview art-1"><img alt="" loading="lazy" width="822" height="522" src="../images/library/ERP.jpg"></span>
       <span class="hub-no">02</span>
       <span class="hub-name">ERP / 进销存</span>
       <span class="hub-desc">工业工作台、仓库矩阵与异常队列，紧凑组织完整的进销存流程。</span>
@@ -70,7 +72,7 @@
       <span class="hub-go">打开示例 ↗</span>
     </a>
 
-    <a class="hub-card" href="frontend-CRM.html" style="--c:#7c3aed" data-group="system"><span class="hub-preview hub-art art-2" aria-hidden="true"><span class="mini-crm-top"><b>Revenue space</b><i></i><i></i></span><span class="mini-deals"><span><small>联系</small><i><b></b><em></em></i><i><b></b><em></em></i></span><span><small>报价</small><i><b></b><em></em></i></span><span><small>成交</small><i><b></b><em></em></i></span></span></span>
+    <a class="hub-card" href="frontend-CRM.html" style="--c:#7c3aed" data-group="system"><span class="hub-preview art-2"><img alt="" loading="lazy" width="822" height="522" src="../images/library/CRM.jpg"></span>
       <span class="hub-no">03</span>
       <span class="hub-name">CRM / 销售</span>
       <span class="hub-desc">紫色销售画布与可推进的商机卡，数量和金额跟随阶段实时变化。</span>
@@ -78,7 +80,7 @@
       <span class="hub-go">打开示例 ↗</span>
     </a>
 
-    <a class="hub-card" href="frontend-SOP.html" style="--c:#0d9488" data-group="system"><span class="hub-preview hub-art art-3" aria-hidden="true"><span class="mini-index"><small>PLAYBOOK</small><b>01</b><b>02</b><b>03</b></span><span class="mini-paper"><em>03 <small>/ 04</small></em><b>差异复核</b><span><i>✓</i>核对原始流水</span><span><i>✓</i>确认回单影像</span><span><i></i>填写差异说明</span></span></span>
+    <a class="hub-card" href="frontend-SOP.html" style="--c:#0d9488" data-group="system"><span class="hub-preview art-3"><img alt="" loading="lazy" width="822" height="522" src="../images/library/SOP.jpg"></span>
       <span class="hub-no">04</span>
       <span class="hub-name">SOP / 流程</span>
       <span class="hub-desc">纸张手册、编号目录与检查清单，勾选驱动流程进度。</span>
@@ -86,7 +88,7 @@
       <span class="hub-go">打开示例 ↗</span>
     </a>
 
-    <a class="hub-card" href="frontend-BI.html" style="--c:#22d3ee" data-group="system"><span class="hub-preview hub-art art-4" aria-hidden="true"><span class="mini-bi-head"><small>BUSINESS SIGNALS</small><b>¥ 14.17M</b></span><span class="mini-bi-chart"><svg viewBox="0 0 250 65"><path d="M0 58 L25 50 L48 54 L70 38 L96 43 L120 28 L145 33 L170 15 L195 24 L222 8 L250 0" fill="none" stroke="#6de4ca" stroke-width="2"/></svg></span><span class="mini-bi-ring"></span></span>
+    <a class="hub-card" href="frontend-BI.html" style="--c:#22d3ee" data-group="system"><span class="hub-preview art-4"><img alt="" loading="lazy" width="822" height="522" src="../images/library/BI.jpg"></span>
       <span class="hub-no">05</span>
       <span class="hub-name">BI / 经营分析</span>
       <span class="hub-desc">深色观测台与青色数据曲线，时段、渠道筛选联动样例指标。</span>
@@ -94,7 +96,7 @@
       <span class="hub-go">打开示例 ↗</span>
     </a>
 
-    <a class="hub-card" href="frontend-OA.html" style="--c:#4f46e5" data-group="system"><span class="hub-preview hub-art art-5" aria-hidden="true"><span class="mini-inbox"><small>收件箱 / 03</small><span class="on"><b>陈</b><i></i><em></em></span><span><b>张</b><i></i><em></em></span><span><b>李</b><i></i><em></em></span></span><span class="mini-letter"><small>EXP-2026-018</small><b>差旅报销</b><strong>¥ 2,860.00</strong><i></i><i></i><em>同意申请 ✓</em></span></span>
+    <a class="hub-card" href="frontend-OA.html" style="--c:#4f46e5" data-group="system"><span class="hub-preview art-5"><img alt="" loading="lazy" width="822" height="522" src="../images/library/OA.jpg"></span>
       <span class="hub-no">06</span>
       <span class="hub-name">HR / OA 审批</span>
       <span class="hub-desc">暖色审批收件箱，选中申请查看详情，处理结果同步更新待办数量。</span>
@@ -102,7 +104,7 @@
       <span class="hub-go">打开示例 ↗</span>
     </a>
 
-    <a class="hub-card" href="frontend-FIN.html" style="--c:#047857" data-group="system"><span class="hub-preview hub-art art-6" aria-hidden="true"><span class="mini-fin-index"><small>THE LEDGER</small><b>4,106,520</b><i></i><i></i><i></i></span><span class="mini-voucher"><b>记 账 凭 证</b><small>CNY / 2026-10</small><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em>借贷<br>平衡</em></span></span>
+    <a class="hub-card" href="frontend-FIN.html" style="--c:#047857" data-group="system"><span class="hub-preview art-6"><img alt="" loading="lazy" width="822" height="522" src="../images/library/FIN.jpg"></span>
       <span class="hub-no">07</span>
       <span class="hub-name">财务 / 费控</span>
       <span class="hub-desc">墨绿账簿与米白凭证，索引联动借贷明细，金额按币种单独列示。</span>
@@ -110,7 +112,7 @@
       <span class="hub-go">打开示例 ↗</span>
     </a>
 
-    <a class="hub-card" href="frontend-spec.html" style="--c:#64748b" data-group="spec"><span class="hub-preview hub-art art-7" aria-hidden="true"><span class="mini-controls"><small>TOKENS</small><b></b><i></i><span><em></em><em></em><em></em></span><code>--radius: 12px</code></span><span class="mini-spec-card"><small>LIVE PREVIEW</small><b>项目空间</b><i></i><i></i><em>选择这套风格</em></span></span>
+    <a class="hub-card" href="frontend-spec.html" style="--c:#64748b" data-group="spec"><span class="hub-preview art-7"><img alt="" loading="lazy" width="822" height="522" src="../images/library/spec.jpg"></span>
       <span class="hub-no">08</span>
       <span class="hub-name">系统级规范</span>
       <span class="hub-desc">可调整圆角、密度和强调色的令牌实验台，以及 13 节完整规范。</span>
@@ -255,6 +257,7 @@
               <strong id="dcNowTitle" style="font-size:13px"></strong>
               <span style="font:10px var(--mono,Consolas,monospace);color:#8b959d">与线上演示一一对应 · 独立配色 / 构图 / 交互 · 插画均为内联 SVG</span>
             </div>
+
             <div class="dc-page-wrap" id="dcPageWrap"><div id="dcPageHost"></div></div>
           </div>
 

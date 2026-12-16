@@ -3,439 +3,385 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陈柏贤 | 软件工程师</title>
+    <title>Bayson Island · 陈柏贤 | 全栈开发与 AI 应用</title>
     <meta name="description" content="陈柏贤的个人作品集：跨境电商 ERP、AI 自动化、金融与医疗服务项目，涵盖前后端研发、Flutter 三端适配、微信生态及电子签署平台集成。">
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#f7f9fd">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="陈柏贤 · bayson | 全栈开发与 AI 应用">
+    <meta property="og:description" content="在深圳写代码。这里记录我的项目、工程实践和日常开发工具。">
+    <meta property="og:image" content="https://gunian2022.github.io/images/sky/bay.webp">
+    <meta property="og:image:alt" content="带着电脑和橘猫，在草坡上眺望深圳湾。">
+    <link rel="preload" href="images/sky/bay.webp" as="image">
+    <link rel="preload" href="fonts/headings.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="images/sky/mark.svg">
+    <link rel="stylesheet" href="css/sky.css">
+    <script src="script/sky.js" defer></script>
     <link rel="stylesheet" href="css/blog.css">
-    <link rel="stylesheet" href="css/transition.css">
+    <script src="script/main.js" defer></script>
+<link rel="stylesheet" href="css/island-ui.css">
+<script src="script/island-ui.js" defer></script>
+<link rel="stylesheet" href="css/shore.css">
+<script src="script/shore.js" defer></script>
+<script src="script/stories.js" defer></script>
 </head>
 <body>
-    <div class="loading-screen" id="loading">
-        <div class="loader"></div>
-    </div>
-
-    <!-- 顶部滚动进度条 -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- 胶囊吸顶导航 -->
-    <nav class="site-nav" id="siteNav">
-        <a class="nav-logo" href="#top">陈柏贤</a>
+<a class="sky-skip" href="#projects">跳到项目作品</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+<header id="siteNav" class="site-nav">
+    <nav class="sky-wrap" aria-label="主导航">
+        <a class="nav-logo" href="#top" aria-label="bayson · 陈柏贤，返回首页"><img src="images/sky/mark.svg" width="38" height="38" alt="">bayson<span>.</span></a>
         <div class="nav-links" id="navLinks">
-            <span class="nav-indicator" id="navIndicator"></span>
-            <a href="#about">关于我</a>
+            <a href="#top">首页</a>
             <a href="#projects">项目作品</a>
             <a href="#practice">实践笔记</a>
             <a href="#experience">工作经历</a>
-            <a href="#skills">技术栈</a>
-            <a href="#contact">联系我</a>
+            <details class="nav-group">
+                <summary>关于我<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="#about">个人简介</a><a href="#skills">技术栈</a><a href="#journey">成长地图</a><a href="#education">教育背景</a><a href="#awards">奖项荣誉</a><a href="#school">校园经历</a><a href="#contact">联系我</a></div>
+            </details>
+            <details class="nav-group">
+                <summary>探索<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="pages/demo.html">项目演示</a><a href="pages/AI.html">小技能 · 知识手册</a><a href="pages/tool.html">小工具 · 工具箱</a><a href="pages/semantic-space.html">内容小屋</a><a href="pages/islands.html">知识群岛</a><a href="pages/now.html">此刻 · Now</a></div>
+            </details>
         </div>
         <div class="nav-actions">
-            <a href="pages/demo.html" class="nav-btn" title="项目演示" ><span class="nav-btn-ico">🎬</span><span>项目演示</span></a>
-            <a href="pages/AI.html" class="nav-btn is-primary" title="小技能" ><span class="nav-btn-ico">🤖</span><span>小技能</span></a>
-            <a href="pages/tool.html" class="nav-btn" title="小工具" ><span class="nav-btn-ico">🛠️</span><span>小工具</span></a>
-            <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰</button>
+            <button id="openSearch" aria-label="搜索本站" aria-haspopup="dialog" title="搜索本站 (Ctrl K)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg></button>
+            <button id="themeSwitch" aria-label="切换至深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+            <a href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开 GitHub 个人主页"><svg class="ic" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="展开菜单"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
         </div>
     </nav>
-
-    <canvas id="canvas-bg"></canvas>
-
-    <div class="container">
-        <section class="hero" id="top" aria-labelledby="heroTitle">
+</header>
+<dialog id="siteSearch" aria-label="搜索本站">
+    <div class="search-bar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" placeholder="搜索项目、笔记、工具…" aria-label="搜索本站" autofocus><button type="button" aria-label="关闭搜索">Esc</button></div>
+    <div id="searchStatus" role="status"></div>
+    <div id="searchHits"></div>
+</dialog>
+<main>
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+        <div class="sky-wrap">
             <div class="hero-copy">
-                <p class="hero-overline"><span class="signal-dot" aria-hidden="true"></span> AI PRODUCT ENGINEER <span>/</span> BUILDER</p>
-                <h1 class="name" id="heroTitle">你好，我是<br><span>陈柏贤。</span></h1>
-                <p class="title">全栈开发工程师 <span class="title-divider">·</span> AI 应用开发</p>
-                <p class="tagline">把复杂问题拆解成清晰流程，再用 AI、工程化和自动化把它变成真正可用的系统。</p>
+                <p class="hero-overline"><span id="salute">Hello, World!</span><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M5 18Q8 10 8 4M14 21L26 9M18 29L34 26"/></svg></p>
+                <h1 class="name" id="heroTitle">你好，我是<span>陈柏贤<svg viewBox="0 0 240 20" aria-hidden="true"><path fill="currentColor" d="M1 15Q93 -6 221 5L238 8L198 9Q109 7 12 19L18 16Z"/></svg></span></h1>
+                <p class="title">全栈开发工程师 <i></i> AI 应用开发</p>
+                <p class="tagline">把复杂问题拆解成清晰流程，再用 AI、工程化和自动化<br class="wide">把它变成真正可用的系统。</p>
                 <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary"><span>探索项目案例</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
-                    <a href="#contact" class="btn btn-ghost"><span>联系我</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+                    <a href="#projects" class="btn btn-primary">探索项目 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+                    <a href="#contact" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg> 联系我</a>
                 </div>
-                <div class="hero-meta">
-                    <a href="https://github.com/gunian2022" class="hero-social" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开 GitHub 个人主页"><span class="hero-social-mark" aria-hidden="true">GH</span> GitHub</a>
-                    <span class="hero-meta-divider" aria-hidden="true"></span>
-                    <span class="hero-location">深圳 · 欢迎交流合作</span>
-                </div>
+                <div class="hero-meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg> 深圳，中国 <i></i><span class="signal-dot"></span> 欢迎交流合作</div>
             </div>
-
-            <div class="hero-visual">
-                <div class="lab-panel" role="group" aria-label="个人技术方向：AI 智能体、工作流自动化与产品交付">
-                    <div class="lab-panel-top">
-                        <span class="lab-panel-label"><span class="signal-dot" aria-hidden="true"></span> PERSONAL LAB</span>
-                        <span class="lab-panel-index">BUILD LOG <b>01 / 26</b></span>
-                    </div>
-                    <div class="lab-panel-main">
-                        <div class="lab-panel-copy">
-                            <span class="lab-panel-kicker">FROM IDEA TO IMPACT</span>
-                            <strong>让想法<br>真正跑起来。</strong>
-                        </div>
-                        <div class="avatar-container">
-                            <div class="avatar">
-                                <div class="avatar-placeholder" aria-hidden="true">🚀</div>
-                            </div>
-                            <span class="avatar-orbit avatar-orbit-one" aria-hidden="true"></span>
-                            <span class="avatar-orbit avatar-orbit-two" aria-hidden="true"></span>
-                        </div>
-                    </div>
-                    <div class="lab-flow" role="tablist" aria-label="从问题到交付" hidden>
-                        <button type="button" class="lab-flow-node" id="labTabDiscover" role="tab" aria-controls="labDiscover" aria-selected="false" tabindex="-1"><span>01</span><b>问题</b><small>DISCOVER</small></button>
-                        <span class="lab-flow-link" aria-hidden="true"></span>
-                        <button type="button" class="lab-flow-node lab-flow-node-active" id="labTabAgent" role="tab" aria-controls="labAgent" aria-selected="true" tabindex="0"><span>02</span><b>智能体</b><small>ORCHESTRATE</small></button>
-                        <span class="lab-flow-link" aria-hidden="true"></span>
-                        <button type="button" class="lab-flow-node" id="labTabShip" role="tab" aria-controls="labShip" aria-selected="false" tabindex="-1"><span>03</span><b>交付</b><small>SHIP</small></button>
-                    </div>
-                    <div class="lab-stories">
-                        <div class="lab-story" id="labDiscover" role="tabpanel" aria-labelledby="labTabDiscover" tabindex="0">
-                            <span class="lab-story-label">01 / 先理解真实的问题</span>
-                            <h3>把重复工作，拆成清晰步骤。</h3>
-                            <p>从财务核算、商品上架到视频制作，先梳理输入、约束和交付标准，再寻找值得自动化的环节。</p>
-                            <a href="#projErp">看看 ERP 中的业务问题 <span aria-hidden="true">↗</span></a>
-                        </div>
-                        <div class="lab-story" id="labAgent" role="tabpanel" aria-labelledby="labTabAgent" tabindex="0">
-                            <span class="lab-story-label">02 / 让工具协同工作</span>
-                            <h3>让 AI 接入流程，而非停在对话。</h3>
-                            <p>将模型、API 与业务逻辑串联，把多轮对话、文档解析和任务执行组合成可用的应用。</p>
-                            <a href="#projAssistant">探索 AI 应用助手 <span aria-hidden="true">↗</span></a>
-                        </div>
-                        <div class="lab-story" id="labShip" role="tabpanel" aria-labelledby="labTabShip" tabindex="0">
-                            <span class="lab-story-label">03 / 把想法交到用户手中</span>
-                            <h3>从能运行，到真正用起来。</h3>
-                            <p>把应用带到 Web、Android 与 iOS，并在真实使用反馈中持续迭代交互与体验。</p>
-                            <a href="#projGuimi">查看多端交付案例 <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </div>
-                    <div class="lab-panel-bottom"><span>AI AGENTS</span><i></i><span>AUTOMATION</span><i></i><span>REAL PRODUCTS</span></div>
-                    <span class="lab-watermark" aria-hidden="true">CBX / 01</span>
-                </div>
-                <div class="hero-stats" aria-label="项目成果速览">
-                    <div class="hero-stat"><strong>3.5<small> min</small></strong><span>单次财务核算 · 原需 30 分钟</span></div>
-                    <div class="hero-stat"><strong>10<small>×+</small></strong><span>商品上架效率</span></div>
-                    <div class="hero-stat"><strong>1<small> 人</small></strong><span>完成系统重建与迭代</span></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="about" aria-labelledby="aboutTitle">
-            <p class="section-kicker">ABOUT ME <span>/</span> 从想法到产品</p>
-            <h2 class="section-title" id="aboutTitle"><span class="section-title-icon" aria-hidden="true">✳</span>把想法，做成可用的产品</h2>
-            <div class="about-layout">
-                <article class="about-intro" style="--about-delay: 0ms">
-                    <div class="about-intro-top"><span class="about-label">你好，再认识一下</span><span class="about-monogram" aria-hidden="true">CBX.</span></div>
-                    <h3>喜欢探索 AI，<br>也关心它如何<span>真正落地。</span></h3>
-                    <p>我是陈柏贤，广州商学院软件工程专业本科毕业，现居深圳。具备跨境电商 ERP、AI 自动化，以及金融与医疗服务项目经验。</p>
-                    <p>我习惯把复杂业务拆成清晰流程，结合前后端开发、第三方平台集成和自动化完成实现；也使用 Flutter 开展 Android、iOS、Web 三端适配，参与微信小程序与公众号对接。</p>
-                    <ul class="about-tags" aria-label="工作方式"><li>理解业务</li><li>动手实现</li><li>持续迭代</li></ul>
-                    <div class="about-intro-foot"><span class="signal-dot" aria-hidden="true"></span><span>深圳 · 欢迎交流项目与想法</span><a href="#contact">聊一聊 <span aria-hidden="true">↗</span></a></div>
-                </article>
-                <div class="about-capabilities" aria-label="我的三个实践方向">
-                    <a class="about-capability" href="#projAssistant" style="--about-delay: 80ms">
-                        <span class="about-capability-icon about-icon-ai" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="9" width="18" height="16" rx="5"/><path d="M16 5v4M4 15v5m24-5v5M12 21h8"/><circle cx="12" cy="15" r="1"/><circle cx="20" cy="15" r="1"/></svg></span>
-                        <div class="about-capability-copy"><span class="about-capability-kicker">01 / AI APPLICATIONS</span><h3>让 AI 走出对话框</h3><p>把多轮对话、文档解析与任务执行接入应用，做出能完成具体工作的 AI 助手。</p><span class="about-case-link">查看 AI 应用助手 <span aria-hidden="true">↗</span></span></div>
-                    </a>
-                    <a class="about-capability" href="#projAutoListing" style="--about-delay: 160ms">
-                        <span class="about-capability-icon about-icon-flow" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="3" y="12" width="7" height="8" rx="2"/><rect x="22" y="3" width="7" height="8" rx="2"/><rect x="22" y="21" width="7" height="8" rx="2"/><path d="M10 16h4a3 3 0 0 0 3-3V9a2 2 0 0 1 2-2h3M14 16a3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h3"/></svg></span>
-                        <div class="about-capability-copy"><span class="about-capability-kicker">02 / WORKFLOW AUTOMATION</span><h3>把重复工作交给流程</h3><p>从商品采集、SPU 处理到定价与发布，串起多个环节，减少重复的手工操作。</p><span class="about-case-link">查看商品自动上架 <span aria-hidden="true">↗</span></span></div>
-                    </a>
-                    <a class="about-capability" href="#projErp" style="--about-delay: 240ms">
-                        <span class="about-capability-icon about-icon-system" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 4 13 7-13 7L3 11l13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7"/></svg></span>
-                        <div class="about-capability-copy"><span class="about-capability-kicker">03 / SYSTEM ENGINEERING</span><h3>把黑盒系统，变成能自动跑的业务</h3><p>接手没有源码与文档的跨境 ERP，重建前后端，把每月手工核算变成一键完成。</p><span class="about-case-link">查看 ERP 系统实践 <span aria-hidden="true">↗</span></span></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="projects">
-            <p class="section-kicker">SELECTED WORK <span>/</span> 2023—2026</p>
-            <h2 class="section-title"><span class="section-title-icon">✳</span>把复杂工作流，做成可靠产品</h2>
-            <div class="project-toolbar" hidden>
+        </div>
+        <div class="weather-box" aria-hidden="true"><div class="coast">
+            <div class="bay-art"></div><div class="sunrise"></div>
+            <svg id="weatherFX" viewBox="0 0 1000 400" preserveAspectRatio="none"></svg>
+        </div></div>
+        <button class="shore-cat" id="shoreCat" aria-label="与橘猫互动" type="button"></button>
+        <button class="shooting-star" id="meteor" type="button" hidden aria-label="向流星许愿">✦</button>
+        <div class="sky-control"><a href="pages/islands.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 7-3 7-6 3 3-7Z"/></svg>知识群岛</a><select id="period" aria-label="首页时段"><option value="auto">自动</option><option value="dawn">清晨</option><option value="day">白昼</option><option value="dusk">晚霞</option><option value="night">星夜</option><option value="midnight">深夜</option></select></div>
+        <button type="button" class="avatar" aria-label="柏贤的插画头像"></button>
+        <a class="scroll-cue" href="#projects" aria-label="向下浏览"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    </section>
+    <div class="sky-wrap content">
+        <section class="section" id="projects" aria-labelledby="projectsTitle">
+            <div class="project-toolbar">
+                <h2 class="section-title" id="projectsTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5a2 2 0 0 1 2-2h5l3 4h7a2 2 0 0 1 2 2v2M3 19l3-8h17l-3 9H4l-1-1Z"/></svg>项目作品 <small>Projects</small></h2>
                 <div class="project-filters" role="group" aria-label="按项目方向筛选">
-                    <button type="button" class="project-filter" data-project-filter="all" aria-pressed="true">全部 <span class="filter-count">7</span></button>
-                    <button type="button" class="project-filter" data-project-filter="ai" aria-pressed="false">AI 应用 <span class="filter-count">4</span></button>
-                    <button type="button" class="project-filter" data-project-filter="systems" aria-pressed="false">业务系统 <span class="filter-count">3</span></button>
-                    <button type="button" class="project-filter" data-project-filter="automation" aria-pressed="false">自动化 <span class="filter-count">3</span></button>
+                    <button type="button" class="project-filter" data-project-filter="featured" aria-pressed="true">精选</button>
+                    <button type="button" class="project-filter" data-project-filter="all" aria-pressed="false">全部</button>
+                    <button type="button" class="project-filter" data-project-filter="ai" aria-pressed="false">AI 应用</button>
+                    <button type="button" class="project-filter" data-project-filter="systems" aria-pressed="false">业务系统</button>
+                    <button type="button" class="project-filter" data-project-filter="automation" aria-pressed="false">自动化</button>
                 </div>
-                <p class="project-filter-status" role="status" aria-live="polite" aria-atomic="true">展示全部 7 个项目</p>
+                <a class="demo-link" href="pages/demo.html">项目演示 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+                <span class="sr-only" id="filterStatus" role="status"></span>
             </div>
             <div class="projects-grid">
-                <div class="project-card project-card-featured project-card-expandable" id="projErp" data-categories="systems automation">
-                    <button class="project-art project-art--image project-image-trigger" type="button" aria-haspopup="dialog" aria-controls="erpImageDialog" aria-label="查看跨境电商 ERP 管理后台截图大图">
-                        <img src="images/projects/erp/erp-dashboard.png" alt="跨境电商 ERP 管理后台仪表盘" loading="lazy" decoding="async">
-                        <span class="project-art-label">01 / ERP PLATFORM</span>
-                        <span class="project-art-zoom" aria-hidden="true">⤢</span>
-                    </button>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <span class="project-icon">🌐</span>
-                            <h3 class="project-title">境外电商 SaaS 系统</h3>
-                            <span class="project-tag">独立开发</span>
-                        </div>
+                <article class="project-card" id="projErp" data-categories="systems automation">
+                    <div class="project-cover">
+                        <img src="images/sky/commerce.svg" width="400" height="206" alt="" loading="lazy">
+                        <span>跨境电商</span>
+                    </div>
+                    <div class="project-summary">
+                        <h3><a class="project-title" href="#projErp" aria-haspopup="dialog">境外电商 SaaS 系统 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></h3>
                         <p class="project-desc">接手一套没有源码、没有文档的跨境 ERP：先还原业务规则，再重建系统，最后把每月的手工核算做成一键完成。</p>
-                        <div class="project-impact" role="group" aria-label="项目成果：财务核算从 30 分钟缩短到 3.5 分钟，商品上架效率提升 10 倍以上，一个人完成整套系统的重建与迭代">
-                            <div><strong>3.5<em> min</em></strong><small>单次财务核算 · 原需 30 分钟</small></div>
-                            <div><strong>10<em>×+</em></strong><small>商品上架效率</small></div>
-                            <div><strong>1<em> 人</em></strong><small>完成系统重建与迭代</small></div>
-                        </div>
-                        <div class="project-preview">
-                            <ul class="project-highlights">
-                                <li>手工对账 <strong>30 分钟/次</strong>、易漏易错 → 一键核算 <strong>3.5 分钟</strong>出表</li>
-                                <li>商品逐条人工上架 → 采集、定价、发布<strong>全链路自动化</strong></li>
-                                <li>系统黑盒、改不动 → 重建前后端架构，<strong>一个人就能持续迭代</strong></li>
-                            </ul>
-                            <button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="projErpDetail" onclick="toggleProject('projErp')">
-                                <span class="toggle-icon">▼</span> 展开案例细节
-                            </button>
-                        </div>
-                        <div class="project-detail" id="projErpDetail">
-                            <div class="project-case" role="list" aria-label="案例：问题、做法与结果">
-                                <div class="project-case-step" role="listitem">
-                                    <span class="project-case-label">01 / 问题</span>
-                                    <p>库存、账单与财务数据散在多个平台，每月核算靠人工对账：30 分钟一次，还容易漏单错账。系统本身是黑盒，没有源码和文档，改不动，业务只能绕着系统走。</p>
-                                </div>
-                                <div class="project-case-step" role="listitem">
-                                    <span class="project-case-label">02 / 做法</span>
-                                    <p>用浏览器调试协议把散落在前端的业务规则、字段口径和接口能力逐条还原，重建前端工作台与核算后端，把核算拆成 9 个可执行步骤编排成一条流程；业务层与平台解耦，新平台只补适配器。</p>
-                                </div>
-                                <div class="project-case-step" role="listitem">
-                                    <span class="project-case-label">03 / 结果</span>
-                                    <p>核算从 30 分钟降到 3.5 分钟，一键出表且结果可复核；商品上架效率提升 10 倍以上；新增平台不再重写业务，一个人撑起整套系统的开发与迭代。</p>
-                                </div>
-                            </div>
-                            <ul class="project-highlights">
-                                <li>导出的核算结果与官方数据<strong>逐字段对齐</strong>，可直接用于对账与月结</li>
-                                <li>接口超时、空页、翻页异常<strong>自动重试</strong>，长流程核算不中断</li>
-                            </ul>
-                            <a class="project-demo-link" href="pages/demo.html#erp">查看真实业务界面 <span aria-hidden="true">↗</span></a>
-                            <button class="project-expand-btn" type="button" aria-expanded="true" aria-controls="projErpDetail" onclick="toggleProject('projErp')">
-                                <span class="toggle-icon">▲</span> 收起
-                            </button>
-                        </div>
-                        <div class="project-tech">
-                            <span>TypeScript</span><span>Node.js</span><span>React 18</span><span>MySQL</span><span>Express</span>
-                        </div>
                     </div>
-                </div>
+                    <dialog class="case-dialog" aria-labelledby="projErpTitle">
+                        <div class="case-head"><h3 id="projErpTitle">境外电商 SaaS 系统</h3><button class="case-close" aria-label="关闭项目详情">×</button></div>
+                        <div class="case-body">
+                            <span class="project-tag">独立开发</span>
+                            <p class="project-desc">接手一套没有源码、没有文档的跨境 ERP：先还原业务规则，再重建系统，最后把每月的手工核算做成一键完成。</p>
+                            <div aria-label="项目成果：财务核算从 30 分钟缩短到 3.5 分钟，商品上架效率提升 10 倍以上，一个人完成整套系统的重建与迭代" class="project-impact" role="group">
+<div><strong>3.5<em> min</em></strong><small>单次财务核算 · 原需 30 分钟</small></div>
+<div><strong>10<em>×+</em></strong><small>商品上架效率</small></div>
+<div><strong>1<em> 人</em></strong><small>完成系统重建与迭代</small></div>
+</div>
+                    <div class="project-preview">
+<ul class="project-highlights">
+<li>手工对账 <strong>30 分钟/次</strong>、易漏易错 → 一键核算 <strong>3.5 分钟</strong>出表</li>
+<li>商品逐条人工上架 → 采集、定价、发布<strong>全链路自动化</strong></li>
+<li>系统黑盒、改不动 → 重建前后端架构，<strong>一个人就能持续迭代</strong></li>
+</ul>
 
-                <div class="project-card" id="projVideo" data-categories="ai automation">
-                    <div class="project-art project-art--video" aria-hidden="true">
-                        <span class="art-caption">GENERATIVE VIDEO / PIPELINE</span>
-                        <div class="art-pipeline"><span>脚本</span><i>→</i><span>AI 生成</span><i>→</i><span>成片</span></div>
-                        <div class="art-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                    </div>
-                    <div class="project-header">
-                        <span class="project-icon">🎬</span>
-                        <h3 class="project-title">AI视频生成系统</h3>
-                        <span class="project-tag">独立开发</span>
-                    </div>
-                    <p class="project-desc">面向公司内部的AI视频生成系统，通过批处理调度与多AI厂商接入实现自动化。</p>
-                    <ul class="project-highlights">
-                        <li>独立构建完整系统，从设计到部署全流程负责</li>
-                        <li>集成多AI厂商API，实现智能视频生成</li>
-                        <li>将单条视频制作周期从<strong style="color: var(--secondary);">数天缩短至分钟级</strong></li>
-                    </ul>
+</div>
+                    <div class="project-detail" id="projErpDetail">
+<div aria-label="案例：问题、做法与结果" class="project-case" role="list">
+<div class="project-case-step" role="listitem">
+<span class="project-case-label">01 / 问题</span>
+<p>库存、账单与财务数据散在多个平台，每月核算靠人工对账：30 分钟一次，还容易漏单错账。系统本身是黑盒，没有源码和文档，改不动，业务只能绕着系统走。</p>
+</div>
+<div class="project-case-step" role="listitem">
+<span class="project-case-label">02 / 做法</span>
+<p>用浏览器调试协议把散落在前端的业务规则、字段口径和接口能力逐条还原，重建前端工作台与核算后端，把核算拆成 9 个可执行步骤编排成一条流程；业务层与平台解耦，新平台只补适配器。</p>
+</div>
+<div class="project-case-step" role="listitem">
+<span class="project-case-label">03 / 结果</span>
+<p>核算从 30 分钟降到 3.5 分钟，一键出表且结果可复核；商品上架效率提升 10 倍以上；新增平台不再重写业务，一个人撑起整套系统的开发与迭代。</p>
+</div>
+</div>
+<ul class="project-highlights">
+<li>导出的核算结果与官方数据<strong>逐字段对齐</strong>，可直接用于对账与月结</li>
+<li>接口超时、空页、翻页异常<strong>自动重试</strong>，长流程核算不中断</li>
+</ul>
+<a class="project-demo-link" href="pages/demo.html#erp">查看真实业务界面 <span aria-hidden="true">↗</span></a>
+
+</div>
                     <div class="project-tech">
-                        <span>Python</span>
-                        <span>Node.js</span>
-                        <span>AI API</span>
+<span>TypeScript</span><span>Node.js</span><span>React 18</span><span>MySQL</span><span>Express</span>
+</div>
+                            <button aria-controls="erpImageDialog" aria-haspopup="dialog" aria-label="查看跨境电商 ERP 管理后台截图大图" class="project-art project-art--image project-image-trigger" type="button">
+<img alt="跨境电商 ERP 管理后台仪表盘" decoding="async" loading="lazy" src="images/projects/erp/erp-dashboard.png"/>
+<span class="project-art-label">01 / ERP PLATFORM</span>
+<span aria-hidden="true" class="project-art-zoom">放大截图</span>
+</button>
+                        </div>
+                    </dialog>
+                </article>
+                <article class="project-card" id="projVideo" data-categories="ai automation">
+                    <div class="project-cover">
+                        <img src="images/sky/video.svg" width="400" height="206" alt="" loading="lazy">
+                        <span>AI 应用</span>
+                    </div>
+                    <div class="project-summary">
+                        <h3><a class="project-title" href="#projVideo" aria-haspopup="dialog">AI 视频生成系统 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></h3>
+                        <p class="project-desc">面向公司内部的AI视频生成系统，通过批处理调度与多AI厂商接入实现自动化。</p>
+                    </div>
+                    <dialog class="case-dialog" aria-labelledby="projVideoTitle">
+                        <div class="case-head"><h3 id="projVideoTitle">AI 视频生成系统</h3><button class="case-close" aria-label="关闭项目详情">×</button></div>
+                        <div class="case-body">
+                            <span class="project-tag">独立开发</span>
+                            <p class="project-desc">面向公司内部的AI视频生成系统，通过批处理调度与多AI厂商接入实现自动化。</p>
+                            <ul class="project-highlights">
+<li>独立构建完整系统，从设计到部署全流程负责</li>
+<li>集成多AI厂商API，实现智能视频生成</li>
+<li>将单条视频制作周期从<strong style="color: var(--secondary);">数天缩短至分钟级</strong></li>
+</ul>
+                    <div class="project-tech">
+<span>Python</span>
+<span>Node.js</span>
+<span>AI API</span>
+<span>自动化</span>
+</div>
+                            <a class="project-demo-link" href="pages/demo.html#videos">观看视频演示 ↗</a>
+                        </div>
+                    </dialog>
+                </article>
+                <article class="project-card" id="projGuimi" data-categories="ai">
+                    <div class="project-cover">
+                        <img src="images/sky/screen.svg" width="400" height="206" alt="" loading="lazy">
+                        <span>智能硬件</span>
+                    </div>
+                    <div class="project-summary">
+                        <h3><a class="project-title" href="#projGuimi" aria-haspopup="dialog">闺蜜机智能应用 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></h3>
+                        <p class="project-desc">面向硬件终端的AI智能体应用，支持语音交互与智能家居控制，部署于Web/Android/iOS三端。</p>
+                    </div>
+                    <dialog class="case-dialog" aria-labelledby="projGuimiTitle">
+                        <div class="case-head"><h3 id="projGuimiTitle">闺蜜机智能应用</h3><button class="case-close" aria-label="关闭项目详情">×</button></div>
+                        <div class="case-body">
+                            <span class="project-tag">工作项目</span>
+                            <p class="project-desc">面向硬件终端的AI智能体应用，支持语音交互与智能家居控制，部署于Web/Android/iOS三端。</p>
+                            <div class="project-preview">
+<ul class="project-highlights">
+<li>独立负责可行性分析→需求分析→系统设计→编码开发→测试交付 <strong style="color: var(--primary);">全流程</strong></li>
+<li>交付后根据用户反馈进行 <strong style="color: var(--secondary);">3轮迭代优化</strong>，持续提升产品体验</li>
+</ul>
+
+</div>
+                    <div class="project-detail" id="projGuimiDetail">
+<ul class="project-highlights">
+<li>独立负责可行性分析→需求分析→系统设计→编码开发→测试交付 <strong style="color: var(--primary);">全流程</strong></li>
+<li>前端React开发，实现语音对话交互界面、设备状态面板、场景化控制组件</li>
+<li>后端Python开发，对接Agent Foundry平台智能体能力，实现意图识别→技能调用→结果渲染的完整链路</li>
+<li>交付后根据用户反馈进行 <strong style="color: var(--secondary);">3轮迭代优化</strong>：修复响应延迟、优化对话上下文记忆、新增场景推荐功能</li>
+<li>完成Web/Android/iOS三端部署与兼容性适配，通过Apifox接口测试 + JMeter性能测试</li>
+</ul>
+
+</div>
+                    <div class="project-tech">
+<span>React</span>
+<span>Python</span>
+<span>Agent Foundry</span>
+<span>多端部署</span>
+</div>
+
+                        </div>
+                    </dialog>
+                </article>
+                <article class="project-card" id="projBattery" data-categories="ai">
+                    <div class="project-cover">
+                        <img src="images/sky/battery.svg" width="400" height="206" alt="" loading="lazy">
+                        <span>智能体</span>
+                    </div>
+                    <div class="project-summary">
+                        <h3><a class="project-title" href="#projBattery" aria-haspopup="dialog">电池可行性分析智能体 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></h3>
+                        <p class="project-desc">面向材料行业的AI决策智能体，将电池领域专家经验转化为可执行的分析决策链路。</p>
+                    </div>
+                    <dialog class="case-dialog" aria-labelledby="projBatteryTitle">
+                        <div class="case-head"><h3 id="projBatteryTitle">电池可行性分析智能体</h3><button class="case-close" aria-label="关闭项目详情">×</button></div>
+                        <div class="case-body">
+                            <span class="project-tag">工作项目</span>
+                            <p class="project-desc">面向材料行业的AI决策智能体，将电池领域专家经验转化为可执行的分析决策链路。</p>
+                            <div class="project-preview">
+<ul class="project-highlights">
+<li>将 <strong style="color: var(--primary);">行业专家经验知识</strong> 结构化，转化为AI可执行的决策链路</li>
+<li>后端Golang开发，前端React构建分析结果可视化面板</li>
+</ul>
+
+</div>
+                    <div class="project-detail" id="projBatteryDetail">
+<ul class="project-highlights">
+<li>将 <strong style="color: var(--primary);">行业专家经验知识</strong> 结构化，转化为AI可执行的决策链路</li>
+<li>深入理解电池材料领域业务逻辑，与领域专家协作梳理可行性分析流程：参数输入→方案比对→风险评估→结论输出</li>
+<li>后端Golang开发分析引擎，实现多维度参数校验与方案评分算法</li>
+<li>前端React构建分析结果可视化面板，支持参数调整与方案对比</li>
+<li>基于Agent Foundry平台实现智能体编排，完成多端部署与测试交付</li>
+</ul>
+
+</div>
+                    <div class="project-tech">
+<span>Golang</span>
+<span>React</span>
+<span>Agent Foundry</span>
+<span>知识工程</span>
+</div>
+
+                        </div>
+                    </dialog>
+                </article>
+                <article class="project-card" id="projAssistant" data-categories="ai">
+                    <div class="project-cover">
+                        <img src="images/sky/bot.svg" width="400" height="206" alt="" loading="lazy">
+                        <span>AI 应用</span>
+                    </div>
+                    <div class="project-summary">
+                        <h3><a class="project-title" href="#projAssistant" aria-haspopup="dialog">AI 应用助手 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></h3>
+                        <p class="project-desc">面向企业用户的AI智能助手，提供多轮对话、文档解析与任务自动化处理能力。</p>
+                    </div>
+                    <dialog class="case-dialog" aria-labelledby="projAssistantTitle">
+                        <div class="case-head"><h3 id="projAssistantTitle">AI 应用助手</h3><button class="case-close" aria-label="关闭项目详情">×</button></div>
+                        <div class="case-body">
+                            <span class="project-tag">工作项目</span>
+                            <p class="project-desc">面向企业用户的AI智能助手，提供多轮对话、文档解析与任务自动化处理能力。</p>
+                            <div class="project-preview">
+<ul class="project-highlights">
+<li>前端React + 后端Python全栈开发，实现 <strong style="color: var(--primary);">多轮对话与任务处理</strong> 能力</li>
+<li>完成Web/Android/iOS三端部署上线</li>
+</ul>
+
+</div>
+                    <div class="project-detail" id="projAssistantDetail">
+<ul class="project-highlights">
+<li>前端React + 后端Python全栈开发，实现 <strong style="color: var(--primary);">多轮对话与任务处理</strong> 能力</li>
+<li>设计对话状态管理机制，支持上下文记忆、意图切换、多轮追问，保障对话连贯性</li>
+<li>实现文档解析模块：支持PDF/Word上传→内容提取→智能摘要→问答交互</li>
+<li>对接Agent Foundry平台的技能编排能力，实现任务自动拆解与执行</li>
+<li>完成Web/Android/iOS三端部署上线，编写自动化测试脚本保障交付质量</li>
+</ul>
+
+</div>
+                    <div class="project-tech">
+<span>React</span>
+<span>Python</span>
+<span>Agent Foundry</span>
+<span>文档解析</span>
+</div>
+
+                        </div>
+                    </dialog>
+                </article>
+                <article class="project-card" id="projAutoListing" data-categories="systems automation">
+                    <div class="project-cover">
+                        <img src="images/sky/listing.svg" width="400" height="206" alt="" loading="lazy">
                         <span>自动化</span>
                     </div>
-                </div>
+                    <div class="project-summary">
+                        <h3><a class="project-title" href="#projAutoListing" aria-haspopup="dialog">商品自动化上架系统 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></h3>
+                        <p class="project-desc">TikTok Shop 商品发布自动化引擎，覆盖商品采集、SPU管理、定价与自动化上架全链路，多平台发布统一适配。</p>
+                    </div>
+                    <dialog class="case-dialog" aria-labelledby="projAutoListingTitle">
+                        <div class="case-head"><h3 id="projAutoListingTitle">商品自动化上架系统</h3><button class="case-close" aria-label="关闭项目详情">×</button></div>
+                        <div class="case-body">
+                            <span class="project-tag">独立开发</span>
+                            <p class="project-desc">TikTok Shop 商品发布自动化引擎，覆盖商品采集、SPU管理、定价与自动化上架全链路，多平台发布统一适配。</p>
+                            <div class="project-preview">
+<ul class="project-highlights">
+<li>打通 <strong style="color: var(--primary);">商品采集 → SPU管理 → 定价 → 自动化上架</strong> 完整链路，替代人工逐条上架</li>
+<li>统一发布器架构，<strong style="color: var(--secondary);">TikTok / Shein / Temu</strong> 多平台一键适配</li>
+</ul>
 
-                <div class="project-card project-card-expandable" id="projGuimi" data-categories="ai">
-                    <div class="project-art project-art--device" aria-hidden="true">
-                        <span class="art-caption">VOICE FIRST / MULTI-DEVICE</span>
-                        <div class="art-device">
-                            <span class="art-device-camera"></span>
-                            <span class="art-device-screen">
-                                <i></i><i></i><i></i>
-                                <b>你好，有什么<br>可以帮你？</b>
-                            </span>
-                            <span class="art-device-base"></span>
-                        </div>
-                        <div class="art-device-badge">AI COMPANION <span>● ONLINE</span></div>
-                    </div>
-                    <div class="project-header">
-                        <span class="project-icon">📱</span>
-                        <h3 class="project-title">闺蜜机智能应用</h3>
-                        <span class="project-tag">工作项目</span>
-                    </div>
-                    <p class="project-desc">面向硬件终端的AI智能体应用，支持语音交互与智能家居控制，部署于Web/Android/iOS三端。</p>
-                    <div class="project-preview">
-                        <ul class="project-highlights">
-                            <li>独立负责可行性分析→需求分析→系统设计→编码开发→测试交付 <strong style="color: var(--primary);">全流程</strong></li>
-                            <li>交付后根据用户反馈进行 <strong style="color: var(--secondary);">3轮迭代优化</strong>，持续提升产品体验</li>
-                        </ul>
-                        <button class="project-expand-btn" onclick="toggleProject('projGuimi')">
-                            <span class="toggle-icon">▼</span> 展开详情
-                        </button>
-                    </div>
-                    <div class="project-detail" id="projGuimiDetail">
-                        <ul class="project-highlights">
-                            <li>独立负责可行性分析→需求分析→系统设计→编码开发→测试交付 <strong style="color: var(--primary);">全流程</strong></li>
-                            <li>前端React开发，实现语音对话交互界面、设备状态面板、场景化控制组件</li>
-                            <li>后端Python开发，对接Agent Foundry平台智能体能力，实现意图识别→技能调用→结果渲染的完整链路</li>
-                            <li>交付后根据用户反馈进行 <strong style="color: var(--secondary);">3轮迭代优化</strong>：修复响应延迟、优化对话上下文记忆、新增场景推荐功能</li>
-                            <li>完成Web/Android/iOS三端部署与兼容性适配，通过Apifox接口测试 + JMeter性能测试</li>
-                        </ul>
-                        <button class="project-expand-btn" onclick="toggleProject('projGuimi')">
-                            <span class="toggle-icon">▲</span> 收起
-                        </button>
-                    </div>
-                    <div class="project-tech">
-                        <span>React</span>
-                        <span>Python</span>
-                        <span>Agent Foundry</span>
-                        <span>多端部署</span>
-                    </div>
-                </div>
-
-                <div class="project-card project-card-expandable" id="projBattery" data-categories="ai">
-                    <div class="project-art project-art--battery" aria-hidden="true">
-                        <span class="art-caption">DECISION INTELLIGENCE / BATTERY</span>
-                        <div class="art-chart">
-                            <div class="art-chart-title">材料可行性评估 <span>ANALYSIS</span></div>
-                            <div class="art-bars">
-                                <i style="--bar:42%"></i><i style="--bar:68%"></i><i style="--bar:54%"></i>
-                                <i style="--bar:86%"></i><i style="--bar:72%"></i><i style="--bar:96%"></i>
-                            </div>
-                            <div class="art-chart-line"><span>成本</span><span>性能</span><span>风险</span><span>可行性</span></div>
-                        </div>
-                    </div>
-                    <div class="project-header">
-                        <span class="project-icon">🔋</span>
-                        <h3 class="project-title">电池可行性分析智能体</h3>
-                        <span class="project-tag">工作项目</span>
-                    </div>
-                    <p class="project-desc">面向材料行业的AI决策智能体，将电池领域专家经验转化为可执行的分析决策链路。</p>
-                    <div class="project-preview">
-                        <ul class="project-highlights">
-                            <li>将 <strong style="color: var(--primary);">行业专家经验知识</strong> 结构化，转化为AI可执行的决策链路</li>
-                            <li>后端Golang开发，前端React构建分析结果可视化面板</li>
-                        </ul>
-                        <button class="project-expand-btn" onclick="toggleProject('projBattery')">
-                            <span class="toggle-icon">▼</span> 展开详情
-                        </button>
-                    </div>
-                    <div class="project-detail" id="projBatteryDetail">
-                        <ul class="project-highlights">
-                            <li>将 <strong style="color: var(--primary);">行业专家经验知识</strong> 结构化，转化为AI可执行的决策链路</li>
-                            <li>深入理解电池材料领域业务逻辑，与领域专家协作梳理可行性分析流程：参数输入→方案比对→风险评估→结论输出</li>
-                            <li>后端Golang开发分析引擎，实现多维度参数校验与方案评分算法</li>
-                            <li>前端React构建分析结果可视化面板，支持参数调整与方案对比</li>
-                            <li>基于Agent Foundry平台实现智能体编排，完成多端部署与测试交付</li>
-                        </ul>
-                        <button class="project-expand-btn" onclick="toggleProject('projBattery')">
-                            <span class="toggle-icon">▲</span> 收起
-                        </button>
-                    </div>
-                    <div class="project-tech">
-                        <span>Golang</span>
-                        <span>React</span>
-                        <span>Agent Foundry</span>
-                        <span>知识工程</span>
-                    </div>
-                </div>
-
-                <div class="project-card project-card-expandable" id="projAssistant" data-categories="ai">
-                    <div class="project-art project-art--assistant" aria-hidden="true">
-                        <span class="art-caption">AI APPLICATION / ASSISTANT</span>
-                        <div class="art-chat">
-                            <span class="art-chat-user">帮我整理这份资料并生成行动项</span>
-                            <span class="art-chat-ai"><b>AI</b> 已完成分析，整理出 3 个重点与 2 项待办。</span>
-                            <span class="art-chat-cursor">正在理解上下文<span>···</span></span>
-                        </div>
-                    </div>
-                    <div class="project-header">
-                        <span class="project-icon">🤖</span>
-                        <h3 class="project-title">AI应用助手</h3>
-                        <span class="project-tag">工作项目</span>
-                    </div>
-                    <p class="project-desc">面向企业用户的AI智能助手，提供多轮对话、文档解析与任务自动化处理能力。</p>
-                    <div class="project-preview">
-                        <ul class="project-highlights">
-                            <li>前端React + 后端Python全栈开发，实现 <strong style="color: var(--primary);">多轮对话与任务处理</strong> 能力</li>
-                            <li>完成Web/Android/iOS三端部署上线</li>
-                        </ul>
-                        <button class="project-expand-btn" onclick="toggleProject('projAssistant')">
-                            <span class="toggle-icon">▼</span> 展开详情
-                        </button>
-                    </div>
-                    <div class="project-detail" id="projAssistantDetail">
-                        <ul class="project-highlights">
-                            <li>前端React + 后端Python全栈开发，实现 <strong style="color: var(--primary);">多轮对话与任务处理</strong> 能力</li>
-                            <li>设计对话状态管理机制，支持上下文记忆、意图切换、多轮追问，保障对话连贯性</li>
-                            <li>实现文档解析模块：支持PDF/Word上传→内容提取→智能摘要→问答交互</li>
-                            <li>对接Agent Foundry平台的技能编排能力，实现任务自动拆解与执行</li>
-                            <li>完成Web/Android/iOS三端部署上线，编写自动化测试脚本保障交付质量</li>
-                        </ul>
-                        <button class="project-expand-btn" onclick="toggleProject('projAssistant')">
-                            <span class="toggle-icon">▲</span> 收起
-                        </button>
-                    </div>
-                    <div class="project-tech">
-                        <span>React</span>
-                        <span>Python</span>
-                        <span>Agent Foundry</span>
-                        <span>文档解析</span>
-                    </div>
-                </div>
-
-                <div class="project-card project-card-expandable" id="projAutoListing" data-categories="systems automation">
-                    <div class="project-art project-art--image">
-                        <img src="images/projects/auto-listing/auto-dashboard.png" alt="TikTok Shop 商品自动化运营看板" loading="lazy" decoding="async">
-                        <span class="project-art-label">06 / COMMERCE AUTOMATION</span>
-                    </div>
-                    <div class="project-header">
-                        <span class="project-icon">📦</span>
-                        <h3 class="project-title">商品自动化上架系统</h3>
-                        <span class="project-tag">独立开发</span>
-                    </div>
-                    <p class="project-desc">TikTok Shop 商品发布自动化引擎，覆盖商品采集、SPU管理、定价与自动化上架全链路，多平台发布统一适配。</p>
-                    <div class="project-preview">
-                        <ul class="project-highlights">
-                            <li>打通 <strong style="color: var(--primary);">商品采集 → SPU管理 → 定价 → 自动化上架</strong> 完整链路，替代人工逐条上架</li>
-                            <li>统一发布器架构，<strong style="color: var(--secondary);">TikTok / Shein / Temu</strong> 多平台一键适配</li>
-                        </ul>
-                        <button class="project-expand-btn" onclick="toggleProject('projAutoListing')">
-                            <span class="toggle-icon">▼</span> 展开详情
-                        </button>
-                    </div>
+</div>
                     <div class="project-detail" id="projAutoListingDetail">
-                        <ul class="project-highlights">
-                            <li><strong style="color: var(--primary);">数据采集层</strong>：Python FastAPI + Playwright 商品数据采集服务，会话管理与重试机制保障抓取稳定</li>
-                            <li><strong style="color: var(--primary);">统一发布引擎</strong>：TikTokPublisher / SheinPublisher / TemuPublisher + 图片上传器，平台差异收敛为统一发布接口</li>
-                            <li><strong style="color: var(--secondary);">商品监控</strong>：TikTok 商品概览监控，实时掌握商品状态与上架结果</li>
-                            <li><strong style="color: var(--secondary);">AI 描述生成</strong>：接入 AI 能力自动生成商品卖点描述，提升上架内容质量</li>
-                            <li>Vue 3 管理后台：自动化看板、SPU管理、定价中心、上架任务全流程可视化，支持 Tauri 桌面端封装</li>
-                        </ul>
-                        <button class="project-expand-btn" onclick="toggleProject('projAutoListing')">
-                            <span class="toggle-icon">▲</span> 收起
-                        </button>
-                    </div>
+<ul class="project-highlights">
+<li><strong style="color: var(--primary);">数据采集层</strong>：Python FastAPI + Playwright 商品数据采集服务，会话管理与重试机制保障抓取稳定</li>
+<li><strong style="color: var(--primary);">统一发布引擎</strong>：TikTokPublisher / SheinPublisher / TemuPublisher + 图片上传器，平台差异收敛为统一发布接口</li>
+<li><strong style="color: var(--secondary);">商品监控</strong>：TikTok 商品概览监控，实时掌握商品状态与上架结果</li>
+<li><strong style="color: var(--secondary);">AI 描述生成</strong>：接入 AI 能力自动生成商品卖点描述，提升上架内容质量</li>
+<li>Vue 3 管理后台：自动化看板、SPU管理、定价中心、上架任务全流程可视化，支持 Tauri 桌面端封装</li>
+</ul>
+
+</div>
                     <div class="project-tech">
-                        <span>Node.js</span>
-                        <span>Python</span>
-                        <span>FastAPI</span>
-                        <span>Playwright</span>
-                        <span>Vue 3</span>
-                        <span>Tauri</span>
+<span>Node.js</span>
+<span>Python</span>
+<span>FastAPI</span>
+<span>Playwright</span>
+<span>Vue 3</span>
+<span>Tauri</span>
+</div>
+                            <div class="project-art project-art--image">
+<img alt="TikTok Shop 商品自动化运营看板" decoding="async" loading="lazy" src="images/projects/auto-listing/auto-dashboard.png"/>
+<span class="project-art-label">06 / COMMERCE AUTOMATION</span>
+</div><a class="project-demo-link" href="pages/demo.html#listing">浏览上架系统截图 ↗</a>
+                        </div>
+                    </dialog>
+                </article>
+                <article class="project-card" id="projInsurance" data-categories="systems">
+                    <div class="project-cover">
+                        <img src="images/sky/insurance.svg" width="400" height="206" alt="" loading="lazy">
+                        <span>业务系统</span>
                     </div>
-                </div>
-<article class="project-card project-card-expandable" id="projInsurance" data-categories="systems">
-<div class="project-art project-art--assistant" aria-hidden="true"><span class="art-caption">07 / MULTI-CHANNEL PLATFORM</span><div class="art-chat"><span class="art-chat-user">运营端 · 销售端 · 客户端</span><span class="art-chat-ai">Android / iOS / Web</span><span class="art-chat-ai">小程序 · 公众号 · H5</span></div></div>
-<div class="project-header"><h3 class="project-title">中介业务管理平台</h3><span class="project-tag">参与开发</span></div><p class="project-desc">服务保险中介运营、销售与客户协作的大型业务平台，覆盖客户与保单管理、预约核保、渠道、佣金和财务，贯通 App、微信生态与 H5。</p>
-<div class="project-preview"><ul class="project-highlights"><li>参与既有大型平台迭代，使用 Flutter 开展 Android、iOS、Web 三端开发与适配。</li><li>参与小程序化改造及微信公众号对接，衔接移动入口、页面交互与既有业务接口。</li></ul><button class="project-expand-btn" type="button" aria-expanded="false" aria-controls="projInsuranceDetail" onclick="toggleProject('projInsurance')"><span class="toggle-icon" aria-hidden="true">▼</span> 展开案例细节</button></div>
-<div class="project-detail" id="projInsuranceDetail"><div class="project-case" role="list" aria-label="项目范围、个人参与、技术体系与结果"><div class="project-case-step" role="listitem"><span class="project-case-label">01 / 平台范围</span><p>系统由运营后台、销售工作台、Flutter App、uni-app 微信小程序和 React H5 等组成，覆盖客户、预约、新单核保、保单、渠道、佣金及财务模块，支持不同角色协作和业务资料流转。</p></div><div class="project-case-step" role="listitem"><span class="project-case-label">02 / 个人参与</span><p>参与既有系统功能迭代和跨端适配，使用 Flutter 复用页面组件及业务逻辑，处理 Android、iOS、Web 的布局和交互差异；参与小程序化改造与公众号对接，衔接页面入口及接口调用。</p></div><div class="project-case-step" role="listitem"><span class="project-case-label">03 / 技术体系</span><p>系统采用 Vue 运营端、Angular 销售端、React H5 与 Flutter / uni-app 客户端；Java / Spring Boot 后端按领域组织模块，通过 MyBatis / MySQL 持久化、Redis 登录与缓存，以及文件存储、消息通知、接口签名和模块／操作权限支撑业务。</p></div><div class="project-case-step" role="listitem"><span class="project-case-label">04 / 结果</span><p>形成覆盖运营、销售与客户的多端业务协作体系，将客户、预约核保、保单及佣金财务等环节纳入同一平台，便于业务资料流转和持续跟进。通过 Flutter 组件与业务逻辑复用，支持 Android、iOS、Web 三端迭代；结合小程序、公众号和 H5，为不同角色提供便捷的移动服务入口，减少跨端重复开发与维护。</p></div></div><button class="project-expand-btn" type="button" aria-expanded="true" aria-controls="projInsuranceDetail" onclick="toggleProject('projInsurance')"><span class="toggle-icon" aria-hidden="true">▲</span> 收起细节</button></div><div class="project-tech"><span>Flutter / Dart</span><span>Vue / Angular</span><span>React H5</span><span>uni-app</span><span>Spring Boot</span><span>MySQL / Redis</span></div></article>
+                    <div class="project-summary">
+                        <h3><a class="project-title" href="#projInsurance" aria-haspopup="dialog">中介业务管理平台 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></h3>
+                        <p class="project-desc">服务保险中介运营、销售与客户协作的大型业务平台，覆盖客户与保单管理、预约核保、渠道、佣金和财务，贯通 App、微信生态与 H5。</p>
+                    </div>
+                    <dialog class="case-dialog" aria-labelledby="projInsuranceTitle">
+                        <div class="case-head"><h3 id="projInsuranceTitle">中介业务管理平台</h3><button class="case-close" aria-label="关闭项目详情">×</button></div>
+                        <div class="case-body">
+                            <span class="project-tag">参与开发</span>
+                            <p class="project-desc">服务保险中介运营、销售与客户协作的大型业务平台，覆盖客户与保单管理、预约核保、渠道、佣金和财务，贯通 App、微信生态与 H5。</p>
+                            <div class="project-preview"><ul class="project-highlights"><li>参与既有大型平台迭代，使用 Flutter 开展 Android、iOS、Web 三端开发与适配。</li><li>参与小程序化改造及微信公众号对接，衔接移动入口、页面交互与既有业务接口。</li></ul></div>
+                    <div class="project-detail" id="projInsuranceDetail"><div aria-label="项目范围、个人参与、技术体系与结果" class="project-case" role="list"><div class="project-case-step" role="listitem"><span class="project-case-label">01 / 平台范围</span><p>系统由运营后台、销售工作台、Flutter App、uni-app 微信小程序和 React H5 等组成，覆盖客户、预约、新单核保、保单、渠道、佣金及财务模块，支持不同角色协作和业务资料流转。</p></div><div class="project-case-step" role="listitem"><span class="project-case-label">02 / 个人参与</span><p>参与既有系统功能迭代和跨端适配，使用 Flutter 复用页面组件及业务逻辑，处理 Android、iOS、Web 的布局和交互差异；参与小程序化改造与公众号对接，衔接页面入口及接口调用。</p></div><div class="project-case-step" role="listitem"><span class="project-case-label">03 / 技术体系</span><p>系统采用 Vue 运营端、Angular 销售端、React H5 与 Flutter / uni-app 客户端；Java / Spring Boot 后端按领域组织模块，通过 MyBatis / MySQL 持久化、Redis 登录与缓存，以及文件存储、消息通知、接口签名和模块／操作权限支撑业务。</p></div><div class="project-case-step" role="listitem"><span class="project-case-label">04 / 结果</span><p>形成覆盖运营、销售与客户的多端业务协作体系，将客户、预约核保、保单及佣金财务等环节纳入同一平台，便于业务资料流转和持续跟进。通过 Flutter 组件与业务逻辑复用，支持 Android、iOS、Web 三端迭代；结合小程序、公众号和 H5，为不同角色提供便捷的移动服务入口，减少跨端重复开发与维护。</p></div></div></div>
+                    <div class="project-tech"><span>Flutter / Dart</span><span>Vue / Angular</span><span>React H5</span><span>uni-app</span><span>Spring Boot</span><span>MySQL / Redis</span></div>
+
+                        </div>
+                    </dialog>
+                </article>
             </div>
+            <button class="btn btn-ghost more-projects" hidden aria-expanded="false">查看全部项目</button>
         </section>
 
-        <section class="section practice-section" id="practice" aria-labelledby="practiceTitle">
-            <p class="section-kicker">FIELD NOTES <span>/</span> ENGINEERING IN PRACTICE</p>
-            <div class="practice-heading">
-                <div>
-                    <h2 class="section-title" id="practiceTitle"><span class="section-title-icon">✳</span>实践笔记：把工程难题拆成可交付结果</h2>
-                    <p class="practice-intro">从真实项目中提炼的工程切片，聚焦问题拆解、技术决策与落地结果。点击卡片可跳转到对应项目案例。</p>
-                </div>
-                <span class="practice-edition" aria-hidden="true">CASE STUDIES<br><b>01 — 03</b></span>
-            </div>
+        <section class="section" id="practice" aria-labelledby="practiceTitle">
+            <h2 class="section-title" id="practiceTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v17h16V11M10 15l1-4 9-9 3 3-9 9Z"/></svg>实践笔记 <small>Notes</small></h2>
             <div class="practice-grid">
                 <a class="practice-card" href="#projErp" aria-label="查看境外电商 SaaS 系统项目案例">
                     <div class="practice-card-top"><span class="practice-index">01</span><span class="practice-type">系统接管 · 自动化核算</span><span class="practice-arrow" aria-hidden="true">↗</span></div>
@@ -460,26 +406,26 @@
                 </a>
             </div>
         </section>
-
-        <section class="section lab-section" id="lab" aria-labelledby="labTitle">
-            <p class="section-kicker">LAB <span>/</span> 交互实验</p>
-            <h2 class="section-title" id="labTitle"><span class="section-title-icon" aria-hidden="true">✳</span>把数据摊开，才看得见结构</h2>
+        <section class="section" id="lab" aria-labelledby="labTitle">
+            <h2 class="section-title" id="labTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M9 14h6"/></svg>交互实验 <small>Lab</small></h2>
+            <div class="resources">
+                <a href="pages/AI.html"><span class="resource-count">35</span><div><h3>知识手册 ↗</h3><p>提示词、代理规则、软件设计与产品分析笔记</p></div></a>
+                <a href="pages/tool.html"><span class="resource-count">08</span><div><h3>开发工具箱 ↗</h3><p>格式化 JSON、预览 Markdown、绘制 ER 图</p></div></a>
+            </div>
             <a class="lab-entry" href="pages/semantic-space.html" aria-label="打开内容小屋：可拆解的三维知识可视化">
                 <span class="lab-entry-body">
-                    <span class="lab-entry-eyebrow">01 / THREE.JS · CONTENT HOUSE</span>
-                    <strong>内容小屋：78 段笔记，装进一间可以拆开的房子</strong>
+                    <span class="lab-entry-eyebrow">THREE.JS · CONTENT HOUSE</span>
+                    <strong>内容小屋：83 段笔记，装进一间可以拆开的房子</strong>
                     <span class="lab-entry-desc">把知识手册与项目案例切成片段、向量化，再摆进屋里 7 个主题展台——机器人、小工厂、数据塔。拆开能看清单个部件，提问能看哪几段灯条亮起。</span>
                 </span>
                 <span class="lab-entry-tags" aria-hidden="true"><i>Three.js</i><i>TF-IDF</i><i>检索</i></span>
                 <span class="lab-entry-go" aria-hidden="true">走进去 ↗</span>
             </a>
         </section>
-
-        <section class="section career-section" id="experience" aria-labelledby="experienceTitle">
-            <p class="section-kicker">EXPERIENCE <span>/</span> 2023—2026</p>
-            <h2 class="section-title" id="experienceTitle"><span class="section-title-icon" aria-hidden="true">✳</span>在真实业务里，积累工程经验</h2>
+        <section class="section" id="experience" aria-labelledby="experienceTitle">
+            <h2 class="section-title" id="experienceTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3ZM8 7V4h8v3M3 12q9 4 18 0M12 13v2"/></svg>工作经历 <small>Experience</small></h2>
             <p class="section-lead">从后端开发到 AI 应用与全栈交付，最近的工作放在最前面。</p>
-            <div class="career-timeline"><article class="experience-item career-card" data-footer-reveal><span class="career-eyebrow">RECENT / 01</span><div class="exp-header"><span class="exp-title">企业服务项目研发</span><span class="exp-period">2026.09~2026.11</span></div><p class="exp-company">云敖信息技术（深圳）有限公司</p><div class="career-metrics"><div><strong>Flutter</strong><span>Android / iOS / Web</span></div><div><strong>微信生态</strong><span>小程序 · 公众号 · H5</span></div><div><strong>eSign</strong><span>电子签署平台集成</span></div></div><div class="career-projects"><a href="#projInsurance">查看保险中介平台 <span aria-hidden="true">↗</span></a></div><div class="exp-box" id="yunaoExpBox"><div class="exp-box-preview"><p class="exp-desc">参与金融与医疗服务项目，覆盖需求梳理、前后端研发、Flutter 三端适配、小程序及公众号对接。承担 eSign Global 电子签署集成与异常状态处理，完善多附件及本机草稿保存恢复，并配合交互原型、回归验证和迭代维护。</p><div class="exp-box-actions"><button class="exp-box-toggle" type="button" aria-expanded="false" aria-controls="yunaoExpDetail" onclick="toggleExpBox('yunaoExpBox')"><span class="toggle-icon" aria-hidden="true">▼</span> 展开详情</button></div></div><div class="exp-box-detail" id="yunaoExpDetail" hidden><div class="exp-box-detail-inner"><div class="exp-section"><h4 class="exp-subtitle">职责范围与项目协作</h4><ul class="exp-highlights"><li>参与金融与医疗服务项目，工作覆盖需求理解、页面实现、接口联调、第三方平台集成和问题修复；在既有中介业务管理平台上开展功能迭代与跨端适配。</li><li>根据既有业务模块和接口约定拆解开发任务，梳理字段含义、条件关系、角色使用场景及异常分支，配合前后端联调验证需求。</li><li>将页面规格、字段约束与验收要求整理为实现和检查依据，保留关键变更说明，便于协作、回归与后续维护。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">前后端研发与复杂交互</h4><ul class="exp-highlights"><li>基于 Vue 3、TypeScript 和 Java / Spring Boot 参与功能开发，完成业务表单、记录列表、详情展示和资料管理相关实现。</li><li>处理多主体、多保单及受益人／监护人等条件字段联动，关注字段显隐、信息回填、附件关联和提交前校验，减少复杂资料填写中的遗漏。</li><li>参与简体中文、繁体中文及英文页面开发，将多语言资源与页面交互结合，配合接口返回处理加载、失败提示和页面状态更新。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">跨端研发与组件复用</h4><ul class="exp-highlights"><li>使用 Flutter / Dart 开展 Android、iOS、Web 三端开发与适配，复用页面组件和业务逻辑，减少相似功能在不同终端重复维护。</li><li>围绕移动端与 Web 的使用差异调整页面布局、表单展示和操作反馈，保持关键业务入口与信息展示的一致性。</li><li>配合既有后台和移动端接口开展联调，处理页面数据回填、接口异常和终端交互差异，支撑中介业务管理平台持续迭代。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">微信生态与移动入口建设</h4><ul class="exp-highlights"><li>参与既有项目的小程序化改造与适配，将业务页面与已有接口衔接，配合移动端使用场景调整页面结构及交互。</li><li>参与微信公众号对接，衔接公众号、小程序与 H5 的服务入口和页面访问，扩展用户触达业务功能的渠道。</li><li>结合 App、H5 和微信生态的不同入口验证关键页面与接口调用，避免入口调整后页面跳转和业务数据展示脱节。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">外部平台集成与状态一致性</h4><ul class="exp-highlights"><li>参与 eSign Global 电子签署平台对接，完成签署发起、回调处理与结果查询相关开发，串联页面操作与外部签署状态。</li><li>处理回调遗漏时页面结果未更新的问题，通过主动查询与状态补同步衔接外部结果，减少对单次回调通知的依赖。</li><li>核验当前签署信封标识，并通过条件更新保护状态变更，防止重复通知或旧签署任务覆盖当前记录。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">数据保存与交互可靠性</h4><ul class="exp-highlights"><li>完善多附件清单与资料恢复，修复仅保留首个附件的处理方式，过滤不适合持久保存的临时 Blob 地址，降低恢复后附件不可用的风险。</li><li>针对 localStorage 容量不足，引入 IndexedDB 作为回退存储，在事务写入完成后保存引用，兼顾较大资料的本机保存与后续读取。</li><li>串行处理保存、读取和清理操作，配合资料快照、失败提示以及退出登录／账号切换清理，降低保存竞争与不同账号数据混用风险。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">复杂问题定位与修复</h4><ul class="exp-highlights"><li>签署状态异常：从回调参数、当前任务标识与数据库更新条件逐层排查，区分通知遗漏、重复通知和旧任务结果，分别补充查询与更新保护。</li><li>附件恢复不完整：沿附件列表、序列化内容和浏览器存储链路定位，完善全量附件保存、临时地址过滤与容量不足回退处理。</li><li>资料保存时序问题：检查连续保存、读取、清空和账号切换的操作顺序，通过串行处理及清理约束降低旧数据覆盖新状态的风险。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">原型实现与多语言交付支持</h4><ul class="exp-highlights"><li>参与医疗服务项目的交互原型实现，以 HTML、CSS、JavaScript 展示页面方案和字段关系，为需求沟通与后续实现提供参考。</li><li>结合配置驱动的页面模板组织机构、人员等信息展示，支持简体中文、繁体中文、英文和日文资源，减少相似页面的重复维护。</li><li>梳理预约与跟进任务关联及历史记录展示，通过原型辅助确认操作路径与信息组织方式，配合业务方细化页面要求。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">工程质量与工作成果</h4><ul class="exp-highlights"><li>围绕关键行为补充回归验证，重点检查多附件恢复、账号切换清理、重复回调、旧任务通知及多端页面状态等异常场景。</li><li>通过接口返回、浏览器存储、页面状态和后端更新条件联动定位问题，将修复方式和验证要点沉淀到变更说明中。</li><li>工作成果涵盖 Flutter 三端适配、微信生态入口衔接、电子签署状态同步和本机资料可靠保存，支持既有平台功能迭代与多端协作。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">技术与工具</h4><div class="exp-tech-stack"><span class="exp-tech-tag">Vue 3</span><span class="exp-tech-tag">TypeScript</span><span class="exp-tech-tag">Java / Spring Boot</span><span class="exp-tech-tag">Flutter / Dart</span><span class="exp-tech-tag">uni-app</span><span class="exp-tech-tag">HTML / CSS / JavaScript</span><span class="exp-tech-tag">eSign Global</span><span class="exp-tech-tag">IndexedDB</span><span class="exp-tech-tag">Git</span></div></div></div><div class="exp-box-actions"><button class="exp-box-toggle" type="button" aria-expanded="true" aria-controls="yunaoExpDetail" onclick="toggleExpBox('yunaoExpBox')">收起详情</button><button class="exp-box-fullscreen" type="button" onclick="openExpFullscreen('yunaoExpBox')"><span aria-hidden="true">⛶</span> 全屏查看</button></div></div></div></article><article class="experience-item career-card" data-footer-reveal>
+            <div class="career-timeline"><article class="experience-item career-card"><span class="career-eyebrow">RECENT / 01</span><div class="exp-header"><span class="exp-title">企业服务项目研发</span><span class="exp-period">2026.09~2026.11</span></div><p class="exp-company">云敖信息技术（深圳）有限公司</p><div class="career-metrics"><div><strong>Flutter</strong><span>Android / iOS / Web</span></div><div><strong>微信生态</strong><span>小程序 · 公众号 · H5</span></div><div><strong>eSign</strong><span>电子签署平台集成</span></div></div><div class="career-projects"><a href="#projInsurance">查看保险中介平台 <span aria-hidden="true">↗</span></a></div><div class="exp-box" id="yunaoExpBox"><div class="exp-box-preview"><p class="exp-desc">参与金融与医疗服务项目，覆盖需求梳理、前后端研发、Flutter 三端适配、小程序及公众号对接。承担 eSign Global 电子签署集成与异常状态处理，完善多附件及本机草稿保存恢复，并配合交互原型、回归验证和迭代维护。</p><div class="exp-box-actions"><button class="exp-box-toggle" type="button" aria-expanded="false" aria-controls="yunaoExpDetail" onclick="toggleExpBox('yunaoExpBox')"><span class="toggle-icon" aria-hidden="true">▼</span> 展开详情</button></div></div><div class="exp-box-detail" id="yunaoExpDetail" hidden><div class="exp-box-detail-inner"><div class="exp-section"><h4 class="exp-subtitle">职责范围与项目协作</h4><ul class="exp-highlights"><li>参与金融与医疗服务项目，工作覆盖需求理解、页面实现、接口联调、第三方平台集成和问题修复；在既有中介业务管理平台上开展功能迭代与跨端适配。</li><li>根据既有业务模块和接口约定拆解开发任务，梳理字段含义、条件关系、角色使用场景及异常分支，配合前后端联调验证需求。</li><li>将页面规格、字段约束与验收要求整理为实现和检查依据，保留关键变更说明，便于协作、回归与后续维护。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">前后端研发与复杂交互</h4><ul class="exp-highlights"><li>基于 Vue 3、TypeScript 和 Java / Spring Boot 参与功能开发，完成业务表单、记录列表、详情展示和资料管理相关实现。</li><li>处理多主体、多保单及受益人／监护人等条件字段联动，关注字段显隐、信息回填、附件关联和提交前校验，减少复杂资料填写中的遗漏。</li><li>参与简体中文、繁体中文及英文页面开发，将多语言资源与页面交互结合，配合接口返回处理加载、失败提示和页面状态更新。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">跨端研发与组件复用</h4><ul class="exp-highlights"><li>使用 Flutter / Dart 开展 Android、iOS、Web 三端开发与适配，复用页面组件和业务逻辑，减少相似功能在不同终端重复维护。</li><li>围绕移动端与 Web 的使用差异调整页面布局、表单展示和操作反馈，保持关键业务入口与信息展示的一致性。</li><li>配合既有后台和移动端接口开展联调，处理页面数据回填、接口异常和终端交互差异，支撑中介业务管理平台持续迭代。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">微信生态与移动入口建设</h4><ul class="exp-highlights"><li>参与既有项目的小程序化改造与适配，将业务页面与已有接口衔接，配合移动端使用场景调整页面结构及交互。</li><li>参与微信公众号对接，衔接公众号、小程序与 H5 的服务入口和页面访问，扩展用户触达业务功能的渠道。</li><li>结合 App、H5 和微信生态的不同入口验证关键页面与接口调用，避免入口调整后页面跳转和业务数据展示脱节。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">外部平台集成与状态一致性</h4><ul class="exp-highlights"><li>参与 eSign Global 电子签署平台对接，完成签署发起、回调处理与结果查询相关开发，串联页面操作与外部签署状态。</li><li>处理回调遗漏时页面结果未更新的问题，通过主动查询与状态补同步衔接外部结果，减少对单次回调通知的依赖。</li><li>核验当前签署信封标识，并通过条件更新保护状态变更，防止重复通知或旧签署任务覆盖当前记录。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">数据保存与交互可靠性</h4><ul class="exp-highlights"><li>完善多附件清单与资料恢复，修复仅保留首个附件的处理方式，过滤不适合持久保存的临时 Blob 地址，降低恢复后附件不可用的风险。</li><li>针对 localStorage 容量不足，引入 IndexedDB 作为回退存储，在事务写入完成后保存引用，兼顾较大资料的本机保存与后续读取。</li><li>串行处理保存、读取和清理操作，配合资料快照、失败提示以及退出登录／账号切换清理，降低保存竞争与不同账号数据混用风险。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">复杂问题定位与修复</h4><ul class="exp-highlights"><li>签署状态异常：从回调参数、当前任务标识与数据库更新条件逐层排查，区分通知遗漏、重复通知和旧任务结果，分别补充查询与更新保护。</li><li>附件恢复不完整：沿附件列表、序列化内容和浏览器存储链路定位，完善全量附件保存、临时地址过滤与容量不足回退处理。</li><li>资料保存时序问题：检查连续保存、读取、清空和账号切换的操作顺序，通过串行处理及清理约束降低旧数据覆盖新状态的风险。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">原型实现与多语言交付支持</h4><ul class="exp-highlights"><li>参与医疗服务项目的交互原型实现，以 HTML、CSS、JavaScript 展示页面方案和字段关系，为需求沟通与后续实现提供参考。</li><li>结合配置驱动的页面模板组织机构、人员等信息展示，支持简体中文、繁体中文、英文和日文资源，减少相似页面的重复维护。</li><li>梳理预约与跟进任务关联及历史记录展示，通过原型辅助确认操作路径与信息组织方式，配合业务方细化页面要求。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">工程质量与工作成果</h4><ul class="exp-highlights"><li>围绕关键行为补充回归验证，重点检查多附件恢复、账号切换清理、重复回调、旧任务通知及多端页面状态等异常场景。</li><li>通过接口返回、浏览器存储、页面状态和后端更新条件联动定位问题，将修复方式和验证要点沉淀到变更说明中。</li><li>工作成果涵盖 Flutter 三端适配、微信生态入口衔接、电子签署状态同步和本机资料可靠保存，支持既有平台功能迭代与多端协作。</li></ul></div><div class="exp-section"><h4 class="exp-subtitle">技术与工具</h4><div class="exp-tech-stack"><span class="exp-tech-tag">Vue 3</span><span class="exp-tech-tag">TypeScript</span><span class="exp-tech-tag">Java / Spring Boot</span><span class="exp-tech-tag">Flutter / Dart</span><span class="exp-tech-tag">uni-app</span><span class="exp-tech-tag">HTML / CSS / JavaScript</span><span class="exp-tech-tag">eSign Global</span><span class="exp-tech-tag">IndexedDB</span><span class="exp-tech-tag">Git</span></div></div></div><div class="exp-box-actions"><button class="exp-box-toggle" type="button" aria-expanded="true" aria-controls="yunaoExpDetail" onclick="toggleExpBox('yunaoExpBox')">收起详情</button><button class="exp-box-fullscreen" type="button" onclick="openExpFullscreen('yunaoExpBox')"><span aria-hidden="true">⛶</span> 全屏查看</button></div></div></div></article><article class="experience-item career-card">
 <span class="career-eyebrow">RECENT / 02</span>
                     <div class="exp-header">
                         <span class="exp-title">全栈开发工程师</span>
@@ -504,7 +450,7 @@
 
                                     <!-- 核心成就 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🏆 核心成就</h4>
+                                        <h4 class="exp-subtitle">核心成就</h4>
                                         <div class="exp-achievements">
                                             <div class="achievement-card">
                                                 <span class="achievement-num">10×+</span>
@@ -523,7 +469,7 @@
 
                                     <!-- 阶段一 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🔍 阶段一：接手黑盒系统，还原业务全貌</h4>
+                                        <h4 class="exp-subtitle">阶段一：接手黑盒系统，还原业务全貌</h4>
                                         <ul class="exp-highlights">
                                             <li>接手时没有源码、没有文档，也没有数据库权限；只能通过<strong style="color: var(--primary);">浏览器远程调试协议</strong>，把系统的业务规则、字段含义与接口能力一点点还原出来</li>
                                             <li>把散落在前端的业务逻辑整理成可交付的业务模型，重点吃透财务模块：每个字段的口径、来源与计算方式都与官方结果对齐</li>
@@ -535,7 +481,7 @@
 
                                     <!-- 阶段二 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🎨 阶段二：重建一线工作台</h4>
+                                        <h4 class="exp-subtitle">阶段二：重建一线工作台</h4>
                                         <ul class="exp-highlights">
                                             <li>从零重建前端工作台：导航、菜单与操作路径按真实业务层级组织，日常经营的主要场景都能在同一套界面里完成</li>
                                             <li>商品、费用、结算与财务串在同一条操作链路里，减少在多个系统之间来回切换</li>
@@ -546,7 +492,7 @@
 
                                     <!-- 阶段三 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">⚙️ 阶段三：把 30 分钟的手工核算，变成 3.5 分钟的一键核算</h4>
+                                        <h4 class="exp-subtitle">阶段三：把 30 分钟的手工核算，变成 3.5 分钟的一键核算</h4>
                                         <ul class="exp-highlights">
                                             <li>打通登录鉴权与接口调用，把财务核算拆成 9 个可执行步骤，编排成一条可追踪的流程</li>
                                             <li>核算结果与官方数据逐字段对齐，字段映射经过多轮校准，导出的报表可直接用于对账与月结</li>
@@ -559,7 +505,7 @@
 
                                     <!-- 阶段四 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🏗️ 阶段四：让系统能长出下一个平台</h4>
+                                        <h4 class="exp-subtitle">阶段四：让系统能长出下一个平台</h4>
                                         <ul class="exp-highlights">
                                             <li>把业务逻辑与平台差异拆开：路由层 → 通用业务层 → 平台适配层，业务层不再写平台判断</li>
                                             <li>新增一个平台只需补一个<strong style="color: var(--primary);">适配器</strong>，不用重写业务代码</li>
@@ -580,7 +526,7 @@
 
                                     <!-- 商品自动化上架系统 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🤖 商品自动化上架系统</h4>
+                                        <h4 class="exp-subtitle">商品自动化上架系统</h4>
                                         <ul class="exp-highlights">
                                             <li>设计<strong style="color: var(--primary);">四层协作的系统</strong>：ERP 底座承接库存，商品中枢统一商品与定价，采集服务补齐平台数据，发布端完成多平台上架，覆盖库存聚合 → 标准商品库 → AI 处理 → 自动上架全链路</li>
                                             <li><strong style="color: var(--primary);">TikTok 三路径协同</strong>：内部接口逆向（Cookie 鉴权）+ CDP 浏览器反检测自动化（Patchright）+ 官方 Partner API 调研路线，突破无文档平台的集成壁垒</li>
@@ -593,7 +539,7 @@
 
                                     <!-- 工程保障 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🛡️ 工程保障</h4>
+                                        <h4 class="exp-subtitle">工程保障</h4>
                                         <ul class="exp-highlights">
                                             <li>用户权限系统：三级角色体系（超管/管理员/商家）+ JWT认证 + 安全加固</li>
                                             <li>数据库自动初始化：幂等建表 + 自动迁移 + 种子数据</li>
@@ -606,7 +552,7 @@
 
                                     <!-- Bug排查 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🐛 复杂Bug排查案例</h4>
+                                        <h4 class="exp-subtitle">复杂Bug排查案例</h4>
                                         <ul class="exp-highlights">
                                             <li><strong style="color: var(--primary);">数据不一致</strong>：架构重构后每次导出结果都不同 → 定位到多处接口调用缺少重试、异常被静默吞掉 → 统一修复后结果稳定</li>
                                             <li><strong style="color: var(--primary);">隐式 Bug</strong>：结算日期全部为空，字段映射却完全正确 → 根因是迁移时日期窗口参数变了，症状与根因毫无关联 → 修正后恢复</li>
@@ -616,7 +562,7 @@
 
                                     <!-- 技术栈 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🛠️ 技术栈</h4>
+                                        <h4 class="exp-subtitle">技术栈</h4>
                                         <div class="exp-tech-tags">
                                             <span class="exp-tech-tag">TypeScript</span>
                                             <span class="exp-tech-tag">Node.js</span>
@@ -654,7 +600,7 @@
                                 </div>
                             </div>
                         </div>
-                    </article><article class="experience-item career-card" data-footer-reveal>
+                    </article><article class="experience-item career-card">
 <span class="career-eyebrow">RECENT / 03</span>
                         <div class="exp-header">
                             <span class="exp-title">AI应用开发工程师</span>
@@ -678,7 +624,7 @@
 
                                     <!-- 核心成就 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🏆 核心成就</h4>
+                                        <h4 class="exp-subtitle">核心成就</h4>
                                         <div class="exp-achievements">
                                             <div class="achievement-card">
                                                 <span class="achievement-num">100万+</span>
@@ -697,7 +643,7 @@
 
                                     <!-- 平台开发 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🏗️ 智能体搭建平台开发</h4>
+                                        <h4 class="exp-subtitle">智能体搭建平台开发</h4>
                                         <ul class="exp-highlights">
                                             <li>与多名前微软首席技术专家协作，参与公司核心产品 <strong style="color: var(--primary);">Agent Foundry</strong> 智能体搭建平台的开发</li>
                                             <li>负责平台前端模块开发（React + Vue3），实现可视化智能体编排与配置功能</li>
@@ -708,7 +654,7 @@
 
                                     <!-- 🧩 Skill 体系建设 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🧩 Skill 体系建设</h4>
+                                        <h4 class="exp-subtitle">Skill 体系建设</h4>
                                         <ul class="exp-highlights">
                                             <li>参与平台 <strong style="color: var(--primary);">Skill 体系建设</strong>，在专家带领下定义技能的元数据结构、输入输出契约与版本管理规范</li>
                                             <li>负责实现可复用技能模块的封装与注册机制，支撑跨行业智能体的快速组装与能力复用</li>
@@ -718,7 +664,7 @@
 
                                     <!-- 🔌 MCP 调用链对接 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🔌 MCP 调用链对接</h4>
+                                        <h4 class="exp-subtitle">MCP 调用链对接</h4>
                                         <ul class="exp-highlights">
                                             <li>参与基于 <strong style="color: var(--primary);">MCP（Model Context Protocol）</strong> 协议的外部工具与数据源对接</li>
                                             <li>封装标准化 MCP Server 调用链，实现智能体对外部工具能力的统一接入与编排调用</li>
@@ -728,7 +674,7 @@
 
                                     <!-- 🌐 打通 MCP 网关 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🌐 打通 MCP 网关</h4>
+                                        <h4 class="exp-subtitle">打通 MCP 网关</h4>
                                         <ul class="exp-highlights">
                                             <li>参与打通公司统一 <strong style="color: var(--primary);">MCP 网关</strong>，完成智能体与网关的调用接入与路由配置</li>
                                             <li>实现内外部工具能力的统一寻址与调用转发，屏蔽底层服务差异，简化接入流程</li>
@@ -737,7 +683,7 @@
 
                                     <!-- 🤝 ACP 协议调用 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🤝 ACP 协议调用</h4>
+                                        <h4 class="exp-subtitle">ACP 协议调用</h4>
                                         <ul class="exp-highlights">
                                             <li>参与基于 <strong style="color: var(--primary);">ACP（Agent Communication Protocol）</strong> 的多智能体通信能力对接</li>
                                             <li>实现智能体间标准化消息互通与任务委派，支撑复杂任务的跨智能体协同</li>
@@ -747,7 +693,7 @@
 
                                     <!-- 🧠 Agent 编排链路开发 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🧠 Agent 编排链路开发</h4>
+                                        <h4 class="exp-subtitle">Agent 编排链路开发</h4>
                                         <ul class="exp-highlights">
                                             <li>参与开发平台级 <strong style="color: var(--primary);">可视化 Agent 编排引擎</strong>，支持拖拽式节点编排与条件分支配置</li>
                                             <li>在具体项目中实现 <strong style="color: var(--secondary);">任务拆解 → 节点编排 → 工具调用 → 结果聚合</strong> 的代码层执行链路</li>
@@ -757,7 +703,7 @@
 
                                     <!-- ✍️ 提示词工程 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">✍️ 提示词工程</h4>
+                                        <h4 class="exp-subtitle">提示词工程</h4>
                                         <ul class="exp-highlights">
                                             <li>建立 <strong style="color: var(--primary);">分层提示词体系</strong>（系统 / 角色 / 任务 / few-shot 示例），设计行业场景模板与变量注入机制</li>
                                             <li>搭建 <strong style="color: var(--secondary);">提示词评测与迭代闭环</strong>，结合业务反馈数据持续优化意图识别准确率与输出稳定性</li>
@@ -767,7 +713,7 @@
 
                                     <!-- 行业定制化交付 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🎯 行业定制化智能体交付</h4>
+                                        <h4 class="exp-subtitle">行业定制化智能体交付</h4>
                                         <ul class="exp-highlights">
                                             <li><strong style="color: var(--primary);">软件行业</strong>：开发AI应用助手，为用户提供智能对话与任务处理能力，完成Web/Android/iOS三端部署</li>
                                             <li><strong style="color: var(--primary);">制造行业</strong>：开发闺蜜机智能应用，从可行性分析到全流程交付，根据用户反馈进行3轮迭代优化</li>
@@ -778,7 +724,7 @@
 
                                     <!-- 质量保障 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🛡️ 工程质量保障</h4>
+                                        <h4 class="exp-subtitle">工程质量保障</h4>
                                         <ul class="exp-highlights">
                                             <li>编写自动化测试脚本，覆盖单元测试、集成测试、系统测试、确认测试四个层级</li>
                                             <li>使用Apifox进行API接口自动化测试，确保前后端契约一致性</li>
@@ -789,7 +735,7 @@
 
                                     <!-- 技术栈 -->
                                     <div class="exp-section">
-                                        <h4 class="exp-subtitle">🛠️ 技术栈</h4>
+                                        <h4 class="exp-subtitle">技术栈</h4>
                                         <div class="exp-tech-tags">
                                             <span class="exp-tech-tag">React</span>
                                             <span class="exp-tech-tag">Vue3</span>
@@ -822,7 +768,7 @@
                         </div>
                     </article></div>
             <div class="career-early-heading"><h3>更早的探索</h3><span>四段实习 · 点击查看工作内容</span></div>
-            <div class="career-early-list"><details class="career-early" data-footer-reveal>
+            <div class="career-early-list"><details class="career-early">
         <summary><span class="career-early-time">2025.01 - 2025.02</span><span class="career-early-main"><strong>Node.js 全栈开发实习生</strong><span>广东全球拼购电子商务有限公司</span><span class="career-early-note">参与电商后台开发，串联前端、接口与部署流程。</span><span class="career-early-tags">Node.js · TypeScript · Express</span></span><span class="career-disclosure" aria-hidden="true">＋</span></summary>
         <div class="career-early-detail"><p class="exp-desc">在广东全球拼购电子商务有限公司担任 Node.js 全栈开发实习生，以 Node.js + TypeScript 为主，参与电商后台的前后端开发，实践 Express 服务开发与前后端联调，巩固全栈能力。</p>
                     <ul class="exp-highlights">
@@ -831,7 +777,7 @@
                         <li>完成与前端（Vue / React）的接口联调与本地部署</li>
                         <li>参与商品管理模块开发，支撑基础业务查询与数据录入</li>
                     </ul></div>
-    </details><details class="career-early" data-footer-reveal>
+    </details><details class="career-early">
         <summary><span class="career-early-time">2024.06 - 2024.11</span><span class="career-early-main"><strong>Java 后端实习生</strong><span>中软国际科技服务有限公司</span><span class="career-early-note">参与 Java 企业后端开发，建立分层架构与团队协作经验。</span><span class="career-early-tags">Java · Spring Boot · MyBatis</span></span><span class="career-disclosure" aria-hidden="true">＋</span></summary>
         <div class="career-early-detail"><p class="exp-desc">在中软国际科技服务有限公司担任 Java 后端实习生，参与企业级后端服务的开发与维护，系统学习 Java 与 Spring Boot，理解 IoC / DI、AOP 与分层架构，为后续企业级开发打基础。</p>
                     <ul class="exp-highlights">
@@ -840,7 +786,7 @@
                         <li>集成 MyBatis 与数据库，完成接口鉴权与权限控制练手</li>
                         <li>在导师带领下参与需求评审，输出技术方案与迭代排期</li>
                     </ul></div>
-    </details><details class="career-early" data-footer-reveal>
+    </details><details class="career-early">
         <summary><span class="career-early-time">2024.01 - 2024.02</span><span class="career-early-main"><strong>Python 后端开发实习生</strong><span>广州萌啦信息科技有限公司</span><span class="career-early-note">从自动化脚本与数据处理，开始探索大模型工具链。</span><span class="career-early-tags">Python · FastAPI · 自动化</span></span><span class="career-disclosure" aria-hidden="true">＋</span></summary>
         <div class="career-early-detail"><p class="exp-desc">在广州萌啦信息科技有限公司担任 Python 后端开发实习生，聚焦自动化脚本与数据处理业务，结合爬虫与数据分析完成多个实用小工具，并开始接触 LLM 工具链。</p>
                     <ul class="exp-highlights">
@@ -849,7 +795,7 @@
                         <li>初步接入大模型 API，实现内容生成与结构化处理</li>
                         <li>配合团队完成数据报表自动化，显著缩短人工汇总耗时</li>
                     </ul></div>
-    </details><details class="career-early" data-footer-reveal>
+    </details><details class="career-early">
         <summary><span class="career-early-time">2023.06 - 2023.11</span><span class="career-early-main"><strong>Go 后端开发实习生</strong><span>灏仟亿科技集团</span><span class="career-early-note">用 Go、Gin 与 MySQL 实践后端服务开发。</span><span class="career-early-tags">Go · Gin · MySQL</span></span><span class="career-disclosure" aria-hidden="true">＋</span></summary>
         <div class="career-early-detail"><p class="exp-desc">在灏仟亿科技集团担任 Go 后端开发实习生，参与内部后台服务的设计与开发，攻克并发编程（Goroutine / Channel）、标准库与 Web 开发，独立完成后端服务与 CLI 工具类项目，建立扎实的工程化编码习惯。</p>
                     <ul class="exp-highlights">
@@ -878,68 +824,114 @@
                 <span class="exp-fullscreen-hint">按 ESC 也可退出全屏</span>
             </div>
         </dialog>
-
+        <section class="section journey" id="journey" aria-labelledby="journeyTitle">
+            <h2 class="section-title" id="journeyTitle">成长地图 <small>Journey</small></h2>
+            <div class="metro"><div class="metro-track" role="group" aria-label="选择成长站点"></div><div class="metro-story" aria-live="polite"></div></div>
+        </section>
+        <section class="section" id="about" aria-labelledby="aboutTitle">
+            <h2 class="section-title" id="aboutTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM4 21a8 7 0 0 1 16 0"/></svg>关于我 <small>About</small></h2>
+            <div class="about-layout">
+                <article class="about-intro">
+                    <div class="about-intro-top"><span class="about-label">你好，再认识一下</span><span class="about-monogram" aria-hidden="true">CBX.</span></div>
+                    <h3>喜欢探索 AI，<br>也关心它如何<span>真正落地。</span></h3>
+                    <p>我是陈柏贤，广州商学院软件工程专业本科毕业，现居深圳。具备跨境电商 ERP、AI 自动化，以及金融与医疗服务项目经验。</p>
+                    <p>我习惯把复杂业务拆成清晰流程，结合前后端开发、第三方平台集成和自动化完成实现；也使用 Flutter 开展 Android、iOS、Web 三端适配，参与微信小程序与公众号对接。</p>
+                    <ul class="about-tags" aria-label="工作方式"><li>理解业务</li><li>动手实现</li><li>持续迭代</li></ul>
+                    <div class="about-intro-foot"><span class="signal-dot" aria-hidden="true"></span><span>深圳 · 欢迎交流项目与想法</span><a href="#contact">聊一聊 <span aria-hidden="true">↗</span></a></div>
+                </article>
+                <div class="about-capabilities" aria-label="我的三个实践方向">
+                    <a class="about-capability" href="#projAssistant">
+                        <span class="about-capability-icon about-icon-ai" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="9" width="18" height="16" rx="5"/><path d="M16 5v4M4 15v5m24-5v5M12 21h8"/><circle cx="12" cy="15" r="1"/><circle cx="20" cy="15" r="1"/></svg></span>
+                        <div class="about-capability-copy"><span class="about-capability-kicker">01 / AI APPLICATIONS</span><h3>让 AI 走出对话框</h3><p>把多轮对话、文档解析与任务执行接入应用，做出能完成具体工作的 AI 助手。</p><span class="about-case-link">查看 AI 应用助手 <span aria-hidden="true">↗</span></span></div>
+                    </a>
+                    <a class="about-capability" href="#projAutoListing">
+                        <span class="about-capability-icon about-icon-flow" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="3" y="12" width="7" height="8" rx="2"/><rect x="22" y="3" width="7" height="8" rx="2"/><rect x="22" y="21" width="7" height="8" rx="2"/><path d="M10 16h4a3 3 0 0 0 3-3V9a2 2 0 0 1 2-2h3M14 16a3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h3"/></svg></span>
+                        <div class="about-capability-copy"><span class="about-capability-kicker">02 / WORKFLOW AUTOMATION</span><h3>把重复工作交给流程</h3><p>从商品采集、SPU 处理到定价与发布，串起多个环节，减少重复的手工操作。</p><span class="about-case-link">查看商品自动上架 <span aria-hidden="true">↗</span></span></div>
+                    </a>
+                    <a class="about-capability" href="#projErp">
+                        <span class="about-capability-icon about-icon-system" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 4 13 7-13 7L3 11l13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7"/></svg></span>
+                        <div class="about-capability-copy"><span class="about-capability-kicker">03 / SYSTEM ENGINEERING</span><h3>把黑盒系统，变成能自动跑的业务</h3><p>接手没有源码与文档的跨境 ERP，重建前后端，把每月手工核算变成一键完成。</p><span class="about-case-link">查看 ERP 系统实践 <span aria-hidden="true">↗</span></span></div>
+                    </a>
+                </div>
+            </div>
+        <div class="method"><h3>让想法真正跑起来。</h3><div class="lab-flow" role="tablist" aria-label="从问题到交付">
+                        <button type="button" class="lab-flow-node" id="labTabDiscover" role="tab" aria-controls="labDiscover" aria-selected="false" tabindex="-1"><span>01</span><b>问题</b><small>DISCOVER</small></button>
+                        <span class="lab-flow-link" aria-hidden="true"></span>
+                        <button type="button" class="lab-flow-node lab-flow-node-active" id="labTabAgent" role="tab" aria-controls="labAgent" aria-selected="true" tabindex="0"><span>02</span><b>智能体</b><small>ORCHESTRATE</small></button>
+                        <span class="lab-flow-link" aria-hidden="true"></span>
+                        <button type="button" class="lab-flow-node" id="labTabShip" role="tab" aria-controls="labShip" aria-selected="false" tabindex="-1"><span>03</span><b>交付</b><small>SHIP</small></button>
+                    </div>
+                    <div class="lab-stories">
+                        <div class="lab-story" id="labDiscover" role="tabpanel" aria-labelledby="labTabDiscover" tabindex="0">
+                            <span class="lab-story-label">01 / 先理解真实的问题</span>
+                            <h3>把重复工作，拆成清晰步骤。</h3>
+                            <p>从财务核算、商品上架到视频制作，先梳理输入、约束和交付标准，再寻找值得自动化的环节。</p>
+                            <a href="#projErp">看看 ERP 中的业务问题 <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div class="lab-story" id="labAgent" role="tabpanel" aria-labelledby="labTabAgent" tabindex="0">
+                            <span class="lab-story-label">02 / 让工具协同工作</span>
+                            <h3>让 AI 接入流程，而非停在对话。</h3>
+                            <p>将模型、API 与业务逻辑串联，把多轮对话、文档解析和任务执行组合成可用的应用。</p>
+                            <a href="#projAssistant">探索 AI 应用助手 <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div class="lab-story" id="labShip" role="tabpanel" aria-labelledby="labTabShip" tabindex="0">
+                            <span class="lab-story-label">03 / 把想法交到用户手中</span>
+                            <h3>从能运行，到真正用起来。</h3>
+                            <p>把应用带到 Web、Android 与 iOS，并在真实使用反馈中持续迭代交互与体验。</p>
+                            <a href="#projGuimi">查看多端交付案例 <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div></div>
+        </section>
         <section class="section" id="skills" aria-labelledby="skillsTitle">
-            <p class="section-kicker">TOOLKIT <span>/</span> 技术与实践</p>
-            <h2 class="section-title" id="skillsTitle"><span class="section-title-icon" aria-hidden="true">✳</span>工具很多，目标是把事情做好</h2>
-            <div class="skill-workbench"><article class="skill-workbench-card" data-footer-reveal><div class="skill-workbench-head"><span>01</span><h3>前端与跨端开发</h3></div><p class="skill-intro">把交互做成可以使用的界面。</p><ul class="skill-tools" aria-label="前端开发技术"><li>React</li><li>Vue3</li><li>HTML5</li><li>CSS3</li><li>TypeScript</li><li>Flutter / Dart</li><li>uni-app</li></ul><p class="skill-practice">ERP、智能体与金融服务界面；Android / iOS / Web 三端适配及微信生态接入。</p><a class="skill-case-link" href="#projErp">查看 ERP 案例 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card" data-footer-reveal><div class="skill-workbench-head"><span>02</span><h3>后端开发</h3></div><p class="skill-intro">用服务与接口连接业务。</p><ul class="skill-tools" aria-label="后端开发技术"><li>Go</li><li>Node.js</li><li>Java</li><li>Python</li><li>Spring Boot</li><li>MySQL / Redis</li></ul><p class="skill-practice">电商服务、复杂业务表单、电子签署平台集成与状态同步。</p><a class="skill-case-link" href="#projInsurance">查看中介平台 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card" data-footer-reveal><div class="skill-workbench-head"><span>03</span><h3>AI 与自动化</h3></div><p class="skill-intro">把模型与工具接进工作流。</p><ul class="skill-tools" aria-label="AI 与自动化技术"><li>人工智能</li><li>n8n</li><li>Coze</li><li>Dify</li><li>Agent Foundry</li></ul><p class="skill-practice">智能体编排、多轮对话与任务执行。</p><a class="skill-case-link" href="#projGuimi">查看 AI 应用 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card" data-footer-reveal><div class="skill-workbench-head"><span>04</span><h3>工具与测试</h3></div><p class="skill-intro">让开发、验证与交付有据可循。</p><ul class="skill-tools" aria-label="工具与测试技术"><li>Git</li><li>Gitee</li><li>Docker</li><li>JMeter</li><li>Apifox</li><li>Jira</li></ul><p class="skill-practice">版本协作、部署与接口测试。</p><span class="skill-practice-note">贯穿开发与交付过程</span></article></div>
+            <h2 class="section-title" id="skillsTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l5-5m-5 5 5 5M21 12l-5-5m5 5-5 5M14 4l-4 16"/></svg>技术栈 <small>Skills</small></h2>
+            <div class="skill-workbench"><article class="skill-workbench-card"><div class="skill-workbench-head"><span>01</span><h3>前端与跨端开发</h3></div><p class="skill-intro">把交互做成可以使用的界面。</p><ul class="skill-tools" aria-label="前端开发技术"><li>React</li><li>Vue3</li><li>HTML5</li><li>CSS3</li><li>TypeScript</li><li>Flutter / Dart</li><li>uni-app</li></ul><p class="skill-practice">ERP、智能体与金融服务界面；Android / iOS / Web 三端适配及微信生态接入。</p><a class="skill-case-link" href="#projErp">查看 ERP 案例 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>02</span><h3>后端开发</h3></div><p class="skill-intro">用服务与接口连接业务。</p><ul class="skill-tools" aria-label="后端开发技术"><li>Go</li><li>Node.js</li><li>Java</li><li>Python</li><li>Spring Boot</li><li>MySQL / Redis</li></ul><p class="skill-practice">电商服务、复杂业务表单、电子签署平台集成与状态同步。</p><a class="skill-case-link" href="#projInsurance">查看中介平台 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>03</span><h3>AI 与自动化</h3></div><p class="skill-intro">把模型与工具接进工作流。</p><ul class="skill-tools" aria-label="AI 与自动化技术"><li>人工智能</li><li>n8n</li><li>Coze</li><li>Dify</li><li>Agent Foundry</li></ul><p class="skill-practice">智能体编排、多轮对话与任务执行。</p><a class="skill-case-link" href="#projGuimi">查看 AI 应用 <span aria-hidden="true">↗</span></a></article><article class="skill-workbench-card"><div class="skill-workbench-head"><span>04</span><h3>工具与测试</h3></div><p class="skill-intro">让开发、验证与交付有据可循。</p><ul class="skill-tools" aria-label="工具与测试技术"><li>Git</li><li>Gitee</li><li>Docker</li><li>JMeter</li><li>Apifox</li><li>Jira</li></ul><p class="skill-practice">版本协作、部署与接口测试。</p><span class="skill-practice-note">贯穿开发与交付过程</span></article></div>
         </section>
         <section class="section" id="education" aria-labelledby="educationTitle">
-            <p class="section-kicker">EDUCATION <span>/</span> 学习的起点</p>
-            <h2 class="section-title" id="educationTitle"><span class="section-title-icon" aria-hidden="true">✳</span>教育背景</h2>
-            <div class="education-pass" data-footer-reveal>
+            <h2 class="section-title" id="educationTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5ZM6 11v6l6 3 6-3v-6M22 9v8"/></svg>教育背景 <small>Education</small></h2>
+            <div class="education-pass">
                 <div class="education-stamp" aria-hidden="true"><span>GCC</span><small>CLASS OF</small><b>2026</b></div>
                 <div class="education-pass-copy"><span class="education-degree">本科 / 2026 届</span><h3>广州商学院</h3><p>软件工程</p><ul class="education-courses" aria-label="相关课程"><li>Go</li><li>Node.js</li><li>Java</li><li>Python</li><li>人工智能</li><li>分布式应用开发</li><li>大数据分析</li></ul></div>
                 <span class="education-pass-mark" aria-hidden="true">LEARN<br>BUILD<br>REPEAT.</span>
             </div>
         </section>
-
         <section class="section" id="awards" aria-labelledby="awardsTitle">
-            <p class="section-kicker">RECOGNITION <span>/</span> 竞赛 · 写作 · 认证</p>
-            <h2 class="section-title" id="awardsTitle"><span class="section-title-icon" aria-hidden="true">✳</span>探索路上的一些肯定</h2>
-            <div class="honor-gallery"><article class="honor-card honor-card-featured" data-footer-reveal><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">✦</span><span class="honor-category">竞赛 / 省级一等奖</span></div><h3>正大杯市场调查大赛</h3><p>广东省一等奖</p></article><article class="honor-card honor-card-featured" data-footer-reveal><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">✦</span><span class="honor-category">竞赛 / 省级二等奖</span></div><h3>青少年模拟政协提案征集</h3><p>广东省二等奖</p></article><article class="honor-card honor-card-featured" data-footer-reveal><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">✦</span><span class="honor-category">科技创新 / 二等奖</span></div><h3>广东省大学生科技创新比赛</h3><p>二等奖</p></article></div><div class="honor-secondary"><article class="honor-card" data-footer-reveal><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">◇</span><span class="honor-category">在校荣誉</span></div><h3>校级奖学金</h3><p>多次获得</p></article><article class="honor-card" data-footer-reveal><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">◇</span><span class="honor-category">创新创业</span></div><h3>大学生创新创业比赛</h3><p>银奖</p></article><article class="honor-card" data-footer-reveal><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">◇</span><span class="honor-category">技术写作</span></div><h3>CSDN 最佳文章榜单</h3><p>技术文章斩获前十名，质量分数高达 94 分</p></article><article class="honor-card" data-footer-reveal><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">◇</span><span class="honor-category">专业认证</span></div><h3>影刀RPA高级证书</h3><p>RPA 自动化流程开发高级认证</p></article></div>
+            <h2 class="section-title" id="awardsTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 6 5 6M18 5h4q0 6-5 6M12 14v6m-5 1h10"/></svg>奖项荣誉 <small>Awards</small></h2>
+            <div class="honor-gallery"><article class="honor-card honor-card-featured"><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">✦</span><span class="honor-category">竞赛 / 省级一等奖</span></div><h3>正大杯市场调查大赛</h3><p>广东省一等奖</p></article><article class="honor-card honor-card-featured"><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">✦</span><span class="honor-category">竞赛 / 省级二等奖</span></div><h3>青少年模拟政协提案征集</h3><p>广东省二等奖</p></article><article class="honor-card honor-card-featured"><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">✦</span><span class="honor-category">科技创新 / 二等奖</span></div><h3>广东省大学生科技创新比赛</h3><p>二等奖</p></article></div><div class="honor-secondary"><article class="honor-card"><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">◇</span><span class="honor-category">在校荣誉</span></div><h3>校级奖学金</h3><p>多次获得</p></article><article class="honor-card"><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">◇</span><span class="honor-category">创新创业</span></div><h3>大学生创新创业比赛</h3><p>银奖</p></article><article class="honor-card"><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">◇</span><span class="honor-category">技术写作</span></div><h3>CSDN 最佳文章榜单</h3><p>技术文章斩获前十名，质量分数高达 94 分</p></article><article class="honor-card"><div class="honor-card-top"><span class="honor-seal" aria-hidden="true">◇</span><span class="honor-category">专业认证</span></div><h3>影刀RPA高级证书</h3><p>RPA 自动化流程开发高级认证</p></article></div>
         </section>
-
         <section class="section" id="school" aria-labelledby="schoolTitle">
-            <p class="section-kicker">BEYOND CODE <span>/</span> 组织与协作</p>
-            <h2 class="section-title" id="schoolTitle"><span class="section-title-icon" aria-hidden="true">✳</span>在代码之外，也把事情组织起来</h2>
+            <h2 class="section-title" id="schoolTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20a7 6 0 0 1 14 0M17 4a4 4 0 0 1 0 8m1 3q4 0 4 5"/></svg>校园经历 <small>Campus</small></h2>
             <div class="campus-roles">
-                <article class="campus-card" data-footer-reveal><span class="campus-role-index">01 / CONNECT</span><h3>学生会学习部部长</h3><p>围绕学习与交流，组织讲座、经验分享与知识竞赛，协调活动筹备与落地。</p><dl class="campus-metrics"><div><dt>学术讲座</dt><dd>50<span>+</span></dd></div><div><dt>经验分享会</dt><dd>20<span>场</span></dd></div><div><dt>知识竞赛</dt><dd>27<span>场</span></dd></div></dl><div class="campus-card-foot">活动覆盖数千人次 <span>沟通 · 协调 · 执行</span></div></article>
-                <article class="campus-card" data-footer-reveal><span class="campus-role-index">02 / COORDINATE</span><h3>学生会主席</h3><p>统筹各部门工作，策划迎新晚会、运动会等校级活动，搭建师生沟通桥梁并推动学生提案落地。</p><div class="campus-leadership"><strong>10<span>余个部门</span></strong><span>日常协同与大型活动落地</span></div><div class="campus-card-foot">获评优秀学生干部 <span>统筹 · 协作 · 反馈</span></div></article>
+                <article class="campus-card"><span class="campus-role-index">01 / CONNECT</span><h3>学生会学习部部长</h3><p>围绕学习与交流，组织讲座、经验分享与知识竞赛，协调活动筹备与落地。</p><dl class="campus-metrics"><div><dt>学术讲座</dt><dd>50<span>+</span></dd></div><div><dt>经验分享会</dt><dd>20<span>场</span></dd></div><div><dt>知识竞赛</dt><dd>27<span>场</span></dd></div></dl><div class="campus-card-foot">活动覆盖数千人次 <span>沟通 · 协调 · 执行</span></div></article>
+                <article class="campus-card"><span class="campus-role-index">02 / COORDINATE</span><h3>学生会主席</h3><p>统筹各部门工作，策划迎新晚会、运动会等校级活动，搭建师生沟通桥梁并推动学生提案落地。</p><div class="campus-leadership"><strong>10<span>余个部门</span></strong><span>日常协同与大型活动落地</span></div><div class="campus-card-foot">获评优秀学生干部 <span>统筹 · 协作 · 反馈</span></div></article>
             </div>
         </section>
-
-        <section class="section" id="contact" aria-labelledby="contactTitle">
-            <div class="contact-invitation" data-footer-reveal>
+<section class="section" id="contact" aria-labelledby="contactTitle">
+            <div class="contact-invitation">
                 <div class="contact-invitation-copy"><p class="section-kicker">LET’S CONNECT <span>/</span> 保持交流</p><h2 id="contactTitle">有一个想法，<br>或者一个值得解决的问题？</h2><p>欢迎交流 AI 应用、自动化流程与软件开发。<br>从一次交流开始，看看能一起做些什么。</p></div>
                 <div class="contact-invitation-actions"><a class="contact-github" href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer">在 GitHub 找到我 <span aria-hidden="true">↗</span></a><button class="contact-copy" type="button" id="copyGithub" hidden>复制 GitHub 地址 <span aria-hidden="true">⧉</span></button><p class="contact-copy-status" id="contactCopyStatus" role="status" aria-live="polite"></p><p class="contact-channel-note">邮箱暂未公开，欢迎先通过 GitHub 交流。</p><a class="contact-address" href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer">github.com/gunian2022</a></div>
             </div>
         </section>
-        <footer>
-            <p>© 2026 gunian 用 ❤️ 精心打造</p>
-        </footer>
+        <footer>© 2026 Bayson Island <a href="#top">回到顶部 ↑</a></footer>
     </div>
-
-    <dialog class="project-image-dialog" id="erpImageDialog" aria-labelledby="erpImageDialogTitle">
+</main>
+<dialog class="project-image-dialog" id="erpImageDialog" aria-labelledby="erpImageDialogTitle">
         <div class="project-image-dialog-head">
             <div><p class="project-image-eyebrow">PROJECT IMAGE / 01</p><h2 id="erpImageDialogTitle">跨境电商 ERP 管理后台</h2></div>
             <button class="project-image-close" type="button" aria-label="关闭大图">×</button>
         </div>
         <figure class="project-image-figure">
-            <img src="images/projects/erp/erp-dashboard.png" alt="跨境电商 ERP 管理后台仪表盘完整截图">
+            <img loading="lazy" src="images/projects/erp/erp-dashboard.png" alt="跨境电商 ERP 管理后台仪表盘完整截图">
             <figcaption>项目管理后台界面 · 按 Esc 或点击图片外区域关闭</figcaption>
         </figure>
     </dialog>
-    <script src="script/main.js"></script>
-    <script src="script/transition.js"></script>
-<!-- 彩蛋入口：选择面板（连点头像 3 次后弹出） -->
-<div class="egg-modal" id="eggModal" aria-hidden="true">
-    <div class="egg-modal-backdrop" data-egg-close></div>
-    <div class="egg-modal-card" role="dialog" aria-modal="true" aria-labelledby="eggTitle">
+    <dialog class="egg-modal" id="eggModal" aria-labelledby="eggTitle">
+
+    <div class="egg-modal-card">
         <button class="egg-modal-close" id="eggClose" aria-label="关闭">✕</button>
-        <div class="egg-modal-icon">🔒</div>
+
         <h3 class="egg-modal-title" id="eggTitle">隐藏入口</h3>
-        <p class="egg-modal-desc">请选择要访问的内容</p>
+        <p class="egg-modal-desc">选一个地方，继续探索。</p>
+        <div class="egg-places" role="group" aria-label="隐藏入口"></div>
         <div class="egg-field">
             <label for="eggSelect">内容</label>
             <div class="egg-select-wrap">
@@ -958,121 +950,8 @@
             <button class="btn btn-ghost" id="eggCancel" type="button">取消</button>
             <button class="btn btn-primary" id="eggConfirm" type="button">进入</button>
         </div>
-        <p class="egg-modal-msg" id="eggMsg"></p>
+        <p class="egg-modal-msg" id="eggMsg" role="status"></p>
     </div>
-</div>
-
-<script>
-(function(){
-  var rocket = document.querySelector('.avatar');
-  if(!rocket) return;
-  var count = 0, last = 0;
-
-  var modal = document.getElementById('eggModal');
-  var sel = document.getElementById('eggSelect');
-  var msg = document.getElementById('eggMsg');
-  var confirmBtn = document.getElementById('eggConfirm');
-  // 目标页路由；密码验证完全由各目标页内置的密码门负责，首页只做跳转
-  var ROUTES = {
-    life: 'pages/life-guide.html?requirePassword=1',
-    work: 'pages/work.html?requirePassword=1',
-    design: 'pages/frontend-style.html?requirePassword=1',
-    troubleshooting: 'pages/troubleshooting.html?requirePassword=1',
-    docs: 'pages/doc-templates.html?requirePassword=1',
-    snippets: 'pages/snippets.html?requirePassword=1'
-  };
-  function openModal(){
-    if(!modal){ window.location.href = 'pages/life-guide.html'; return; }
-    if(msg) msg.textContent = '';
-    if(sel) sel.value = '';
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('egg-open');
-    if(sel) { try { sel.focus(); } catch(e){} }
-  }
-
-  function closeModal(){
-    if(!modal) return;
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('egg-open');
-  }
-
-  rocket.addEventListener('click', function(){
-    var now = Date.now();
-    if(now - last > 800) count = 0;
-    last = now;
-    count++;
-    if(count >= 3){ count = 0; openModal(); }
-  });
-
-  if(modal){
-    document.getElementById('eggClose').addEventListener('click', closeModal);
-    document.getElementById('eggCancel').addEventListener('click', closeModal);
-    modal.querySelector('.egg-modal-backdrop').addEventListener('click', closeModal);
-
-    document.getElementById('eggConfirm').addEventListener('click', function(){
-      var v = sel ? sel.value : '';
-      if(v && ROUTES[v]){
-        closeModal();
-        window.location.href = ROUTES[v];
-      } else if(v === 'work'){
-        if(msg) msg.textContent = '「工作」内容暂未开放，敬请期待。';
-      } else {
-        if(msg) msg.textContent = '请先选择要访问的内容。';
-      }
-    });
-
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-    });
-  }
-})();
-</script>
-<script>
-/* ===== 导航交互：滚动进度条 + 滚动高亮 + 滑动指示器 + 移动菜单 ===== */
-(function () {
-  var progress = document.getElementById('scrollProgress');
-  var nav = document.getElementById('siteNav');
-  var indicator = document.getElementById('navIndicator');
-  var toggle = document.getElementById('navToggle');
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-
-  function moveIndicator(el) {
-    if (!indicator || !el || window.innerWidth <= 860) return;
-    indicator.style.width = el.offsetWidth + 'px';
-    indicator.style.left = el.offsetLeft + 'px';
-    indicator.style.opacity = '1';
-  }
-
-  function onScroll() {
-    var st = window.pageYOffset || document.documentElement.scrollTop;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) { progress.style.width = (max > 0 ? (st / max) * 100 : 0) + '%'; }
-    if (nav) { nav.classList.toggle('visible', st > 40); }
-
-    var current = null;
-    links.forEach(function (a) {
-      var sec = document.getElementById(a.getAttribute('href').slice(1));
-      if (sec && sec.getBoundingClientRect().top <= 150) { current = a; }
-    });
-    links.forEach(function (a) { a.classList.remove('is-active'); });
-    if (current) { current.classList.add('is-active'); moveIndicator(current); }
-    else if (indicator) { indicator.style.opacity = '0'; }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  links.forEach(function (a) { a.addEventListener('mouseenter', function () { moveIndicator(a); }); });
-
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () { nav.classList.toggle('menu-open'); });
-    links.forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('menu-open'); }); });
-  }
-
-  setTimeout(onScroll, 150);
-  window.addEventListener('load', onScroll);
-})();
-</script>
+</dialog>
 </body>
 </html>

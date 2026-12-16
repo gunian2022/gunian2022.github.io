@@ -1,4 +1,4 @@
-﻿# 小技能 · 知识手册 · pages/AI.html
+# 小技能 · 知识手册 · pages/AI.html
 
 > 可搜索、可复制的个人知识手册：6 个主题、35 条笔记，把提示词、代理规则与工作方法留成可复用资产。
 
@@ -8,16 +8,18 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 群岛交互 | css/island-ui.css、script/island-ui.js、images/sky/mark.svg |
 | 页面文件 | [`pages/AI.html`](../../../pages/AI.html) |
 | 线上路径 | `/pages/AI.html` |
 | 页面类型 | 知识库 / 手册（静态内容 + 前端检索） |
 | `<title>` | 小技能 · 知识手册 \| 陈柏贤 |
-| 样式文件 | [`css/studio.css`](../../../css/studio.css)、[`css/AI.css`](../../../css/AI.css) |
-| 脚本文件 | [`script/studio.js`](../../../script/studio.js)（复制、toast）、[`script/AI.js`](../../../script/AI.js)（搜索 / 筛选 / 复制全文） |
-| 依赖资源 | 无图片；内容直接写在 HTML 里 |
-| 数据来源 | 静态 HTML；无接口、无本地存储 |
-| 访问控制 | 无（首页隐藏入口可直接进入） |
-| 文档更新 | 2026-10-24 |
+| 样式文件 | [`css/studio.css`](../../../css/studio.css)、[`css/AI.css`](../../../css/AI.css)、[公共主题](../../../css/sky.css) |
+| 脚本文件 | [`script/studio.js`](../../../script/studio.js)（复制、toast）、[`script/AI.js`](../../../script/AI.js)（搜索 / 筛选 / 复制全文）、[公共交互](../../../script/sky.js) |
+| 依赖资源 | 内容直接写在 HTML 里，共用 images/sky/plane.svg 与 fonts/outfit.woff2 |
+| 数据来源 | 静态 HTML；笔记正文无需接口 |
+| 访问控制 | 无（公共导航「探索」可直接进入） |
+| 相关资源 | `images/sky/AI.svg` |
+| 文档更新 | 2026-12-16 |
 
 ## 2. 页面定位
 
@@ -29,23 +31,27 @@
 
 | # | 区块 | 锚点 / 标识 | 主要内容 | 源码位置 |
 | --- | --- | --- | --- | --- |
-| 1 | 跳转链接 | `.studio-skip` | 跳到知识内容 | 第 4 行 |
-| 2 | 站点头 | `.studio-header` | 品牌「柏贤的知识手册」、返回首页 | 第 5 行 |
-| 3 | 首屏 | `.knowledge-hero` | 眉题、标题、说明、右侧「个人知识手册 / KNOW HOW.」封面卡 | 第 6 行 |
-| 4 | 检索工具条 | `#knowledge` `.knowledge-toolbar` | 搜索框、复制全部代理规则、6 个主题筛选、状态行 | 第 7 行 |
-| 5 | 空态 | `#knowledgeEmpty` | 无匹配提示 + 查看全部 | 第 8 行 |
-| 6 | 提示词 | `#prompts` | 01 / 07 条 | 第 9 行 |
-| 7 | 代理规则 | `#rules` | 02 / 20 条，含「复制全部 20 条代理规则」 | 第 10 行起 |
+| 1 | 跳转链接 | `.studio-skip` | 跳到知识内容 | main 前 |
+| 2 | 站点头与搜索 | #siteNav、#siteSearch | bayson 首页、栏目、探索、搜索、主题和 GitHub | main 前 |
+| 3 | 首屏 | `.knowledge-hero` | 眉题、标题、说明、绿色手册插画、收藏筛选 | main 内 |
+| 4 | 检索工具条 | `#knowledge` `.knowledge-toolbar` | 搜索框、复制全部代理规则、6 个主题筛选、状态行 | main 内 |
+| 5 | 空态 | `#knowledgeEmpty` | 无匹配提示 + 查看全部 | main 内 |
+| 6 | 提示词 | `#prompts` | 01 / 07 条 | main 内 |
+| 7 | 代理规则 | `#rules` | 02 / 20 条，含「复制全部 20 条代理规则」 | main 内 |
 | 8 | 软件设计 | `#design` | 03 / 02 条 | 后续 |
 | 9 | 智能体开发 | `#agent` | 04 / 02 条 | 后续 |
 | 10 | 自动化工作流 | `#automation` | 05 / 02 条 | 后续 |
 | 11 | 产品分析 | `#product` | 06 / 02 条 | 后续 |
 | 12 | 页尾 | `footer` | 标语 + 打开小工具入口 | 尾部 |
+| 13 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
 
 ## 4. 布局
 
-- **容器**：`.studio-wrap` `width: min(1200px, calc(100% - 64px))` 居中。
-- **首屏**：`.knowledge-hero` 双栏 `1fr / 300px`，`gap: 72px`；封面卡右倾 3°、左侧 7px 墨绿书脊、硬阴影 `12px 12px 0 #dddcd3`，模拟一本手册。
+- 页脚前的签名条采用可换行横排。探索菜单包含知识群岛和此刻，关于我菜单包含成长地图。
+- `.shelf-copy` 与 `.shelf-art` 同处封面，右侧 SVG 为装饰。760px 以下正文限宽，标题与操作保留。
+
+- **容器**：`.studio-wrap` `width: min(1160px, 88%)` 居中。
+- **首屏**：`.knowledge-hero` 双栏 `1fr / 300px`，`gap: 72px`；封面卡右倾 3°、左侧 7px 浅蓝书脊、硬阴影 `9px 10px #eaf1ff`，模拟一本手册。
 - **工具条**：整宽卡片，内部两行：第一行「搜索 + 复制全部」，第二行「6 个筛选按钮」，第三行状态。
 - **笔记区**：每个主题一个 `section`；标题行左侧 `h2` + 说明，右侧 `01 / 07 NOTES` 计数；下方 `.knowledge-grid` 三列卡片。
 - **卡片**：`<details>` 结构，`summary` 内是标题 + 摘要 + 「阅读原文 ＋」，展开后显示正文。
@@ -54,27 +60,30 @@
 
 ### 5.1 颜色
 
+明暗主题以 [全局色板](../README.md) 为准。下表列出浅色默认值。
+
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
-| 页面底色 | `--paper` | `#f4f2ed` |
-| 卡片 | `--card` | `#fffefa` |
-| 正文 | `--ink` | `#172433` |
-| 次要文字 | `--muted` | `#65727d` |
-| 主色（链接 / 筛选选中） | `--blue` | `#315ce8` |
-| 辅色（书脊 / 标签） | `--teal` | `#287e79` |
-| 描边 | `--line` | `rgba(23,36,51,.13)` |
-| 封面卡 | `.knowledge-cover` | 深墨 `--ink` 底 + 米白字 |
-| 封面硬阴影 | `.knowledge-cover` | `#dddcd3` |
+| 终端与提示 | --bi-code、--bi-mint、--bi-blue | #0a1930、#72edca、#2966ed |
+| 页面底色 | `--paper` | `#f7f9fd` |
+| 卡片 | `--card` | `#ffffff` |
+| 正文 | `--ink` | `#152340` |
+| 次要文字 | `--muted` | `#53637f` |
+| 主色（链接 / 筛选选中） | `--blue` | `#2864ee` |
+| 辅色（书脊 / 标签） | `--teal` | `#147a76` |
+| 描边 | `--line` | `#dfe7f3` |
+| 封面卡 | `.shelf-art` | 绿色手册与铅笔插画 |
+| 封面硬阴影 | `.shelf-art` | SVG 内置柔和投影 |
 
 ### 5.2 字体
 
 | 角色 | 字号 / 字重 | 说明 |
 | --- | --- | --- |
-| 首屏 `h1` | `clamp(1.8rem, 3.3vw, 2.8rem)`（约 29–45px）/ 700 | 两行 |
-| 封面 `strong` | 58px / 800（窄屏 48px），字距 -.06em | 英文 KNOW HOW. |
+| 首屏 `h1` | `clamp(34px,3.9vw,58px)` / 800 | 窄屏缩小到 27–36px |
+| 收藏按钮 | 13px / 600 | 显示本地收藏数 |
 | 主题 `h2` | 23px / 650 | 字距 -.04em，前置编号色块 |
 | 卡片 `h3` | 17px / 600 | 笔记标题 |
-| 正文 `.card-text` | 13.5px / 400，行高 1.85 | 保留 `<br>` 换行 |
+| 正文 `.card-text` | 15px / 400，行高 1.95 | 保留 `<br>` 换行 |
 | 计数 / 序号 | `--mono` 11px | 01 / 07 NOTES |
 
 ### 5.3 间距与形状
@@ -83,7 +92,7 @@
 | --- | --- |
 | 卡片圆角 | 18px |
 | 工具条圆角 | 20px |
-| 封面卡圆角 | `8px 24px 24px 8px`（左书脊） |
+| 封面卡圆角 | 26px，移动端 20px |
 | 网格间距 | 16px |
 | 主题间距 | 44px |
 
@@ -91,6 +100,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 签名和纸飞机 | 签名进入视口、站内跳转 | 描边后停留，减少动态效果时直接显示 |
 | 卡片悬停 | 鼠标移入 | 描边变色、上浮 1–2px、阴影加深 |
 | 展开 / 收起 | 点击 `summary` | 原生 `<details>`，`＋` 旋转为 `−` |
 | 复制反馈 | 点击复制 | toast「已复制」 |
@@ -101,7 +111,12 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
-| 手册封面 | `.knowledge-cover` | 深墨卡片 + 书脊 + 倾斜 |
+| 签名条 | .island-sign、.island-pal | 读书人物与橘猫，点击可获得印章 |
+| 旅行护照 | #journal、passport() | 收集九枚印章，提供手机操作入口 |
+| 终端 | #baysonTerminal、#termCommand | 本地固定命令、历史和补全 |
+| 个人收藏 | `.note-star、#savedToggle` | 绿色手册封面，35 条笔记支持本机收藏和组合筛选 |
+| 站点头与搜索 | .site-nav、.nav-links、#siteSearch | 主题切换、导航、站内检索 |
+| 手册封面 | `.shelf-art` | 笔记本与铅笔矢量图 |
 | 工具条 | `.knowledge-toolbar` `.knowledge-toolbar-top` | 搜索 + 复制全部 |
 | 搜索框 | `.studio-search` `#knowledgeSearch` | 匹配标题、摘要、正文 |
 | 主题筛选 | `.knowledge-filters` `[data-category]` | 全部 / 提示词 / 代理规则 / 软件设计 / 智能体开发 / 自动化工作流 / 产品分析 |
@@ -117,8 +132,14 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
-| 返回首页 | ← 返回首页 | `.studio-home` | 跳转 | `../index.html` |
-| 品牌 | ✳ 柏贤的知识手册 | `.studio-brand` | 跳转首页 | `../index.html` |
+| 探索 | 知识群岛、此刻 · Now | .nav-group | 跳转 | islands.html、now.html |
+| 人物 | 摸摸旁边的猫 | .island-pal | 互动 | 本页 |
+| 签名操作 | 旅行护照、>_ 终端 | .island-sign button | 打开对话框 | #journal、#baysonTerminal |
+| 护照 | 像素模式、开发者终端 | #journal button | 切换风格或打开终端 | 本页 |
+| 个人收藏 | 我的收藏 | `.note-star、#savedToggle` | 添加、取消收藏或仅看收藏 | 本机 bayson.savedNotes |
+| 返回首页 | bayson、首页 | .nav-logo、.nav-links | 跳转 | ../index.html#top |
+| 公共操作 | 搜索本站、明暗模式、展开菜单 | .nav-actions | 打开检索、切换或展开 | 本页 |
+| 探索 | 项目演示、小技能、小工具、内容小屋 | .nav-group | 跨页导航 | demo、AI、tool、semantic-space |
 | 搜索 | 搜索标题或原文… | `#knowledgeSearch` | 实时过滤 | 本页 |
 | 清除搜索 | 清除 | `#clearKnowledgeSearch` | 清空并重筛 | 本页 |
 | 复制全部规则 | 复制全部 20 条代理规则 | `#copyAllRules` | 拼接 20 条规则并复制 | 剪贴板 |
@@ -129,6 +150,11 @@
 | 页尾 | 打开小工具 ↗ | 页尾链接 | 跳转 | `tool.html` |
 
 ## 8. 交互与状态
+
+- 在非输入区域键入 bayson 打开终端。help 查看命令，Tab 补全，上下键回看历史，Esc 关闭。↑↑↓↓←→←→BA 切换像素模式。印章存入 bayson.awards。
+- 收藏按卡片 ID 存储，筛选条件与搜索、分类取交集。打开其他笔记的深链接会清除挡住目标的筛选条件。
+
+- 公共页头支持键盘菜单、Ctrl / Cmd + K 检索以及明暗切换。主题保存在 bayson.theme，跨页检索按需读取同源公开页面。
 
 - **检索**：关键词按空格拆分，必须全部命中（标题 + 摘要 + 正文）；同时叠加主题筛选。
 - **计数**：`#knowledgeCount` 实时更新；筛选按钮上的数字是静态总数，不随搜索变化。
@@ -141,21 +167,29 @@
 
 | 断点 | 变化 |
 | --- | --- |
-| `max-width: 1000px` | 笔记网格三列变两列；封面卡缩小 |
-| `max-width: 760px` | 首屏单栏；工具条纵向；网格单列；筛选按钮可横向滚动 |
+| ≤550px、520px、360px | 依次收紧签名、按钮、人物宽度 |
+| 1060px / 900px / 760px / 355px | 主容器变为 94%、导航收为菜单、主容器变为 90%、压缩导航间距 |
+| `max-width: 1000px` | 笔记网格三列变两列；封面随容器缩小 |
+| `max-width: 760px` | 首屏单栏；工具条纵向；网格单列；筛选按钮换行 |
 
 ## 10. 内容维护
 
+每张 .knowledge-card 有独立的 note-N 锚点，站内搜索与内容小屋通过该锚点自动展开笔记。新增卡片需分配未使用的标识并重建内容小屋索引。
+
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 签名、角色、印章与命令 | script/island-ui.js 的 strip、mascot、awards 与 commands |
 | 首屏标题 / 说明 | `.knowledge-hero` |
-| 封面文字 / 主题数 / 笔记数 | `.knowledge-cover`（`06 个主题 / 35 条笔记`） |
+| 封面文字 / 主题数 / 笔记数 | `.shelf-art`（`06 个主题 / 35 条笔记`） |
 | 新增一条笔记 | 对应 `#prompts` 等区块的 `.knowledge-grid` 里复制一张 `.knowledge-card`，改 `data-category`、序号、标题、摘要、正文 |
 | 新增一个主题 | 新增 `section` + 工具条筛选按钮 + 计数 |
 | 代理规则总数 | `#copyAllRules` 文案、`#rules` 的 `section-index`、筛选按钮数字 |
 | 复制文案 | `script/AI.js` 的 `plainText()` / 拼接逻辑 |
 
 ## 11. 修改须知
+
+- 签名、终端和护照在五个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
+- 公共样式和脚本见 css/sky.css、script/sky.js。修改页头时同步首页和其他两个公开内页。
 
 - **关联文件**：`css/AI.css`、`script/AI.js`、`css/studio.css`。
 - **数字必须一致**：首屏 35、筛选按钮 35 / 7 / 20 / 2 / 2 / 2、各区块 `01 / 07 NOTES`、复制按钮「20 条」——四处任一改动都要一起改。

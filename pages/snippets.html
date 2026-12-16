@@ -11,11 +11,13 @@
   <style>
     .snippet-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.snippet-tools .search-field{flex:1 1 240px}.snippet-tools label{display:flex;flex-direction:column;gap:6px}.snippet-tools .favorite-filter{flex-direction:row;align-items:center;min-height:44px}.snippet-tools input[type=checkbox]{width:18px;height:18px}.snippet-summary{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:20px 0}.snippet-card{display:flex;flex-direction:column;gap:12px;min-width:0}.snippet-card h3,.snippet-card p{margin:0}.snippet-card .code-block{max-height:180px;overflow:auto;white-space:pre;min-height:76px}.snippet-card .card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.snippet-note{font-size:.85rem;color:var(--muted,#9aadb3)}.snippet-card .chip[aria-pressed=true]{color:var(--mint,#80e0c1);border-color:currentColor}.snippet-dialog{width:min(780px,calc(100% - 28px));max-height:90vh;overflow:auto;background:var(--panel,#18232e);color:var(--text,#edf3f4);border:1px solid var(--line,#41535a);border-radius:20px;padding:26px}.snippet-dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}.snippet-dialog h2{margin-top:0}.snippet-dialog form{display:grid;gap:16px}.snippet-dialog label{display:grid;gap:6px}.snippet-dialog input:not([type=radio]),.snippet-dialog select,.snippet-dialog textarea{width:100%;box-sizing:border-box}.snippet-dialog textarea{min-height:100px;resize:vertical}.snippet-dialog .code-input{min-height:230px;font-family:ui-monospace,Consolas,monospace;tab-size:2}.snippet-dialog .dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.snippet-dialog .code-block{white-space:pre;overflow:auto;max-height:320px}.snippet-dialog .parameter-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.snippet-dialog .import-option{display:flex;align-items:flex-start;gap:10px}.snippet-dialog .import-option input{margin-top:6px}.snippet-dialog details summary{cursor:pointer}.snippet-dialog .status:empty{display:none}.snippet-file{max-width:100%}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mint,#80e0c1);outline-offset:3px}
   </style>
+<link rel="stylesheet" href="../css/entry.css">
+<link rel="stylesheet" href="../css/desk.css">
 </head>
-<body class="gate-locked">
+<body class="desk desk-snippets gate-locked">
   <div class="gate" id="gate" data-pw-field="work-hub-PW">
-    <div class="gate-card">
-      <h2>进入工作台</h2>
+    <div class="gate-card"><a class="entry-home" href="../index.html" aria-label="返回首页"><img src="../images/sky/plane.svg" width="44" height="44" alt="">bayson<span>↖ 首页</span></a>
+      <h2>常用命令与代码片段</h2>
       <p>把常用的方法，收进随手可取的工具箱。</p>
       <label for="gatePw">访问密码</label>
       <input id="gatePw" type="password" autocomplete="current-password" placeholder="请输入访问密码">
@@ -23,21 +25,15 @@
       <p id="gateMsg" role="status" aria-live="polite"></p>
     </div>
   </div>
-  <header class="hub-header hub-wrap">
-    <a href="work.html" class="hub-brand">WORK / 工作台</a>
-    <a href="../index.html">返回主页 ↗</a>
-  </header>
+  <header class="desk-side">
+    <a class="desk-mark" href="../index.html"><img src="../images/sky/plane.svg" width="36" height="36" alt=""><span>bayson<small>WORKSPACE</small></span></a>
+    <nav aria-label="工作台导航"><a href="work.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z M8 11h8m-8 4h5"/></svg>工作经验</a><a href="troubleshooting.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 11h2l2-4 2 6 2-3"/></svg>问题排查</a><a href="doc-templates.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 5v13H5z M14 3v6h5 M9 12h6m-6 4h6"/></svg>文档模板</a><a href="snippets.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg>命令片段</a></nav>
+    <a class="desk-back" href="../index.html">← 返回首页</a></header>
   <main class="hub-wrap">
-    <nav class="hub-nav" aria-label="工作台导航">
-      <a href="work.html">工作经验</a>
-      <a href="troubleshooting.html">问题排查</a>
-      <a href="doc-templates.html">文档模板</a>
-      <a href="snippets.html" aria-current="page">命令片段</a>
-      <a href="../index.html">主页</a>
-    </nav>
+
     <section class="hub-hero">
       <p class="eyebrow">04 / SNIPPET LIBRARY</p>
-      <h1>少查一次，多专注一点。</h1>
+      <h1>常用命令与代码片段</h1>
       <p>收好那些反复用到的命令与代码。按场景查找，填入参数，核对后复制。</p>
       <div class="chips"><span class="chip">六类常用工具</span><span class="chip">本地收藏与备份</span><span class="chip">仅复制，不执行</span></div>
     </section>

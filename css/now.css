@@ -1,0 +1,27 @@
+.now-page{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans)}
+.now-page *{box-sizing:border-box}
+.now-page :is(p,h1,h2){margin:0}
+.now-page a{color:var(--blue);text-decoration:none}
+.now-cover{position:relative;overflow:hidden;isolation:isolate;margin:20px auto 46px;border-radius:28px;padding:clamp(26px,4vw,64px);background:linear-gradient(115deg,#112e69,#5458ab);color:white}
+.now-cover img{height:100%;width:56%;object-fit:contain;position:absolute;right:0;bottom:0;z-index:-1}
+.now-cover h1{font-size:clamp(38px,4.5vw,66px);line-height:1.19;letter-spacing:-.06em;margin:19px 0}
+.now-cover h1 span{color:#ffb861}
+.now-cover p,.now-label{color:#d7e9ff}
+.now-label,.now-card small,.now-card time{font:600 13px/1.7 Consolas,var(--sans);letter-spacing:.06em}
+.now-head,.now-page footer{display:flex;align-items:center;justify-content:space-between;margin:36px 0 17px;gap:15px}
+.now-head button{color:var(--blue);font:600 13px var(--sans);border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 15px;cursor:pointer}
+.now-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.now-card{padding:25px 28px;background:var(--card);border-radius:18px;border:1px solid var(--line);overflow-wrap:anywhere}
+.now-card small,.now-card time,#goals span{color:var(--blue);margin-right:10px}
+.now-card p{margin:10px 0 0;white-space:pre-line}
+#goals progress{width:100%;accent-color:var(--blue);height:12px;margin-bottom:16px}
+#goals>div{padding:4px 0}
+#updates>div{display:flex;gap:16px;align-items:baseline;padding:14px 0}
+#updates>div+div{border-top:1px solid var(--line)}
+#updates time{flex-shrink:0}
+#updates a{color:inherit}
+#updates a:hover{color:var(--blue)}
+#editor label{display:block;margin-top:16px}
+#editor .journal-actions{flex-wrap:wrap}
+.now-page footer{padding-bottom:20px}
+@media(max-width:720px){.now-page main.sky-wrap{width:92%}.now-grid{grid-template-columns:1fr}.now-cover{padding-bottom:51vw}.now-cover img{width:94%;height:51vw}.now-card{padding:20px}.now-head h2{font-size:20px}#updates>div{display:block}#updates time{display:block}}

@@ -8,22 +8,27 @@
   <title>开发文档模板台 · 工作台</title>
   <link rel="stylesheet" href="../css/work-hub.css">
   <link rel="stylesheet" href="../css/doc-templates.css">
+<link rel="stylesheet" href="../css/entry.css">
+<link rel="stylesheet" href="../css/desk.css">
 </head>
-<body class="gate-locked">
+<body class="desk desk-doc-templates gate-locked">
   <div class="gate" id="gate" data-pw-field="work-hub-PW">
-    <div class="gate-card">
-      <h2>进入工作台</h2><p>输入访问密码，打开文档模板台。</p>
+    <div class="gate-card"><a class="entry-home" href="../index.html" aria-label="返回首页"><img src="../images/sky/plane.svg" width="44" height="44" alt="">bayson<span>↖ 首页</span></a>
+      <h2>开发文档模板台</h2><p>输入访问密码，打开文档模板台。</p>
       <label for="gatePw">访问密码</label><input id="gatePw" type="password" autocomplete="current-password" placeholder="请输入密码">
       <button id="gateBtn" type="button">解锁工作台</button><p id="gateMsg" role="alert" aria-live="polite"></p>
     </div>
   </div>
-  <header class="hub-header hub-wrap"><a href="work.html" class="hub-brand">WORK / 工作台</a><a href="../index.html">返回主页 ↗</a></header>
+  <header class="desk-side">
+    <a class="desk-mark" href="../index.html"><img src="../images/sky/plane.svg" width="36" height="36" alt=""><span>bayson<small>WORKSPACE</small></span></a>
+    <nav aria-label="工作台导航"><a href="work.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z M8 11h8m-8 4h5"/></svg>工作经验</a><a href="troubleshooting.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 11h2l2-4 2 6 2-3"/></svg>问题排查</a><a href="doc-templates.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 5v13H5z M14 3v6h5 M9 12h6m-6 4h6"/></svg>文档模板</a><a href="snippets.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg>命令片段</a></nav>
+    <a class="desk-back" href="../index.html">← 返回首页</a></header>
   <main class="hub-wrap">
-    <nav class="hub-nav" aria-label="工作台导航"><a href="work.html">工作经验</a><a href="troubleshooting.html">问题排查</a><a href="doc-templates.html" aria-current="page">文档模板</a><a href="snippets.html">命令片段</a><a href="../index.html">主页</a></nav>
 
-    <section class="hub-hero">
+
+    <section class="hub-hero"><a class="desk-jump" href="#dtWorkTitle">直接打开模板　↓</a>
       <p class="eyebrow">DOCUMENT STUDIO / 03</p>
-      <h1>先立文档，再让 Agent 动手。</h1>
+      <h1>开发文档模板台</h1>
       <p>一套固定的 docs 目录 + AGENT.md：design 说清页面有什么、为什么有；spec 把颜色、字号、按钮、弹窗、滚动条钉成可执行标准；tasks 拆成能勾选的小任务。选文件 → 复制骨架 → 贴给 AI，不用每次重讲一遍要求。</p>
       <div class="chips"><span class="chip" id="dtChipMode">页面规模</span><span class="chip" id="dtChipCount">11–14 个位置</span><span class="chip">含全局设计规范</span><span class="chip">双端同一套令牌</span><span class="chip">只读 · 复制即用</span></div>
     </section>

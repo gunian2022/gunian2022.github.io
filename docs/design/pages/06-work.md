@@ -12,12 +12,13 @@
 | 线上路径 | `/pages/work.html` |
 | 页面类型 | 私有笔记页（暗色长文 + 折叠卡片） |
 | `<title>` | 工作经验库 · Work Notes |
-| 样式文件 | 页面内联 `<style>`（无外部 CSS） |
+| 样式文件 | 内联样式、`css/entry.css`、`css/desk.css` |
 | 脚本文件 | [`script/studio.js`](../../../script/studio.js)（复制 / toast）、[`js/work-notes.js`](../../../js/work-notes.js)（展开状态、命令复制按钮） |
 | 依赖资源 | 无图片、无外部字体 |
 | 数据来源 | 静态 HTML；复制走剪贴板；登录态存在 `sessionStorage`，仅本次会话有效 |
 | 访问控制 | 页内密码门（前端明文校验）；带 `?requirePassword=1` 强制重新验证 |
-| 文档更新 | 2026-10-24 |
+| 相关资源 | `css/entry.css`、`css/desk.css`、`images/library/wave.svg`、`images/sky/plane.svg` |
+| 文档更新 | 2026-12-16 |
 
 ## 2. 页面定位
 
@@ -30,8 +31,8 @@
 | # | 区块 | 锚点 / 标识 | 主要内容 | 源码位置 |
 | --- | --- | --- | --- | --- |
 | 1 | 密码门 | `#gate` `#gateForm` | 密码输入、进入按钮、错误提示 | 第 24–33 行 |
-| 2 | 顶栏 | `.topbar` | 品牌「个人工作经验库 / WORK NOTES · FIELD LOG」、返回首页 | 第 34–37 行 |
-| 3 | 工作台导航 | `.hub-links` | 问题排查库 / 开发文档模板台 / 常用命令与代码片段 | 第 38 行 |
+| 2 | 顶栏 | `.desk-side` | bayson 纸飞机标识、返回首页 | 第 34–37 行 |
+| 3 | 工作台导航 | `.desk-side nav` | 问题排查库 / 开发文档模板台 / 常用命令与代码片段 | 第 38 行 |
 | 4 | 首屏 | `.hero` | 眉题、标题、说明、当前收录条数 | 第 40 行 |
 | 5 | 经验 01 | `details.experience` | 境外节点资源 clone：4 步 + Git 代理命令 + 验证 + 缓冲配置 + 撤销 | 第 41–65 行 |
 | 6 | 经验 02 | `#development-standards` | 项目启动前开发规范：8 项覆盖清单 + 可复用提示词 + 落地检查 | 第 66–99 行 |
@@ -39,13 +40,15 @@
 
 ## 4. 布局
 
-- **容器**：`.topbar` 与 `main` 分别 `width: min(1080px / 920px, calc(100% - 40px))` 居中（本页为内联样式，区别于其他工作台页的 1140px）。
+- 工作台由 224px 侧栏与内容区组成，正文宽 `min(92%,1160px)`。980px 以下切换为顶部四栏导航，650px 以下图标与文字上下排列。
+
+- **容器**：`.desk-side` 与 `main` 分别 `width: min(1080px / 920px, calc(100% - 40px))` 居中（本页为内联样式，区别于其他工作台页的 1140px）。
 - **顶栏**：flex 两端对齐，底部 1px 分隔线。
 - **首屏**：`main` 顶部 60px 起，标题 `clamp(34px,6vw,58px)`，说明限宽 580px，下方计数行。
 - **经验卡**：整宽 `<details>`，圆角 24px；`summary` 内「编号 + 标题 + 副题 + 标签」；展开后正文 28–34px 内边距。
 - **步骤网格**：`.steps` 两列等宽，每格最小高 94px；窄屏单列。
 - **命令块**：`.command` 独立卡片，标题行 + `<pre><code>` + 说明；验证区可再嵌套多个命令块。
-- **导航条**：`.hub-links` flex 换行，胶囊链接。
+- **导航条**　`.desk-side nav` 连接四个工作页面。
 
 ## 5. 视觉样式
 
@@ -53,12 +56,12 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
-| 页面底色 | `--bg` | `#101821` |
+| 页面底色 | `--bg` | `#0c1425` |
 | 卡片 / 面板 | `--panel` / `--panel2` | `#18232e` / `#1c2a35` |
 | 正文 | `--text` | `#edf3f4` |
 | 次要文字 | `--muted` | `#9aadb3` |
 | 分隔线 | `--line` | `rgba(197,222,220,.12)` |
-| 薄荷主色 | `--mint` | `#80e0c1` |
+| 薄荷主色 | `--mint` | `#78e5c9` |
 | 荧光黄强调 | `--lime` | `#d4f178` |
 | 琥珀标签 | `--amber` | `#ffbd78` |
 | 背景光晕 | `body` | 两处 radial-gradient（青绿 / 橄榄） |
@@ -68,7 +71,7 @@
 
 | 角色 | 字号 / 字重 | 说明 |
 | --- | --- | --- |
-| 首屏 `h1` | `clamp(34px, 6vw, 58px)` / 700 | 字距 -.045em |
+| 首屏 `h1` | `clamp(28px,3vw,44px)` | 650px 以下为 26px |
 | 卡片 `h2` | `clamp(20px, 3vw, 27px)` / 650 | |
 | 步骤标题 | 14px / 600 | 步骤说明 12px `--muted` |
 | 命令 / 编号 | `--mono` 11–12px | 等宽，行高 1.8 |
@@ -98,10 +101,11 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
-| 密码门 | `#gate` `.gate-card` `.gate-icon` | 图标、标题、输入、按钮、错误行 |
+| 工作台侧栏 | `.entry-home、.desk-back` | 工作台改为侧栏和经验卡，保留两篇原文及复制功能 |
+| 密码门 | `#gate` `.gate-card` `.entry-home` | 图标、标题、输入、按钮、错误行 |
 | 顶栏品牌 | `.brand` `.brand-mark` `.brand strong/small` | 方块字标 + 中英文名 |
 | 返回链接 | `.back` | 胶囊描边按钮 |
-| 工作台导航 | `.hub-links` | 三页互链 |
+| 工作台导航 | `.desk-side nav` | 四页互链 |
 | 首屏 | `.hero` `.eyebrow` `.count` | 标题、说明、条数 |
 | 经验卡 | `details.experience` `.card-head` `.card-title` `.card-number` | 编号、标题、副题、状态标签 |
 | 步骤网格 | `.steps` `.step` `.step-num` | 自动编号 01–04 |
@@ -115,9 +119,10 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 工作台侧栏 | bayson / 首页 | `.entry-home、.desk-back` | 从密码页或工作台返回 | ../index.html |
 | 密码门 | 进入工作经验库 | `#gateForm button[type=submit]` | 校验密码，通过后移除遮罩 | 本页 |
 | 返回首页 | ← 返回首页 | `.back` | 跳转 | `../index.html` |
-| 工作台导航 | 问题排查库 / 开发文档模板台 / 常用命令与代码片段 | `.hub-links a` | 跳转 | 对应页面 |
+| 工作台导航 | 问题排查库 / 开发文档模板台 / 常用命令与代码片段 | `.desk-side nav a` | 跳转 | 对应页面 |
 | 展开经验 | 点击展开 / 已展开 | `summary.card-head` | 展开 / 收起卡片 | 本页 |
 | 复制命令 | 复制命令（或 `data-copy-label` 文案） | `.copy-command` | 复制 `<code>` 文本 | 剪贴板 |
 | 撤销配置 | 不再使用代理时… | `details.cleanup summary` | 展开撤销命令 | 本页 |
@@ -147,7 +152,7 @@
 | 命令与说明 | `.command` 的 `pre code` 与 `.command-note` |
 | 验证方式 | `.verification` 区块 |
 | 撤销方式 | `details.cleanup` |
-| 工作台互链 | `.hub-links` |
+| 工作台互链 | `.desk-side nav` |
 | 复制按钮文案 | `.command` 的 `data-copy-label`，或 `js/work-notes.js` 默认值 |
 
 ## 11. 修改须知

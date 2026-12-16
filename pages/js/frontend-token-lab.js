@@ -4,6 +4,11 @@
   var live=document.getElementById('specLive'),radius=document.getElementById('specRadius'),code=document.getElementById('specTokenCode'),status=document.getElementById('specCopyStatus');
   var state={radius:12,gap:12,color:'#476658'};
   function update(){live.style.setProperty('--lab-radius',state.radius+'px');live.style.setProperty('--lab-gap',state.gap+'px');live.style.setProperty('--lab-accent',state.color);document.getElementById('specRadiusValue').value=state.radius+' px';code.textContent='--radius: '+state.radius+'px;\n--space: '+state.gap+'px;\n--accent: '+state.color+';';status.textContent='';document.querySelectorAll('[data-lab-density]').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.labDensity)===state.gap));});document.querySelectorAll('[data-lab-color]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.labColor===state.color));});}
+  document.getElementById('specReset').addEventListener('click',function(){
+    radius.value = 12;
+    state = {radius:12,gap:12,color:'#476658'};
+    update();
+  });
   radius.addEventListener('input',function(){state.radius=Number(radius.value);update();});
   document.querySelectorAll('[data-lab-density]').forEach(function(b){b.addEventListener('click',function(){state.gap=Number(b.dataset.labDensity);update();});});
   document.querySelectorAll('[data-lab-color]').forEach(function(b){b.addEventListener('click',function(){state.color=b.dataset.labColor;update();});});

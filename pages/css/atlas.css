@@ -1,0 +1,119 @@
+/* bayson · Design collection */
+.library,.spec-page,.finance-lab{--violet:#5146de;--atlas-ink:#171d3d;--atlas-line:#dfe4f2}
+body.library,body.spec-page{background:#f6f7fc;color:var(--atlas-ink)}
+.library .hub-main,.library .hub-top,.spec-page .spec-main,.finance-lab .fs-main{width:min(92%,1280px);margin:auto;max-width:none;padding-inline:0}
+.library .hub-top{height:70px;border-color:var(--atlas-line)}
+.library .hub-back,.finance-lab .fs-back{border-radius:9px;background:#fff;color:#273754;border:1px solid var(--atlas-line)}
+.library .hub-logo,.spec-page .fa-logo{background:var(--violet);color:white;box-shadow:0 4px 12px #5743e531;border:0;transform:rotate(-6deg);border-radius:11px}
+.library .hub-sub,.library .hub-meta{color:#596282}
+.library .hub-main{padding-top:22px}
+.library .hub-hero,.finance-lab .fs-lab-intro,.spec-page .spec-intro{position:relative;isolation:isolate;padding:clamp(25px,3vw,45px);margin:0 0 25px;border-radius:24px;border:1px solid #dedffb;overflow:hidden;background:radial-gradient(circle,#838af033 1.1px,transparent 1.3px) 0 0/17px 17px,linear-gradient(112deg,#f2f4ff 15%,#dbe1ff 85%,#e6dffe)}
+.library .hub-hero:after,.spec-page .spec-intro:after{content:"";position:absolute;inset:2% 2% 2% 52%;z-index:-1;background:url('../../images/library/stack.svg') center/contain no-repeat}
+.library .hub-eyebrow,.spec-page .spec-intro p,.finance-lab .fs-lab-intro p{font:600 12px/1.5 Consolas,monospace;letter-spacing:.13em;color:#5044cb;margin:0}
+.library .hub-hero h1,.finance-lab .fs-lab-intro h1,.spec-page .spec-intro h1{font-size:clamp(32px,4.3vw,62px);font-weight:800;letter-spacing:-.05em;line-height:1.25;margin:11px 0;color:var(--atlas-ink)}
+.hub-hero h1 span{color:var(--violet)}
+.library .hub-intro,.spec-page .spec-intro span{font-size:15px;color:#4d597b;margin:0;max-width:57%}
+.hub-shortcuts{display:flex;gap:20px;align-items:center;margin-top:24px}
+.hub-shortcuts a,.layout-switch,.spec-page .lab-reset{color:var(--violet);font-weight:600;text-decoration:none;cursor:pointer;font-size:13px}
+.hub-shortcuts a:first-child{background:var(--violet);border-radius:10px;color:white;padding:12px 19px;box-shadow:0 6px 14px #5b4aed30}
+.hub-shortcuts a:hover{text-decoration:underline}
+.library .hub-toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 22px;padding:0;background:none;border:none;box-shadow:none;position:static}
+.library .hub-filters{order:-1;display:flex;gap:5px;flex-wrap:wrap}
+.library .hub-filters button,.layout-switch,.spec-page .lab-reset{background:#fff;border:1px solid #dbe0ef;border-radius:10px;color:#435174;padding:10px 13px;font-size:13px}
+.library .hub-filters button[aria-pressed=true],.library .hub-filters button:hover,.layout-switch:hover,.spec-page .lab-reset:hover{color:white;background:var(--violet);border-color:var(--violet)}
+.library .hub-search{flex:1;min-width:220px;height:42px;border-radius:11px;border:1px solid #dfe3ef;background:#fff;scroll-margin-top:16px}
+.library .hub-search:focus-within{outline:2px solid var(--violet)}
+.library #hubCount{margin:0;color:#515e7e;font-size:12px}
+.library .hub-grid{gap:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.library .hub-card{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:13px 13px 21px;position:relative;border-radius:20px;border:1px solid var(--atlas-line);background:white;color:#1c2541;box-shadow:0 4px 18px #24367606;overflow:hidden}
+.library .hub-card:hover{box-shadow:0 12px 30px #3e459021;transform:translateY(-3px);border-color:#a2a7fa}
+.library .hub-card .hub-preview{border-radius:12px;height:auto;aspect-ratio:1.74;position:relative;overflow:hidden;margin:0 0 9px;background:color-mix(in srgb,var(--c) 13%,#f3f6ff);border:none}
+.library .hub-preview img{display:block;position:absolute;top:9%;left:6%;width:88%;height:auto;border-radius:7px;box-shadow:0 10px 20px #20346929;transition:transform .3s}
+.library .hub-card:hover img{transform:scale(1.04)}
+.library .hub-card .hub-name,.library .hub-card .hub-tags,.library .hub-card .hub-desc{padding:0 10px;margin:0}
+.library .hub-card .hub-name{font-size:20px;color:#192444;font-weight:700;letter-spacing:-.02em}
+.library .hub-desc{color:#56627f;font-size:13px;line-height:1.7;flex:1}
+.library .hub-tags i{font-size:11px;background:#f1f4fb;color:#49577b;border:0;border-radius:6px}
+.library .hub-card .hub-no{position:absolute;inset:23px auto auto 24px;background:#161a44e6;color:#fff;padding:5px 9px;border-radius:8px;font:600 12px Consolas,monospace}
+.library .hub-card .hub-go{margin:0 10px;font-size:13px;color:#4b43c7;position:static;padding:0;border:0;width:auto}
+.library .hub-card[hidden],.library .dc-banner[hidden]{display:none!important}
+.library .hub-grid.is-list{grid-template-columns:1fr;gap:12px}
+.library .is-list .hub-card{display:grid;grid-template-columns:minmax(115px,20%) 1fr auto;grid-template-rows:auto 1fr auto;gap:9px 16px;padding:14px}
+.library .is-list .hub-preview{grid-row:1/-1;margin:0;align-self:center}
+.library .is-list .hub-go{grid-column:3;grid-row:1/-1;align-self:center}
+.library .is-list .hub-no{display:none}
+.library .is-list :is(.hub-name,.hub-desc,.hub-tags){grid-column:2}
+.library .ref-section{background:#fff;padding:26px;border-radius:18px;border:1px solid var(--atlas-line);margin-top:30px}
+.library .dc-banner{border-radius:20px}
+.library .dc-head{background:#121b41;color:#fff;gap:14px}
+.library .dc-head-sub,.library .dc-head-title{color:#e0e8ff}
+.library .dc-tabs{background:#23305d}
+.library .dc-tab{color:#dbe5ff}
+.library .dc-tab[aria-selected=true]{background:#fff;color:#4143b0}
+.library .dc-rail{background:#fafbff;border-color:#dce0ee}
+.library .dc-stage{background:radial-gradient(circle,#c7d2f366 1px,transparent 1px) 0 0/16px 16px,#f0f3fb}
+.library .dc-page-wrap{border-radius:16px;box-shadow:0 10px 32px #26367118}
+.library #dcPageHost .dc-page{border-radius:16px;overflow:clip}
+body.finance-lab{background:#f3f5f1}
+.finance-lab .fs-header{background:#fff;border-bottom:1px solid #d8e3db}
+.finance-lab .fs-lab-intro{color:white;background:repeating-radial-gradient(ellipse at 82% 190%,transparent 0 16px,#e8b45720 17px,transparent 18px),linear-gradient(110deg,#082c28,#1c5346);border:none}
+.finance-lab .fs-lab-intro h1{color:#fff}
+.finance-lab .fs-lab-intro p{color:#f3d8a4}
+.finance-lab .fs-lab-intro span{color:#e3eee8}
+.finance-lab .fs-lab-intro:after{content:"B　 /　 BAYSON　　　　　　　　 　◈\A\A▥  ))\A\A••••　 ••••　 ••••　 2026";white-space:pre;position:absolute;right:9%;top:13%;padding:20px;width:262px;height:155px;border-radius:17px;box-sizing:border-box;font:600 13px/1.75 Consolas,monospace;color:#50391c;background:repeating-radial-gradient(circle at 91% 89%,transparent 0 6px,#9f7b4c33 7px,transparent 8px),linear-gradient(120deg,#e6b971,#ffebba,#d8a669);transform:rotate(-10deg);box-shadow:15px 18px 0 #37695e,0 20px 35px #10201d55}
+.finance-lab .fs-skin-sample{border-radius:15px;background:#fff;border:1px solid #dbe3dd}
+.finance-lab .fs-skin-sample[aria-pressed=true]{outline:2px solid #226856;outline-offset:2px}
+.finance-lab .fs-cat-icon,.spec-page .fs-cat-icon{font:600 15px/1 Consolas,monospace}
+.spec-page>.fa-top{background:white;border-bottom:1px solid #dee3f1;z-index:3}
+.spec-page .spec-intro{margin-top:22px;border-radius:20px}
+.spec-page .spec-intro h1{font-size:clamp(28px,3vw,46px)}
+.spec-page .spec-intro span{display:block}
+.spec-page .spec-lab{border-radius:20px;border:1px solid #dfe4f6;overflow:hidden;box-shadow:0 12px 36px #3a449b09;background:white}
+.spec-page .spec-controls{position:relative;background:#fff}
+.spec-page .spec-live-surface{background:radial-gradient(circle,#a7b7ee55 1px,transparent 1px) 0 0/16px 16px,#ecefff}
+.spec-page .spec-live{box-shadow:0 12px 36px #39497919}
+.spec-page .spec-kicker{color:var(--violet)}
+.spec-page .lab-reset{padding:6px 9px;font-size:12px;margin-block:9px}
+.spec-page .spec-systems a{background:#fff;border:1px solid #dde1ef;border-radius:12px}
+@media(max-width:1050px){
+ .library .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .library .hub-filters{flex:1 0 100%}
+ .finance-lab .fs-lab-intro:after{right:4%;transform:scale(.72) rotate(-10deg);transform-origin:top right}
+ .finance-lab .fs-lab-intro span{display:block;max-width:60%}
+}
+@media(max-width:720px){
+ .library .hub-top{height:58px}
+ .library .hub-top .hub-meta{display:none}
+ .library .hub-grid{grid-template-columns:1fr;gap:15px}
+ .library .hub-hero,.spec-page .spec-intro,.finance-lab .fs-lab-intro{padding:23px 18px;border-radius:17px;margin-bottom:18px}
+ .library .hub-hero:after,.spec-page .spec-intro:after{inset:auto -4% 0 auto;width:41%;height:80%}
+ .library .hub-hero h1{font-size:clamp(28px,7vw,36px)}
+ .library .hub-intro,.spec-page .spec-intro span,.finance-lab .fs-lab-intro span{font-size:13px;line-height:1.8;max-width:60%}
+ .library .hub-hero .hub-eyebrow,.spec-page .spec-intro p,.finance-lab .fs-lab-intro p{font-size:10px}
+ .hub-shortcuts{margin-top:14px}
+ .hub-shortcuts a:last-child,.library .is-list .hub-tags{display:none}
+ .library .hub-filters button{padding:8px 9px;font-size:12px}
+ .library .hub-toolbar{gap:10px}
+ .library .hub-search{min-width:145px}
+ .library #hubCount{display:none}
+ .library .is-list .hub-card{grid-template-columns:95px 1fr;gap:5px 11px;padding:9px}
+ .library .is-list .hub-preview{width:100%;border-radius:8px}
+ .library .is-list .hub-card .hub-name{font-size:15px;padding:0}
+ .library .is-list .hub-desc{font-size:12px;padding:0}
+ .library .is-list .hub-go{font-size:12px;grid-row:auto;grid-column:2;margin:0}
+ .finance-lab .fs-lab-intro:after{top:51%;transform:scale(.4) rotate(-10deg)}
+ .spec-page .spec-intro:after{height:64%}
+ .library .ref-section{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){.library .hub-card:hover img,.library .hub-card:hover{transform:none}}
+
+
+.library .hub-toolbar #hubCount,.library .hub-toolbar .hub-search{width:auto;flex-basis:auto}
+.library .hub-toolbar #hubCount{flex:0 0 auto}
+.library .hub-toolbar .hub-search{flex:1 1 230px}
+.library .dc-head .dc-tab{font-size:13px}
+.library #dcDemoBar{border-radius:12px;box-shadow:0 3px 13px #21175608}
+.library #dcDemoBar .nav{color:#4a42b1;background:#efefff;border:none;border-radius:8px}
+.spec-page .spec-main{padding-top:0}
+.spec-page .spec-controls h2{margin-bottom:5px}
+@media(max-width:720px){.library .hub-toolbar .hub-search{flex-basis:130px}}

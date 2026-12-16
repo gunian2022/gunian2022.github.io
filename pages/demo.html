@@ -4,34 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="陈柏贤的项目演示：浏览跨境电商 ERP、商品自动化上架系统的完整截图，以及客服自动化与 AI 视频生成系统的实战视频。">
-    <meta name="theme-color" content="#f4f2ed">
+    <meta name="theme-color" content="#f7f9fd">
     <title>项目演示 | 陈柏贤</title>
     <link rel="stylesheet" href="../css/demo.css">
     <script src="../script/demo.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="../images/sky/mark.svg">
+    <link rel="stylesheet" href="../css/sky.css">
+    <script src="../script/sky.js" defer></script>
+<link rel="stylesheet" href="../css/island-ui.css">
+<script src="../script/island-ui.js" defer></script>
 </head>
-<body>
+<body class="sky-inner shelf-demo">
     <a class="skip-link" href="#main">跳到作品内容</a>
-    <header class="showcase-header wrap">
-        <a class="home-link" href="../index.html"><span aria-hidden="true">↖</span> 返回首页</a>
-        <a class="showcase-brand" href="#top" aria-label="项目演示，返回顶部"><span class="brand-mark" aria-hidden="true">✳</span> 柏贤的作品展厅</a>
-        <span class="header-edition">SELECTED WORK / 2026</span>
-    </header>
+    <header id="siteNav" class="site-nav">
+    <nav class="sky-wrap" aria-label="主导航">
+        <a class="nav-logo" href="../index.html#top" aria-label="bayson · 陈柏贤，返回首页"><img src="../images/sky/mark.svg" width="38" height="38" alt="">bayson<span>.</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="../index.html#top">首页</a>
+            <a href="../index.html#projects">项目作品</a>
+            <a href="../index.html#practice">实践笔记</a>
+            <a href="../index.html#experience">工作经历</a>
+            <details class="nav-group">
+                <summary>关于我<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="../index.html#about">个人简介</a><a href="../index.html#skills">技术栈</a><a href="../index.html#journey">成长地图</a><a href="../index.html#education">教育背景</a><a href="../index.html#awards">奖项荣誉</a><a href="../index.html#school">校园经历</a><a href="../index.html#contact">联系我</a></div>
+            </details>
+            <details class="nav-group">
+                <summary>探索<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="demo.html">项目演示</a><a href="AI.html">小技能 · 知识手册</a><a href="tool.html">小工具 · 工具箱</a><a href="semantic-space.html">内容小屋</a><a href="islands.html">知识群岛</a><a href="now.html">此刻 · Now</a></div>
+            </details>
+        </div>
+        <div class="nav-actions">
+            <button id="openSearch" aria-label="搜索本站" aria-haspopup="dialog" title="搜索本站 (Ctrl K)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg></button>
+            <button id="themeSwitch" aria-label="切换至深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+            <a href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开 GitHub 个人主页"><svg class="ic" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="展开菜单"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+    </nav>
+</header>
+<dialog id="siteSearch" aria-label="搜索本站">
+    <div class="search-bar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" placeholder="搜索项目、笔记、工具…" aria-label="搜索本站" autofocus><button type="button" aria-label="关闭搜索">Esc</button></div>
+    <div id="searchStatus" role="status"></div>
+    <div id="searchHits"></div>
+</dialog>
     <main class="wrap" id="main">
-        <section class="showcase-hero" id="top" aria-labelledby="showcaseTitle">
-            <div class="hero-copy">
-                <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> BUILD · AUTOMATE · SHIP</p>
-                <h1 id="showcaseTitle">把想法做成系统，<br><span>把过程展示给你。</span></h1>
-                <p class="hero-description">这里是项目运行起来的样子。<br>从业务界面到自动化流程，看看代码如何走进真实工作。</p>
-                <a class="hero-cta" href="#erp">开始浏览作品 <span aria-hidden="true">↓</span></a>
-            </div>
-            <div class="exhibit-index" aria-label="展厅内容索引">
-                <div class="index-heading"><span>IN THIS COLLECTION</span><span aria-hidden="true">↙</span></div>
-                <a href="#erp"><span class="index-no">01</span><span>跨境电商 ERP<small>从商品管理到自动化核算</small></span><span class="index-count">07<small>SCREENS</small></span></a>
-                <a href="#listing"><span class="index-no">02</span><span>商品自动化上架<small>从标准商品库到多平台发布</small></span><span class="index-count">04<small>SCREENS</small></span></a>
-                <a href="#videos"><span class="index-no">03</span><span>流程实战录像<small>客服自动化与 AI 视频生成</small></span><span class="index-count">02<small>VIDEOS</small></span></a>
-                <p class="index-foot"><span aria-hidden="true">●</span> 真实界面 · 实际流程 · 持续迭代</p>
-            </div>
-        </section>
+        <section class="showcase-hero" id="top" aria-labelledby="showcaseTitle"><div class="shelf-copy"><p>SHOWCASE　 /　 11 张截图 · 02 段录像</p><h1 id="showcaseTitle">项目放映室</h1><p>用真实界面和实操录像，走一遍项目里的关键流程。</p><div class="show-links"><a href="#erp">跨境电商 ERP ↗</a><a href="#listing">自动化上架 ↗</a><a href="#videos">实战录像 ↗</a></div></div><img class="shelf-art" src="../images/sky/demo.svg" width="400" height="240" alt=""></section>
         <nav class="project-nav" aria-label="作品分类">
             <span class="nav-label" aria-hidden="true">EXPLORE</span>
             <a href="#erp" aria-current="location">ERP 系统 <span>07</span></a>
@@ -180,7 +196,7 @@
         </section>
         <section class="showcase-end reveal" aria-labelledby="endTitle"><div><p class="eyebrow">BEHIND THE INTERFACE</p><h2 id="endTitle">界面背后，还有实现的细节。</h2><p>回到首页，继续了解项目架构、技术选择与工作经历。</p></div><a class="pill-link" href="../index.html#projects">查看项目笔记 <span aria-hidden="true">↗</span></a></section>
     </main>
-    <footer class="showcase-footer wrap"><span>© 2026 gunian</span><span>从一个想法，到一个可以运行的作品。</span><a href="#top">回到顶部 ↑</a></footer>
+    <footer class="showcase-footer wrap"><span>© 2026 Bayson Island</span><span>从一个想法，到一个可以运行的作品。</span><a href="#top">回到顶部 ↑</a></footer>
 
     <dialog class="media-dialog image-dialog" id="screenDialog" aria-labelledby="screenDialogTitle">
         <div class="dialog-shell">

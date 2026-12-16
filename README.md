@@ -1,4 +1,4 @@
-# 🚀 Cedric's Portfolio
+# 🚀 bayson's Portfolio
 
 <div align="center">
 
@@ -23,7 +23,7 @@
 ### 📋 Personal Profile
 
 **Name**: gunian
-**EnName**: Cedric
+**EnName**: bayson
 **Graduation Year**: 2026
 **University**: Guangzhou Commerce University
 **Major**: Software Engineering

@@ -1,4 +1,4 @@
-﻿# 系统级规范 · pages/frontend-spec.html
+# 系统级规范 · pages/frontend-spec.html
 
 > 一套令牌撑起整个后台：先动手调圆角、密度、强调色看组件变化，再进入 13 节规范查阅完整状态与页面范式。
 
@@ -8,16 +8,18 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 工作台 | pages/css/playground.css、pages/js/playground.js，内置演示订单 |
 | 页面文件 | [`pages/frontend-spec.html`](../../../pages/frontend-spec.html)（约 900 行，13 节规范内联） |
 | 线上路径 | `/pages/frontend-spec.html` |
-| 页面类型 | 设计系统规范页（令牌实验台 + 文档覆盖层） |
+| 页面类型 | 设计系统规范页（设计工作台 + 令牌实验台 + 文档覆盖层） |
 | `<title>` | 系统级规范 · 前端设计规范库 |
 | 样式文件 | [`pages/css/frontend-base.css`](../../../pages/css/frontend-base.css)（`.sy-scope` 令牌与组件）、[`pages/css/frontend-spec.css`](../../../pages/css/frontend-spec.css) |
 | 脚本文件 | [`pages/js/frontend-spec.js`](../../../pages/js/frontend-spec.js)（目录、弹层、Toast）、[`pages/js/frontend-token-lab.js`](../../../pages/js/frontend-token-lab.js)（令牌实验台） |
 | 依赖资源 | 无图片；示例全部用 HTML/CSS/SVG 拼装 |
 | 数据来源 | 静态；实验台状态只存在当前页面 |
 | 访问控制 | 无（从规范库密码门进入） |
-| 文档更新 | 2026-10-24 |
+| 相关资源 | `pages/css/atlas.css`、`images/library/stack.svg` |
+| 文档更新 | 2026-12-16 |
 
 ## 2. 页面定位
 
@@ -29,18 +31,20 @@
 
 | # | 区块 | 锚点 / 标识 | 主要内容 | 源码位置 |
 | --- | --- | --- | --- | --- |
-| 1 | 站点头 | `.fa-top` | 返回规范库、品牌「系统级组件规范」、绿色 `S` 标 | 第 11–14 行 |
-| 2 | 首屏 | `.spec-intro` | 眉题、标题「好的界面，从一套清晰的规则开始」、说明 | 第 16 行 |
-| 3 | 令牌实验台 | `.spec-lab` | 圆角滑杆、密度（紧凑 / 舒展）、强调色（苔绿 / 鸢尾蓝 / 灰紫）、CSS 输出、复制按钮 | 第 17 行 |
-| 4 | 实时预览 | `.spec-live-surface` `#specLive` | 一张会随令牌变化的组件卡 | 第 17 行 |
-| 5 | 系统入口 | `.spec-systems` | 6 个页面范式链接（ERP / CRM / SOP / BI / OA / FIN） | 第 18 行 |
-| 6 | 规范入口卡 | `.sy-entry` `#syEntry` | 一张卡概括 13 节，点击打开覆盖层 | 第 19–57 行 |
-| 7 | 规范覆盖层 | `#syOverlay` `.sy-overlay-panel` | 左侧 13 节目录 + 右侧详情 | 第 61 行起 |
-| 8 | 弹层组件 | `#veil` `#modal` `#drawer` `#cmdk` | 遮罩、弹窗、抽屉、命令面板 | 后半 |
-| 9 | Toast | `.sy-toast` | 操作反馈 | 后半 |
+| 1 | 站点头 | `.fa-top` | 返回规范库、品牌「系统级组件规范」、紫色 `S` 标 | 第 11–14 行 |
+| 2 | 首屏 | `.spec-intro` | 眉题、标题「组件与设计令牌」、说明 | 第 16 行 |
+| 3 | 设计工作台 | #playground | 参数、设备、A/B 预览和导出对话框 | #tokens 之前 |
+| 4 | 令牌实验台 | `.spec-lab` | 圆角滑杆、密度（紧凑 / 舒展）、强调色（苔绿 / 鸢尾蓝 / 灰紫）、CSS 输出、复制按钮 | 第 17 行 |
+| 5 | 实时预览 | `.spec-live-surface` `#specLive` | 一张会随令牌变化的组件卡 | 第 17 行 |
+| 6 | 系统入口 | `.spec-systems` | 6 个页面范式链接（ERP / CRM / SOP / BI / OA / FIN） | 第 18 行 |
+| 7 | 规范入口卡 | `.sy-entry` `#syEntry` | 一张卡概括 13 节，点击打开覆盖层 | 第 19–57 行 |
+| 8 | 规范覆盖层 | `#syOverlay` `.sy-overlay-panel` | 左侧 13 节目录 + 右侧详情 | 第 61 行起 |
+| 9 | 弹层组件 | `#veil` `#modal` `#drawer` `#cmdk` | 遮罩、弹窗、抽屉、命令面板 | 后半 |
+| 10 | Toast | `.sy-toast` | 操作反馈 | 后半 |
 
 ## 4. 布局
 
+- 桌面左侧 275px 参数栏，右侧为可缩放的预览。窄屏上下排列，对比时原版本在前。
 - **容器**：`.spec-main` `max-width: 1340px`，左右 28px，顶部 48px。
 - **实验台**：`.spec-lab` 两栏 `minmax(250px,.8fr) / minmax(0,1.5fr)`；左控制、右预览。
 - **预览卡**：`width: min(410px, 100%)`，随圆角 / 间距变量变化。
@@ -54,6 +58,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 工作台 | --pg-soft、--pg-line、--pg-note | #f1f2ff、#dde1f1、#53627f |
 | 页面底色 | `body` | `#fdfef9` 系浅米白 |
 | 主色 | `--primary` | `#476658`（苔绿） |
 | 主色弱底 | `--primary-weak` | `#e6ebe1` |
@@ -89,6 +94,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 演示动效 | #pgMotion、#pgSpeed、#pgReplay | 上移、进度、缩放、滚动、点击、无动画，100–1500ms |
 | 令牌变化 | 拖动滑杆 / 选密度 / 选色 | 预览卡圆角、间距、强调色实时过渡 |
 | 覆盖层 | 点击入口卡 | 全屏展开，目录切换详情 |
 | 弹层 | 打开 modal / drawer / cmdk | 遮罩淡入，焦点进入 |
@@ -99,6 +105,9 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 组件预览 | #pgNew、#pgOld、build() | 看板、按钮、表单、表格、弹窗，共用可下载的代码 |
+| 导出 | #pgCode、exportView() | 提示词、分段源码及完整 HTML |
+| 参数复位 | `#specReset` | 设计令牌调试台新增参数复位，保留实时预览、复制与 13 节规范 |
 | 站点头 | `.fa-top` `.fa-home` `.fa-brand` `.fa-logo` | 返回与品牌 |
 | 首屏 | `.spec-intro` | 标题与说明 |
 | 实验台 | `.spec-controls` `#specRadius` `[data-lab-density]` `.spec-color` `#specTokenCode` `#specCopyTokens` | 圆角 / 密度 / 强调色 / CSS 输出 |
@@ -114,6 +123,12 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 工作台 | 重置、重播动效 | #pgReset、#pgReplay | 恢复参数或重建预览 | 本页 |
+| 预览 | 电脑、平板、手机 | [data-size] | 切换 1200、768、390px | 预览区 |
+| 对比 | 固定当前版本 A、对比初始设计 | #pgPin、#pgCompare | 保存快照、切换对比 | #pgFrames |
+| 导出 | 代码与 AI 提示词 | #pgExport | 切换提示词与代码 | #pgCode |
+| 输出 | 复制内容、下载完整 HTML | #pgCopy、#pgSave | 复制当前内容或保存完整演示 | 剪贴板或本地文件 |
+| 参数复位 | 恢复默认 | `#specReset` | 恢复 12px 圆角、12px 间距及默认强调色 | 本页 |
 | 返回规范库 | ← | `.fa-home` | 跳转 | `frontend-style.html` |
 | 圆角 | 圆角 0–24px | `#specRadius` | 改变预览圆角 | 本页 |
 | 密度 | 紧凑 / 舒展 | `[data-lab-density="12"/"20"]` | 改变间距 | 本页 |
@@ -128,6 +143,7 @@
 
 ## 8. 交互与状态
 
+- 选择主色、深色、间距、圆角、布局与动效后立即刷新当前预览，已固定版本保持原样。示例表单就地反馈。提示词由本地模板生成。
 - **令牌实验台**：`frontend-token-lab.js` 把圆角、密度、强调色写入 CSS 变量，并同步 `#specTokenCode` 的 CSS 文本；复制按钮复制这段令牌。
 - **目录切换**：`frontend-spec.js` 按 `data-sy` 切换 `data-sy-panel`，当前项 `aria-current="true"`。
 - **弹层**：modal / drawer / cmdk 共用 `#veil`，Esc 关闭最上层，关闭后焦点回到触发元素。
@@ -139,6 +155,8 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤1050px | 参数栏 245px，两个版本上下排 |
+| ≤760px | 参数区移到顶部，设备按钮可换行 |
 | `max-width: 1000px` | 实验台单栏，预览卡居中 |
 | `max-width: 760px` | 系统入口两列；覆盖层目录变为顶部横条，详情全宽 |
 
@@ -146,6 +164,7 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 演示组件和下载代码 | pages/js/playground.js 的 panels、demo()、build() 和 exportView() |
 | 首屏标题 / 说明 | `.spec-intro` |
 | 实验台可调范围 / 默认值 | `frontend-token-lab.js` 与 `#specRadius` 的 `min/max/value` |
 | 可选强调色 | `.spec-color` 的 `data-lab-color` 与 `--choice` |
@@ -156,6 +175,7 @@
 
 ## 11. 修改须知
 
+- iframe 仅开放脚本和表单权限，保留跨源隔离。演示不得外发数据。改动后验证独立下载页、表单、弹窗和减少动态效果。
 - **关联文件**：`pages/css/frontend-base.css`、`pages/css/frontend-spec.css`、`pages/js/frontend-spec.js`、`pages/js/frontend-token-lab.js`。
 - **令牌是单一事实来源**：组件只允许引用 `.sy-scope` 变量，禁止在 spec 页写死新色值。
 - **13 节必须与目录一致**：新增 / 删除一节要同时改目录、面板、`data-sy`，并更新「13 节」文案。

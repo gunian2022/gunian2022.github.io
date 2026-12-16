@@ -109,7 +109,11 @@
   }
 
   function setPage(id) {
+    if (!Object.prototype.hasOwnProperty.call(CFG.pages, id)) return;
     var page = CFG.pages[id];
+    if (state.page && location.hash !== '#' + id) {
+      try { history.pushState(null, '', '#' + id); } catch (_) { /* local preview */ }
+    }
     if (!page) return;
     state.page = id;
     shell.dataset.page = id;
@@ -211,6 +215,59 @@
     toast('提交成功 · 已进入后续流程');
   }
 
+  function installSwitcher(cfg) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'fa-switcher';
+    button.innerHTML = '跳转 <kbd>Ctrl K</kbd>';
+    button.setAttribute('aria-haspopup','dialog');
+    faClose.before(button);
+    var dialog = document.createElement('dialog');
+    dialog.className = 'fa-jump';
+    dialog.setAttribute('aria-label','切换模块');
+    dialog.innerHTML = '<form method="dialog"><input type="search" aria-label="查找模块" placeholder="输入模块名称或代号" autofocus><button value="close" type="button">关闭</button></form><div></div>';
+    shell.append(dialog);
+    var field = dialog.querySelector('input');
+    var list = dialog.querySelector('div');
+    function render() {
+      var query = field.value.trim().toLowerCase();
+      list.replaceChildren();
+      Object.keys(cfg.pages).forEach(function (id) {
+        var title = cfg.pages[id].title;
+        if (!(id + ' ' + title).toLowerCase().includes(query)) return;
+        var option = document.createElement('button');
+        option.type = 'button';
+        option.textContent = title;
+        var key = document.createElement('small');
+        key.textContent = id;
+        option.append(key);
+        option.onclick = function () { dialog.close(); setPage(id); faMain.focus(); };
+        list.append(option);
+      });
+      if (!list.children.length) list.textContent = '没有匹配的模块';
+    }
+    function show() {
+      if (dialog.open || faModal.classList.contains('active')) return;
+      field.value = '';
+      render();
+      dialog.showModal();
+      field.focus();
+    }
+    dialog.querySelector('button').onclick = function () { dialog.close(); };
+    dialog.querySelector('form').onsubmit = function (e) {
+      e.preventDefault();
+      if (list.firstElementChild) list.firstElementChild.click();
+    };
+    field.oninput = render;
+    button.onclick = show;
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        show();
+      }
+    });
+  }
+
   function boot(cfg) {
     if (window.FAExperience) cfg = window.FAExperience.prepare(cfg);
     CFG = cfg;
@@ -240,7 +297,19 @@
     if (window.FAExperience) window.FAExperience.setup();
     renderNav();
     renderTabs();
-    setPage(cfg.start || Object.keys(cfg.pages)[0]);
+    var start = cfg.start || Object.keys(cfg.pages)[0];
+    function fromLocation() {
+      var target = location.hash.slice(1);
+      if (!Object.prototype.hasOwnProperty.call(cfg.pages, target)) target = start;
+      if (state.page !== target || !shell.dataset.page) {
+        state.page = null;
+        setPage(target);
+      }
+    }
+    fromLocation();
+    window.addEventListener('hashchange', fromLocation);
+    installSwitcher(cfg);
+
 
     document.addEventListener('click', function (e) {
       var toggle = e.target.closest('[data-toggle]');
@@ -328,11 +397,7 @@
       if (faSide.classList.contains('open')) { faSide.classList.remove('open'); if (faMenuBtn) faMenuBtn.setAttribute('aria-expanded', 'false'); }
     });
 
-    // 支持页面直接跳转：frontend-ERP.html#po
-    if (location.hash.length > 1) {
-      var key = location.hash.slice(1);
-      if (CFG.pages[key]) setPage(key);
-    }
+
   }
 
   window.FA = {

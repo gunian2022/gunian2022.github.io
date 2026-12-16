@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 206" fill="none">
+<defs>
+<linearGradient id="bg" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#fff2dd"/><stop offset="1" stop-color="#ffc594"/></linearGradient>
+<linearGradient id="primary" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#ff9954"/><stop offset="1" stop-color="#ed6137"/></linearGradient>
+<linearGradient id="chip" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff2dd"/></linearGradient>
+<linearGradient id="glass" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#ffc594"/><stop offset="1" stop-color="#ff9954"/></linearGradient>
+<linearGradient id="gold" x1=".25" y1="0" x2=".65" y2="1"><stop stop-color="#fff59d"/><stop offset="1" stop-color="#ff9f31"/></linearGradient>
+<filter id="shade" x="-60%" y="-60%" width="220%" height="220%">
+<feDropShadow dx="2" dy="11" stdDeviation="10" flood-color="#ed6137" flood-opacity=".32"/>
+</filter>
+<path id="spark" d="M0 -16Q2 -2 14 0Q2 2 0 16Q-2 2 -14 0Q-2 -2 0 -16"/>
+</defs>
+<path fill="url(#bg)" d="M0 0H400V206H0Z"/>
+<g stroke="white" opacity=".43"><ellipse cx="210" cy="120" rx="220" ry="82" transform="rotate(-18 210 120)"/>
+<ellipse cx="210" cy="120" rx="235" ry="88" transform="rotate(-18 210 120)"/></g>
+<circle cx="68" cy="122" r="7" fill="url(#glass)"/>
+<circle cx="317" cy="53" r="10" fill="url(#chip)"/>
+<use href="#spark" transform="translate(348 120) scale(.54)" fill="white"/>
+<use href="#spark" transform="translate(97 57) scale(.8)" fill="white"/>
+<use href="#spark" transform="translate(61 77) scale(.36)" fill="white"/>
+<g filter="url(#shade)">
+
+<g transform="translate(199 94) rotate(6) skewY(-9)">
+<ellipse cy="76" rx="47" ry="10" fill="url(#primary)"/>
+<ellipse cy="72" rx="47" ry="10" fill="url(#chip)"/>
+<rect x="-8" y="24" width="16" height="48" fill="url(#glass)"/>
+<rect x="-55" y="-62" width="104" height="114" rx="17" fill="url(#primary)"/>
+<rect x="-48" y="-66" width="104" height="114" rx="17" fill="url(#chip)" stroke="white" stroke-width="2"/>
+<rect x="-40" y="-58" width="88" height="96" rx="10" fill="url(#glass)"/>
+<rect x="-31" y="-36" width="70" height="50" rx="23" fill="url(#chip)"/>
+<path d="M-9 -18V-12M17 -18V-12M-2 -5Q4 2 10 -5" stroke="#753836" stroke-width="5" stroke-linecap="round"/>
+<circle cx="4" cy="43" r="2" fill="#ef8e4d"/>
+</g>
+<path d="M118 105V73L145 67V96M118 81L145 75" stroke="url(#primary)" stroke-width="7" stroke-linejoin="round"/>
+<ellipse cx="112" cy="105" rx="10" ry="8" fill="url(#primary)"/><ellipse cx="139" cy="96" rx="10" ry="8" fill="url(#primary)"/>
+<g transform="rotate(10 280 69)"><path d="M267 46h33q14 0 14 14v14q0 14 -14 14h-18l-15 10v-10q-14 0 -14 -14v-14q0 -14 14 -14" fill="url(#chip)"/>
+<path d="M270 67h.1m13 0h.1m13 0h.1" stroke="#ff9559" stroke-width="7" stroke-linecap="round"/></g>
+</g></svg>
