@@ -1,6 +1,6 @@
 :root{--apricot:#ec9141;--sky-deep:#102a56;--jade:#118164;--sea:#087daa;--paper-warm:#fff5e1}
 .sky-inner .site-nav{background:var(--glass)}
-@media(min-width:901px){.site-nav .nav-group:last-child div{display:grid;grid-template-columns:repeat(2,minmax(142px,1fr));max-height:72svh;overflow:auto;left:auto;right:-84px;transform:none}}
+@media(min-width:901px){.site-nav .nav-group:last-of-type div{display:grid;grid-template-columns:repeat(2,minmax(142px,1fr));max-height:72svh;overflow:auto;left:auto;right:-84px;transform:none}}
 .site-nav .nav-group div{max-height:68svh;overflow-y:auto}
 .hero .quick-intro,.bay-jump{color:var(--blue);font-size:14px;font-weight:600}
 .hero .quick-intro{padding:12px 3px}

@@ -25,6 +25,8 @@
 <script src="script/stories.js" defer></script>
 <link rel="stylesheet" href="css/life.css">
 <script defer src="script/life.js"></script>
+<link rel="stylesheet" href="css/guide.css">
+<script defer src="script/guide.js"></script>
 </head>
 <body>
 <a class="sky-skip" href="#projects">跳到项目作品</a>
@@ -86,6 +88,17 @@
         <a class="scroll-cue" href="#projects" aria-label="向下浏览"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     </section>
     <div class="sky-wrap content">
+        <nav id="tourInvite" aria-label="推荐游览路线">
+            <div class="tour-invite-title"><strong>第一次来？跟我逛逛</strong><span>推荐路线 · 5 站 · 约 8 分钟</span></div>
+            <ol>
+                <li><a href="pages/profile.html?tour=first">认识我</a></li>
+                <li><a href="pages/demo.html?tour=first">看作品</a></li>
+                <li><a href="pages/cases.html?tour=first#projErp">试运行</a></li>
+                <li><a href="pages/journal.html?tour=first#erp">读复盘</a></li>
+                <li><a href="pages/now.html?tour=first">看近况</a></li>
+            </ol>
+            <a class="tour-action" href="pages/profile.html?tour=first">开始游览 →</a>
+        </nav>
         <section class="section" id="projects" aria-labelledby="projectsTitle">
             <div class="project-toolbar">
                 <h2 class="section-title" id="projectsTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5a2 2 0 0 1 2-2h5l3 4h7a2 2 0 0 1 2 2v2M3 19l3-8h17l-3 9H4l-1-1Z"/></svg>项目作品 <small>Projects</small></h2>

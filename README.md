@@ -14,6 +14,16 @@
 
 ---
 
+## Explore Bayson Island
+
+[Open the visitor guide](https://gunian2022.github.io/#tour) to choose a route or jump to any stop. The blog is in Chinese.
+
+| Tour | Time | What to try |
+| --- | --- | --- |
+| [First visit · 初次来访](https://gunian2022.github.io/pages/profile.html?tour=first) | ~8 min | Meet me, browse a project, run an ERP calculation, read the case study and see what I’m working on. |
+| [Technical tour · 技术探访](https://gunian2022.github.io/pages/cases.html?tour=tech#projAssistant) | ~12 min | Test document retrieval, explore the 3D content house and try a developer tool. |
+| [Island walk · 小岛漫游](https://gunian2022.github.io/pages/room.html?tour=roam) | ~9 min | Visit the studio, follow links in the knowledge graph and sail between islands. |
+
 ## 👨‍💻 About Me
 
 <p align="center">

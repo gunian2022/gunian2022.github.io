@@ -6,6 +6,7 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 游客导览 | css/guide.css、script/guide.js、images/sky/guide.svg |
 | 场景交互 | css/life.css、script/life.js，本地保存偏好和橘猫状态 |
 | 群岛交互 | css/island-ui.css、script/island-ui.js、images/sky/mark.svg、css/shore.css、script/shore.js、script/stories.js、images/sky/pixel.svg |
 | 页面文件 | [index.html](../../../index.html) |
@@ -32,24 +33,26 @@
 | 1 | 快捷跳转、进度 | .sky-skip、#scrollProgress | 键盘直达作品、滚动进度 | body 起始 |
 | 2 | 页头与搜索 | #siteNav、#siteSearch | 纸飞机、导航、下拉、主题、搜索、GitHub | main 之前 |
 | 3 | 首屏 | #top | 四季、节日、时段、职业、快速了解我、橘猫、流星与群岛入口 | main 起始 |
-| 4 | 项目作品 | #projects | 筛选、7 个案例与流程、演示入口 | .projects-grid |
-| 5 | 实践笔记 | #practice | 核算、跨端交付、上架三篇笔记 | .practice-grid |
-| 6 | 交互实验 | #lab | 知识手册、开发工具箱、内容小屋 | .resources、.lab-entry |
-| 7 | 工作经历 | #experience | 3 段工作、4 段实习 | .career-timeline、.career-early-list |
-| 8 | 全屏阅读 | #expFullscreenModal | 工作详情 | 经历之后 |
-| 9 | 成长地图 | #journey | 六站经历、详情和对应链接 | script/stories.js |
-| 10 | 关于我 | #about | 自我介绍、三个方向和交付流程页签 | .about-layout、.method |
-| 11 | 技术栈 | #skills | 四组技能 | .skill-workbench |
-| 12 | 教育背景 | #education | 学校、课程、学位章 | .education-pass |
-| 13 | 奖项荣誉 | #awards | 竞赛、写作、认证等 7 项 | .honor-gallery、.honor-secondary |
-| 14 | 校园经历 | #school | 两段组织经历 | .campus-roles |
-| 15 | 联系我 | #contact | GitHub 与复制地址 | .contact-invitation |
-| 16 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
-| 17 | 页脚 | footer | 版权和返回顶部 | main 尾部 |
-| 18 | 图片与彩蛋 | #erpImageDialog、#eggModal | 放大截图、六个隐藏入口 | main 之后 |
+| 4 | 游客导航 | #tourInvite、#tourGuide | 三条路线、站点直达与上次进度 | 海湾首屏与项目之间 |
+| 5 | 项目作品 | #projects | 筛选、7 个案例与流程、演示入口 | .projects-grid |
+| 6 | 实践笔记 | #practice | 核算、跨端交付、上架三篇笔记 | .practice-grid |
+| 7 | 交互实验 | #lab | 知识手册、开发工具箱、内容小屋 | .resources、.lab-entry |
+| 8 | 工作经历 | #experience | 3 段工作、4 段实习 | .career-timeline、.career-early-list |
+| 9 | 全屏阅读 | #expFullscreenModal | 工作详情 | 经历之后 |
+| 10 | 成长地图 | #journey | 六站经历、详情和对应链接 | script/stories.js |
+| 11 | 关于我 | #about | 自我介绍、三个方向和交付流程页签 | .about-layout、.method |
+| 12 | 技术栈 | #skills | 四组技能 | .skill-workbench |
+| 13 | 教育背景 | #education | 学校、课程、学位章 | .education-pass |
+| 14 | 奖项荣誉 | #awards | 竞赛、写作、认证等 7 项 | .honor-gallery、.honor-secondary |
+| 15 | 校园经历 | #school | 两段组织经历 | .campus-roles |
+| 16 | 联系我 | #contact | GitHub 与复制地址 | .contact-invitation |
+| 17 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
+| 18 | 页脚 | footer | 版权和返回顶部 | main 尾部 |
+| 19 | 图片与彩蛋 | #erpImageDialog、#eggModal | 放大截图、六个隐藏入口 | main 之后 |
 
 ## 4. 布局
 
+- 首页灯塔卡展示站点顺序，弹窗宽度上限 630px。
 - 桌面探索菜单双列，窄屏在折叠导航内显示。签名条人物打开橘猫面板。
 - 海湾层按首屏宽高重算坐标，保持人物、头像热区与猫对齐。成长地图桌面横排，窄屏左侧为站点，右侧为说明。
 - 页脚前的签名条采用可换行横排。探索菜单包含知识群岛和此刻，关于我菜单包含成长地图。
@@ -64,6 +67,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 导览主按钮 | --tour-action | #245feb |
 | 场景 | --apricot、--sky-deep | #ec9141、#102a56 |
 | 海湾 | --sunset、--bay-night、--bay-glow | #ffb789、#121e4b、#ffd675 |
 | 终端与提示 | --bi-code、--bi-mint、--bi-blue | #0a1930、#72edca、#2966ed |
@@ -96,6 +100,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 游客导航 | 打开路线面板 | 230ms 淡入，尊重系统和本机动效偏好 |
 | 页面转场 | 主站内跳转 | 镜头、翻页、开幕或工具旋转，尊重系统与本地偏好 |
 | 海湾 | 时段及用户点击 | 云、草、尾巴、流星与飞机，降低动效时关闭 |
 | 案例 | 打开 ERP 或播放流程 | 核算时长柱图、三节点轮播 |
@@ -108,6 +113,7 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 游客导航 | #tourGuide、preview()、bookmark() | 首页新增灯塔导览卡和三条推荐路线，支持直达站点与继续游览 |
 | 小岛偏好与橘猫 | #seasons、#catDialog、.pocket-cat | 调整季节与动效，记录上次访问、投喂、服饰和亲密度 |
 | 时段插画 | .weather-box、#weatherFX | 五种场景与像素海湾 |
 | 工程案例 | .study、.time-chart、.flow-nodes | 难点、技术、三节点流程与复盘 |
@@ -131,6 +137,8 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 导览 | 游客导航、选择路线、继续游览 | #tourOpen、#tourInvite | 切换路线、查看站点与预计时间 | #tourGuide |
+| 站点 | 认识我、看作品、试运行、读复盘、看近况 | #tourInvite li a | 直达选中站，续游时随路线变化 | 当前路线页面 |
 | 季节 | 春日、夏日、秋日、冬日 | #season | 季节与节日预览 | #seasons |
 | 首屏 | 快速了解我 | .quick-intro | 打开简历 | pages/profile.html |
 | 互动 | 交互模拟、复制案例链接 | .flow-actions | 打开模拟器或复制链接 | pages/cases.html 和项目地址 |
@@ -168,6 +176,7 @@
 
 ## 8. 交互与状态
 
+- 首页 #tour 直达面板，选择路线后可点任意站。bayson.tour.v1 在本机记住上次停留的路线和站序，存储不可用时仍可按链接游览。
 - 四季按月份切换，春节按农历判断，圣诞与跨年按本地日期显示，均可手动预览。信件到期时在首屏出现提醒。
 - 站内搜索可按标题打开五篇手记。旅行护照内可调整季节、节日和转场偏好。
 - 本地时间以 05、08、17、19、23 点为界。bayson.period 保存手动模式，bayson.wish 保存愿望。深夜来客按真实时钟授予。三连击橘猫或标志触发动作，人物三连击仍由 main.js 处理。成长地图支持左右键。?collection=ai#projects 预选 AI，#wish 打开夜空许愿。
@@ -183,6 +192,7 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤960px、≤640px | 导览站点移到第二行，手机收紧插画与按钮 |
 | ≤700px | 移动橘猫提示，收紧季节按钮 |
 | ≤370px | 快速入口换行 |
 | ≥901px | 探索菜单分两列，限制高度 |
@@ -203,6 +213,7 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 游览顺序与提示 | script/guide.js 中的 routes，默认路线需同步 index.html 的 #tourInvite 静态链接，首站和时间同步仓库 README.md |
 | 技术专栏标题 | script/sky.js 的 stories，和 script/journal.js 同步 |
 | 季节与橘猫 | script/life.js 中的 season、draw、meet 与 care |
 | 场景与问候 | script/shore.js、css/shore.css、images/sky/pixel.svg |
@@ -217,6 +228,7 @@
 
 ## 11. 修改须知
 
+- 修改导览时同步[公共路线说明](../README.md#游客导航)，保留普通访问及原页面锚点。
 - 偏好键沿用 bayson. 前缀，不写入远端。交互保留键盘操作及减少动态效果。
 - 签名、终端和护照在九个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
 - 九个主导航页面头部结构一致，主题与交互共用 sky.css、sky.js。不要将公开搜索扩展到受保护页面。

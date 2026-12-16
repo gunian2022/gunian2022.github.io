@@ -8,6 +8,7 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 游客导览 | css/guide.css、script/guide.js、images/sky/guide.svg |
 | 场景交互 | css/life.css、script/life.js，本地保存偏好和橘猫状态 |
 | 群岛交互 | css/island-ui.css、script/island-ui.js、images/sky/mark.svg |
 | 页面文件 | [`pages/AI.html`](../../../pages/AI.html) |
@@ -34,20 +35,22 @@
 | --- | --- | --- | --- | --- |
 | 1 | 跳转链接 | `.studio-skip` | 跳到知识内容 | main 前 |
 | 2 | 站点头与搜索 | #siteNav、#siteSearch | bayson 首页、栏目、探索、搜索、主题和 GitHub | main 前 |
-| 3 | 首屏 | `.knowledge-hero` | 眉题、标题、说明、绿色手册插画、收藏筛选 | main 内 |
-| 4 | 检索工具条 | `#knowledge` `.knowledge-toolbar` | 搜索框、复制全部代理规则、6 个主题筛选、状态行 | main 内 |
-| 5 | 空态 | `#knowledgeEmpty` | 无匹配提示 + 查看全部 | main 内 |
-| 6 | 提示词 | `#prompts` | 01 / 07 条 | main 内 |
-| 7 | 代理规则 | `#rules` | 02 / 20 条，含「复制全部 20 条代理规则」 | main 内 |
-| 8 | 软件设计 | `#design` | 03 / 02 条 | 后续 |
-| 9 | 智能体开发 | `#agent` | 04 / 02 条 | 后续 |
-| 10 | 自动化工作流 | `#automation` | 05 / 02 条 | 后续 |
-| 11 | 产品分析 | `#product` | 06 / 02 条 | 后续 |
-| 12 | 页尾 | `footer` | 标语 + 打开小工具入口 | 尾部 |
-| 13 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
+| 3 | 游客导航 | .tour-strip、#tourGuide | 当前站、游览提示和路线选择 | 主内容前后 |
+| 4 | 首屏 | `.knowledge-hero` | 眉题、标题、说明、绿色手册插画、收藏筛选 | main 内 |
+| 5 | 检索工具条 | `#knowledge` `.knowledge-toolbar` | 搜索框、复制全部代理规则、6 个主题筛选、状态行 | main 内 |
+| 6 | 空态 | `#knowledgeEmpty` | 无匹配提示 + 查看全部 | main 内 |
+| 7 | 提示词 | `#prompts` | 01 / 07 条 | main 内 |
+| 8 | 代理规则 | `#rules` | 02 / 20 条，含「复制全部 20 条代理规则」 | main 内 |
+| 9 | 软件设计 | `#design` | 03 / 02 条 | 后续 |
+| 10 | 智能体开发 | `#agent` | 04 / 02 条 | 后续 |
+| 11 | 自动化工作流 | `#automation` | 05 / 02 条 | 后续 |
+| 12 | 产品分析 | `#product` | 06 / 02 条 | 后续 |
+| 13 | 页尾 | `footer` | 标语 + 打开小工具入口 | 尾部 |
+| 14 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
 
 ## 4. 布局
 
+- 游览模式在正文前后显示导览条，随页面滚动，弹窗宽度上限 630px。
 - 桌面探索菜单双列，窄屏在折叠导航内显示。签名条人物打开橘猫面板。
 - 页脚前的签名条采用可换行横排。探索菜单包含知识群岛和此刻，关于我菜单包含成长地图。
 - `.shelf-copy` 与 `.shelf-art` 同处封面，右侧 SVG 为装饰。760px 以下正文限宽，标题与操作保留。
@@ -66,6 +69,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 导览主按钮 | --tour-action | #245feb |
 | 场景 | --apricot、--sky-deep | #ec9141、#102a56 |
 | 终端与提示 | --bi-code、--bi-mint、--bi-blue | #0a1930、#72edca、#2966ed |
 | 页面底色 | `--paper` | `#f7f9fd` |
@@ -103,6 +107,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 游客导航 | 打开路线面板 | 230ms 淡入，尊重系统和本机动效偏好 |
 | 页面转场 | 主站内跳转 | 镜头、翻页、开幕或工具旋转，尊重系统与本地偏好 |
 | 签名和纸飞机 | 签名进入视口、站内跳转 | 描边后停留，减少动态效果时直接显示 |
 | 卡片悬停 | 鼠标移入 | 描边变色、上浮 1–2px、阴影加深 |
@@ -115,6 +120,7 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 游客导航 | #tourGuide、preview()、bookmark() | 技术探访第 4 站，从代理规则收藏前往工具箱 |
 | 小岛偏好与橘猫 | #seasons、#catDialog、.pocket-cat | 调整季节与动效，记录上次访问、投喂、服饰和亲密度 |
 | 签名条 | .island-sign、.island-pal | 读书人物与橘猫，点击可获得印章 |
 | 旅行护照 | #journal、passport() | 收集九枚印章，提供手机操作入口 |
@@ -137,6 +143,8 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 导览 | 游客导航、当前站序号 | #tourOpen、.tour-position | 切换路线、查看站点与预计时间 | #tourGuide |
+| 行程 | 下一站或结束游览、退出导览 | .tour-strip .tour-action、.tour-exit | 继续、到站或收起并保留进度 | 下一站、结束面板或本页 |
 | 封面 | 知识图谱 ↗ | .shelf-map | 浏览关联笔记 | journal.html#map |
 | 导航 | 快速了解我、3D 工作室、项目模拟器、技术专栏、知识图谱 | .nav-group a | 公开页面跳转 | profile.html、room.html、cases.html、journal.html、journal.html#map |
 | 偏好 | 小岛偏好 | #journal .journal-actions | 打开 | #seasons |
@@ -160,6 +168,7 @@
 
 ## 8. 交互与状态
 
+- 匹配 tour 参数时显示当前站。退出保留本机进度和原页面锚点，到达终点后主动结束才清除该路线的进度。
 - 站内搜索可按标题打开五篇手记。旅行护照内可调整季节、节日和转场偏好。
 - 在非输入区域键入 bayson 打开终端。help 查看命令，Tab 补全，上下键回看历史，Esc 关闭。↑↑↓↓←→←→BA 切换像素模式。印章存入 bayson.awards。
 - 收藏按卡片 ID 存储，筛选条件与搜索、分类取交集。打开其他笔记的深链接会清除挡住目标的筛选条件。
@@ -177,6 +186,7 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤760px | 导览提示移到第二行，保留路线入口和退出按钮 |
 | ≥901px | 探索菜单分两列，限制高度 |
 | ≤550px、520px、360px | 依次收紧签名、按钮、人物宽度 |
 | 1060px / 900px / 760px / 355px | 主容器变为 94%、导航收为菜单、主容器变为 90%、压缩导航间距 |
@@ -189,6 +199,7 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 游览顺序与提示 | script/guide.js 中的 routes |
 | 技术专栏标题 | script/sky.js 的 stories，和 script/journal.js 同步 |
 | 季节与橘猫 | script/life.js 中的 season、draw、meet 与 care |
 | 签名、角色、印章与命令 | script/island-ui.js 的 strip、mascot、awards 与 commands |
@@ -201,6 +212,7 @@
 
 ## 11. 修改须知
 
+- 修改导览时同步[公共路线说明](../README.md#游客导航)，保留普通访问及原页面锚点。
 - 偏好键沿用 bayson. 前缀，不写入远端。交互保留键盘操作及减少动态效果。
 - 签名、终端和护照在九个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
 - 公共样式和脚本见 css/sky.css、script/sky.js。修改页头时同步首页和其他两个公开内页。

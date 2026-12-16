@@ -8,6 +8,7 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 游客导览 | css/guide.css、script/guide.js、images/sky/guide.svg |
 | 场景交互 | css/life.css、script/life.js，本地保存偏好和橘猫状态 |
 | 群岛交互 | css/island-ui.css、script/island-ui.js、images/sky/mark.svg |
 | 页面文件 | [`pages/demo.html`](../../../pages/demo.html) |
@@ -34,19 +35,21 @@
 | --- | --- | --- | --- | --- |
 | 1 | 跳转链接 | `.skip-link` | 键盘用户直达作品内容 | main 前 |
 | 2 | 站点头与搜索 | #siteNav、#siteSearch | bayson 首页、栏目、探索、搜索、主题和 GitHub | main 前 |
-| 3 | 展厅首屏 | `#top` `.showcase-hero` | 放映室标题、说明、三个展区链接及播放器插画 | main 内 |
-| 4 | 作品分类导航 | `.project-nav` | ERP 系统 07 / 自动化上架 04 / 视频演示 02 | main 内 |
-| 5 | ERP 展区 | `#erp` | 项目介绍、3 步故事条、7 张截图画廊、标签 | main 内 |
-| 6 | 自动上架展区 | `#listing` | 项目介绍、3 步故事条、4 张截图画廊 | main 内 |
-| 7 | 视频展区 | `#videos` | 2 张视频卡（客服自动化、AI 视频生成） | main 内 |
-| 8 | 页尾引导 | `.showcase-end` | 「界面背后，还有实现的细节」+ 回首页按钮 | main 内 |
-| 9 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
-| 10 | 页脚 | `.showcase-footer` | 版权、标语、回到顶部 | main 后 |
-| 11 | 截图大图弹窗 | `#screenDialog` | 单图放大、原图链接、上一张 / 下一张 | main 后 |
-| 12 | 视频弹窗 | `#videoDialog` | `<video>` 播放器、直接打开链接 | main 后 |
+| 3 | 游客导航 | .tour-strip、#tourGuide | 当前站、游览提示和路线选择 | 主内容前后 |
+| 4 | 展厅首屏 | `#top` `.showcase-hero` | 放映室标题、说明、三个展区链接及播放器插画 | main 内 |
+| 5 | 作品分类导航 | `.project-nav` | ERP 系统 07 / 自动化上架 04 / 视频演示 02 | main 内 |
+| 6 | ERP 展区 | `#erp` | 项目介绍、3 步故事条、7 张截图画廊、标签 | main 内 |
+| 7 | 自动上架展区 | `#listing` | 项目介绍、3 步故事条、4 张截图画廊 | main 内 |
+| 8 | 视频展区 | `#videos` | 2 张视频卡（客服自动化、AI 视频生成） | main 内 |
+| 9 | 页尾引导 | `.showcase-end` | 「界面背后，还有实现的细节」+ 回首页按钮 | main 内 |
+| 10 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
+| 11 | 页脚 | `.showcase-footer` | 版权、标语、回到顶部 | main 后 |
+| 12 | 截图大图弹窗 | `#screenDialog` | 单图放大、原图链接、上一张 / 下一张 | main 后 |
+| 13 | 视频弹窗 | `#videoDialog` | `<video>` 播放器、直接打开链接 | main 后 |
 
 ## 4. 布局
 
+- 游览模式在正文前后显示导览条，随页面滚动，弹窗宽度上限 630px。
 - 桌面探索菜单双列，窄屏在折叠导航内显示。签名条人物打开橘猫面板。
 - 页脚前的签名条采用可换行横排。探索菜单包含知识群岛和此刻，关于我菜单包含成长地图。
 - `.shelf-copy` 与 `.shelf-art` 同处封面，右侧 SVG 为装饰。760px 以下正文限宽，标题与操作保留。
@@ -68,6 +71,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 导览主按钮 | --tour-action | #245feb |
 | 场景 | --apricot、--sky-deep | #ec9141、#102a56 |
 | 终端与提示 | --bi-code、--bi-mint、--bi-blue | #0a1930、#72edca、#2966ed |
 | 页面底色 | `--paper` | `#f7f9fd` |
@@ -104,6 +108,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 游客导航 | 打开路线面板 | 230ms 淡入，尊重系统和本机动效偏好 |
 | 页面转场 | 主站内跳转 | 镜头、翻页、开幕或工具旋转，尊重系统与本地偏好 |
 | 签名和纸飞机 | 签名进入视口、站内跳转 | 描边后停留，减少动态效果时直接显示 |
 | 展区入场 | 滚动进入视口 | `.reveal` 上移 + 淡入 |
@@ -116,6 +121,7 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 游客导航 | #tourGuide、preview()、bookmark() | 初次来访第 2 站，提示查看跨境 ERP 的第 4 张截图 |
 | 小岛偏好与橘猫 | #seasons、#catDialog、.pocket-cat | 调整季节与动效，记录上次访问、投喂、服饰和亲密度 |
 | 签名条 | .island-sign、.island-pal | 休息人物与橘猫，点击可获得印章 |
 | 旅行护照 | #journal、passport() | 收集九枚印章，提供手机操作入口 |
@@ -139,6 +145,8 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 导览 | 游客导航、当前站序号 | #tourOpen、.tour-position | 切换路线、查看站点与预计时间 | #tourGuide |
+| 行程 | 下一站或结束游览、退出导览 | .tour-strip .tour-action、.tour-exit | 继续、到站或收起并保留进度 | 下一站、结束面板或本页 |
 | 放映室 | 交互模拟 ↗ | .show-links a | 跳转 | cases.html |
 | 导航 | 快速了解我、3D 工作室、项目模拟器、技术专栏、知识图谱 | .nav-group a | 公开页面跳转 | profile.html、room.html、cases.html、journal.html、journal.html#map |
 | 偏好 | 小岛偏好 | #journal .journal-actions | 打开 | #seasons |
@@ -162,6 +170,7 @@
 
 ## 8. 交互与状态
 
+- 匹配 tour 参数时显示当前站。退出保留本机进度和原页面锚点，到达终点后主动结束才清除该路线的进度。
 - 站内搜索可按标题打开五篇手记。旅行护照内可调整季节、节日和转场偏好。
 - 在非输入区域键入 bayson 打开终端。help 查看命令，Tab 补全，上下键回看历史，Esc 关闭。↑↑↓↓←→←→BA 切换像素模式。印章存入 bayson.awards。
 - 公共页头支持键盘菜单、Ctrl / Cmd + K 检索以及明暗切换。主题保存在 bayson.theme，跨页检索按需读取同源公开页面。
@@ -176,6 +185,7 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤760px | 导览提示移到第二行，保留路线入口和退出按钮 |
 | ≥901px | 探索菜单分两列，限制高度 |
 | ≤550px、520px、360px | 依次收紧签名、按钮、人物宽度 |
 | 1060px / 900px / 760px / 355px | 主容器变为 94%、导航收为菜单、主容器变为 90%、压缩导航间距 |
@@ -189,6 +199,7 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 游览顺序与提示 | script/guide.js 中的 routes |
 | 技术专栏标题 | script/sky.js 的 stories，和 script/journal.js 同步 |
 | 季节与橘猫 | script/life.js 中的 season、draw、meet 与 care |
 | 签名、角色、印章与命令 | script/island-ui.js 的 strip、mascot、awards 与 commands |
@@ -202,6 +213,7 @@
 
 ## 11. 修改须知
 
+- 修改导览时同步[公共路线说明](../README.md#游客导航)，保留普通访问及原页面锚点。
 - 偏好键沿用 bayson. 前缀，不写入远端。交互保留键盘操作及减少动态效果。
 - 签名、终端和护照在九个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
 - 公共样式和脚本见 css/sky.css、script/sky.js。修改页头时同步首页和其他两个公开内页。
