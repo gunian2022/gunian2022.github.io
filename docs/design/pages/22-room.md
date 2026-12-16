@@ -6,6 +6,8 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 分享信息 | head 中的 canonical、Open Graph 和大图卡片，正式地址忽略导览参数 |
+| 旅行中心与离线 | script/isle.js、css/isle.css、data/posts.js、manifest.webmanifest、sw.js、offline-assets.js、script/quality.js |
 | 游客导览 | css/guide.css、script/guide.js、images/sky/guide.svg |
 | 页面文件 | [pages/room.html](../../../pages/room.html) |
 | 线上路径 | /pages/room.html |
@@ -31,8 +33,11 @@
 | 4 | 视角与物件 | .room-tools、#roomList | 九个键盘可达按钮 | .dollhouse |
 | 5 | 小游戏 | #minigame、#catcher | 接住十二封信 | main 尾部 |
 | 6 | 签名和页脚 | .island-sign、footer | 护照和返回首页 | main 后 |
+| 7 | 旅行中心 | #islePanel、.isle-tools | 岛屿地图、旅行纪念册、数据与离线 | script/isle.js |
 
 ## 4. 布局
+
+旅行中心采用原生对话框，宽度上限 914px，高度上限 90dvh，地图默认每行五处地标。
 
 游览模式在正文前后显示导览条，随页面滚动，弹窗宽度上限 630px。
 
@@ -44,6 +49,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 旅行中心选中项 | --isle-sea | #195ac8 |
 | 导览主按钮 | --tour-action | #245feb |
 | 字色 | --room-ink | #422e42 |
 | 强调 | --room-accent | #bc5539 |
@@ -67,6 +73,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 地图 | 指向地标、夜间打开 | 图标轻微上移、流星划过，支持减少动态效果 |
 | 游客导航 | 打开路线面板 | 230ms 淡入，尊重系统和本机动效偏好 |
 | 镜头 | 拖动 | 限制水平角度 |
 | 呼吸 | 可见时 | 减少动态效果时暂停 |
@@ -76,6 +83,7 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 旅行中心 | #islePanel、Isle.open() | 海湾工作室支持自动、省电与精细画质，进入地图和旅行纪念册 |
 | 游客导航 | #tourGuide、preview()、bookmark() | 小岛漫游第 1 站，引导体验窗户、橘猫与知识图谱 |
 | 场景 | position()、hit() | 相机与物件拾取 |
 | 天气 | sky()、refresh | 本地季节与灯光 |
@@ -85,6 +93,9 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 旅行 | 岛屿地图、旅行纪念册、数据与离线 | .isle-tools、#isleExit | 打开对应面板、关闭 | #islePanel |
+| 导览 | 上一站、返回原站、下载纪念票 | .tour-previous、.tour-back、.tour-foot | 切换站点或保存 PNG | 导览面板、当前路线 |
+| 搜索 | / 或 Ctrl / ⌘ + K | #siteSearch | 按正文或标题查找 | 公开页面 |
 | 导览 | 游客导航、当前站序号 | #tourOpen、.tour-position | 切换路线、查看站点与预计时间 | #tourGuide |
 | 行程 | 下一站或结束游览、退出导览 | .tour-strip .tour-action、.tour-exit | 继续、到站或收起并保留进度 | 下一站、结束面板或本页 |
 | 照明 | 打开夜灯、切到白天 | #roomClock | 切换灯光 | 场景 |
@@ -99,6 +110,7 @@
 
 | 状态 | 行为 |
 | --- | --- |
+| 本机交互 | 海湾工作室支持自动、省电与精细画质，进入地图和旅行纪念册。 旅行信息只保存在本机，可导出与恢复。 自动画质参考设备内存、处理器并发、节流和减少动效偏好，切换后下次加载生效。 |
 | 游览 | 匹配 tour 参数时显示当前站。退出保留本机进度和原页面锚点，到达终点后主动结束才清除该路线的进度。 |
 | 无 WebGL | 简易工作室保留全部入口 |
 | 游戏 | 方向键或指针移动，bayson.mailBest 保存最高分，Esc 关闭 |
@@ -108,6 +120,7 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤760px | 岛屿地图改为三列，导览中滚动可见小罗盘 |
 | ≤760px | 导览提示移到第二行，保留路线入口和退出按钮 |
 | ≤990px | 菜单隐藏序号 |
 | ≤730px | 底部改成三列三行 |
@@ -118,11 +131,14 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 旅行和离线 | script/isle.js、script/build-island.mjs，更新后重新生成缓存清单 |
 | 游览顺序与提示 | script/guide.js 中的 routes |
 | 物品与路由 | script/room.js 的 actions 和 pick |
 | 窗景与模型 | sky()、mesh()、box()、oval() |
 
 ## 11. 修改须知
+
+与[旅行中心和离线阅读](../README.md#旅行中心和离线阅读)共用本机数据，验证断网、未授权存储和窄屏访问。
 
 修改导览时同步[公共路线说明](../README.md#游客导航)，保留普通访问及原页面锚点。
 

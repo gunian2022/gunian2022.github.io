@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 30 分钟到 3.5 分钟，一次 ERP 核算的重建 · Bayson Island</title>
+<link rel="canonical" href="https://gunian2022.github.io/pages/essay-erp.html">
+<meta name="description" content="面对一套没有源码、没有文档的跨境系统，我先追踪一笔账如何变成一张报表。真正耗时的部分藏在按下核算按钮之前。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从 30 分钟到 3.5 分钟，一次 ERP 核算的重建">
+<meta property="og:description" content="面对一套没有源码、没有文档的跨境系统，我先追踪一笔账如何变成一张报表。真正耗时的部分藏在按下核算按钮之前。">
+<meta property="og:url" content="https://gunian2022.github.io/pages/essay-erp.html">
+<meta property="og:image" content="https://gunian2022.github.io/images/essays/erp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:modified_time" content="2026-12-16">
+<link rel="icon" href="../images/sky/mark.svg">
+<link rel="stylesheet" href="../css/sky.css">
+<link rel="stylesheet" href="../css/island-ui.css">
+<link rel="stylesheet" href="../css/life.css">
+<link rel="stylesheet" href="../css/journal.css">
+<script defer src="../data/posts.js"></script>
+<script defer src="../script/sky.js"></script>
+<script defer src="../script/island-ui.js"></script>
+<script defer src="../script/life.js"></script>
+<link rel="stylesheet" href="../css/guide.css">
+<script defer src="../script/guide.js"></script>
+<script defer src="../data/semantic-space/space.js"></script>
+<script defer src="../script/journal.js"></script>
+<link rel="alternate" type="application/rss+xml" title="Bayson Island · 海湾手记" href="../feed.xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../images/sky/app-192.png">
+<link rel="stylesheet" href="../css/isle.css">
+<script defer src="../script/isle.js"></script>
+</head>
+<body data-post="erp" class="sky-inner bay-page bay-journal">
+<a class="sky-skip" href="#main">跳到主要内容</a>
+<header id="siteNav" class="site-nav">
+    <nav class="sky-wrap" aria-label="主导航">
+        <a class="nav-logo" href="../index.html#top" aria-label="bayson · 陈柏贤，返回首页"><img src="../images/sky/mark.svg" width="38" height="38" alt="">bayson<span>.</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="../index.html#top">首页</a>
+            <a href="../index.html#projects">项目作品</a>
+            <a href="../index.html#practice">实践笔记</a>
+            <a href="../index.html#experience">工作经历</a>
+            <details class="nav-group">
+                <summary>关于我<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="profile.html">快速了解我</a><a href="../index.html#about">个人简介</a><a href="../index.html#skills">技术栈</a><a href="../index.html#journey">成长地图</a><a href="../index.html#education">教育背景</a><a href="../index.html#awards">奖项荣誉</a><a href="../index.html#school">校园经历</a><a href="../index.html#contact">联系我</a></div>
+            </details>
+            <details class="nav-group">
+                <summary>探索<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div><a href="room.html">3D 工作室</a><a href="cases.html">项目模拟器</a><a href="journal.html">技术专栏</a><a href="journal.html#map">知识图谱</a><a href="demo.html">项目演示</a><a href="AI.html">小技能 · 知识手册</a><a href="tool.html">小工具 · 工具箱</a><a href="semantic-space.html">内容小屋</a><a href="islands.html">知识群岛</a><a href="now.html">此刻 · Now</a></div>
+            </details>
+        </div>
+        <div class="nav-actions">
+            <button id="openSearch" aria-label="搜索本站" aria-haspopup="dialog" title="搜索本站 (Ctrl K)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg></button>
+            <button id="themeSwitch" aria-label="切换至深色模式"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+            <a href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开 GitHub 个人主页"><svg class="ic" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="展开菜单"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+    </nav>
+</header>
+<dialog id="siteSearch" aria-label="搜索本站">
+    <div class="search-bar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" placeholder="搜索项目、笔记、工具…" aria-label="搜索本站" autofocus><button type="button" aria-label="关闭搜索">Esc</button></div>
+    <div id="searchStatus" role="status"></div>
+    <div id="searchHits"></div>
+</dialog>
+<main class="sky-wrap" id="main">
+
+<div class="paper-lead"><div><p class="bay-kicker">BAYSON　/　ENGINEERING NOTES</p><h1>海湾手记</h1></div>
+<div class="bay-actions"><a class="bay-btn" href="journal.html#read" id="readIndex">技术文章</a><a class="bay-btn" href="journal.html#map" id="readMap">知识图谱</a><a class="bay-btn" href="AI.html">知识手册 ↗</a></div></div>
+<div id="garden" hidden><div class="bay-actions"><button class="bay-tab" data-filter="all" aria-pressed="true">全部</button><button class="bay-tab" data-filter="stars">收藏</button><button class="bay-tab" data-filter="history">最近读过</button><select class="bay-tab" id="gardenYear" aria-label="按年份归档"><option value="">年份归档</option></select><a class="bay-btn" href="../feed.xml">订阅 RSS ↗</a></div><p id="gardenCount" role="status"></p></div>
+<div id="articles"></div>
+<div id="reader"><div id="readMeter"></div>
+<aside id="bookRail"><div class="bay-kicker">IN THIS STORY</div><nav id="contents"></nav><button id="cont" class="bay-btn" hidden>继续阅读</button></aside>
+<div id="column"><div class="bay-actions"><button class="bay-btn" id="smaller" aria-label="缩小字号">A−</button><button class="bay-btn" id="bigger" aria-label="放大字号">A+</button><button class="bay-btn" id="focus">专注阅读</button><button class="bay-btn" id="starStory">收藏</button><button class="bay-btn" id="shareStory">分享文章</button><span id="readPercent"></span></div><article id="essay"><h1>从 30 分钟到 3.5 分钟，一次 ERP 核算的重建</h1><p>面对一套没有源码、没有文档的跨境系统，我先追踪一笔账如何变成一张报表。真正耗时的部分藏在按下核算按钮之前。</p><h2>先追一笔订单</h2><p>跨境电商有一个很容易忽略的细节。同一笔订单，在店铺后台、库存系统和财务报表里可能以不同形式出现。一个界面关心何时发货，另一个关心何时结算。把几张表拼起来，未必就能回答财务的问题。</p><p>这个项目需要从现有页面、字段与接口反推规则。做这类重建时，我会先把一笔订单从输入走到输出，在每次字段变化旁写清它来自哪里、谁会用到、哪一步有可能改写它。一个能反复核对的小样本，往往比整张字段清单更适合发现口径冲突。</p><h2>把人工判断留在流程里</h2><p>手工操作里最容易漏掉的是例外情况。比如一笔订单发生退款，费用应按原价还是按退款后的金额计算？如果没有表达这条规则，两份看上去都正确的汇总表就会对不上。</p><p>打开模拟器，把总额设成 3600 元、退款设成 120 元、费率设成 8%。示例中，退款后金额为 3480 元，平台费用为 278.40 元，最后得到 3201.60 元。再把退款改成 4000 元，流程会停在校验阶段。这些数字和计费规则只用于说明，真实平台需要按各自账单核对。</p><h2>把核算拆成能解释的步骤</h2><p>原项目把业务拆成九个可执行步骤，前端负责发起核算和查看结果，后端串联数据处理。读者看到的模拟器把这条链路压缩成四段，方便观察每一次输入变化如何影响结果。</p><p>代码示例用整数分保存金额，按整笔单据计算费用。若改成逐行计算再加总，四舍五入的时点可能改变最后几分钱。测试时可以专门准备一组金额很小的订单来观察差异。</p><pre><code>function settle(grossFen, refundFen, percent) {
+  const base = grossFen - refundFen
+  if (base &lt; 0) throw Error(&quot;请核对退款&quot;)
+  const fee = Math.round(base * percent / 100)
+  return { fee, net: base - fee }
+}</code></pre><h2>怎样看待节省的时间</h2><p>原来的每次核算约需 30 分钟，重建后约 3.5 分钟。按单次耗时计算，减少了 26.5 分钟，约 88.3%。这个数字只对应核算环节。</p><p>如果接下来要给系统增加一个平台，我最想先确认的是新账单能否被这套输入、校验、输出的过程解释。只要每一笔差额有地方追踪，后续维护就有明确的起点。</p></article><div id="related"></div></div></div>
+<div id="network" hidden><span id="map"></span><div id="graphBar"><input id="lookup" placeholder="查找项目、笔记或正文" type="search" aria-label="搜索图谱"><select id="from" aria-label="路径起点"></select><select id="to" aria-label="路径终点"></select><button class="bay-btn strong" id="trace">追踪路径</button></div>
+<div class="chart-layout">
+<div id="starfield"><svg id="graph" viewBox="0 0 900 630" aria-label="可拖动的知识网络"></svg>
+<div id="zoom"><button aria-label="放大图谱">＋</button><button aria-label="缩小图谱">−</button><button>复位</button></div></div>
+<aside id="nodeCard"></aside></div><div id="traceResult" aria-live="polite"></div>
+<p class="graph-help">拖动节点或空白区域，滚轮缩放。线条表示同一主题、文章引用或片段在模型中的邻近关系。</p></div>
+<dialog id="imageLens" aria-label="查看原图"><button class="bay-btn">关闭 ×</button><img alt=""></dialog>
+
+</main>
+<footer class="sky-wrap"><span>© 2026 Bayson Island</span><a href="../index.html">返回首页 ↗</a></footer>
+</body>
+</html>

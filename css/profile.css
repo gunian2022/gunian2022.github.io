@@ -31,7 +31,16 @@
 @media(max-width:880px){.bio-grid{grid-template-columns:1fr 1fr}.bio-head p{max-width:65%}.skill-tree{grid-template-columns:1fr}}
 @media(max-width:620px){.bio-head{background-size:100% 100%,auto 100%;background-position:74% 50%;background-image:linear-gradient(80deg,#f4faff 3%,#f7fbffe8 51%,#f7fbff70),url(../images/sky/bay.webp)}.bio-head p{max-width:100%}.bio-grid{grid-template-columns:100%}.bio-steps{display:grid;grid-template-columns:1fr 1fr}.bio-steps a{font-size:13px}.bio-grid article{padding:17px}}
 @page{size:A4;margin:14mm}
+#connect{padding:22px}#connect p{margin:10px 0 18px}
+#moreHire{display:none;margin-top:12px}
+@media screen{
+.hire-trip #moreHire{display:inline-flex}
+.hire-trip .bio-grid:not(.all-projects)>article:nth-child(n+4){display:none}
+.hire-trip .tour-strip:not(.tour-tail){position:sticky;top:0;z-index:15}
+.hire-trip section[id]{scroll-margin-top:128px}
+}
 @media print{
+ #connect,#moreHire{display:none!important}
  .bay-profile{background:white!important;color:black!important;--ink:black;--muted:#222;--blue:#173955;--teal:#184052;--line:#ddd;font:10pt/1.5 system-ui}
  .bay-profile :is(.site-nav,.island-sign,footer,.sky-skip,.bay-actions,.bio-steps,.bay-btn,#tree,.bio-grid article>a,.pocket-cat,.bi-toast,.bi-flight){display:none!important}
  .bay-profile main{width:100%!important;margin:0!important}

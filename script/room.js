@@ -81,7 +81,7 @@
  let renderer;
  try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})}catch{return fallback()}
  renderer.outputEncoding=T.sRGBEncoding;
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,window.islandLite?1:1.7));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  canvas.addEventListener('webglcontextlost',fallback);
@@ -277,7 +277,7 @@
  function frame(t){
     if(canvas.hidden)return;
     requestAnimationFrame(frame);
-    if(!visible||document.hidden||(!dirty&&(still||t-last<67)))return;
+    if(!visible||document.hidden||(!dirty&&(still||t-last<(window.islandLite?90:67))))return;
     if(!still)cat.scale.y=1+Math.sin(t*.002)*.032;
     renderer.render(scene,camera);last=t;dirty=false;
  }

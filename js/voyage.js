@@ -6,7 +6,7 @@
         ['内容小屋','拆开玻璃屋，看看 83 个语义片段。','semantic-space.html',.75,-.8,-3.35,.3],
         ['AI 实验室','探索视频生成、智能体和自动化项目。','../index.html?collection=ai#projects',-6.75,-4.4,-3.35,-6.3],
         ['知识图书馆','翻阅六个主题的 35 条笔记。','AI.html',6.75,-4.4,3.35,-6.3],
-        ['工具工坊','打开八个随手可用的开发工具。','tool.html',-6.75,3.3,-3.35,6.9],
+        ['工具工坊','打开十六个随手可用的开发工具。','tool.html',-6.75,3.3,-3.35,6.9],
         ['项目展示馆','从界面到录像，走过实际业务流程。','demo.html',6.75,3.3,3.35,6.9],
         ['成长灯塔','沿着站点，回看校园与工程经历。','../index.html#journey',-2,5.2,3.35,.3],
         ['星愿湾','隐藏坐标已解锁。向夜空的流星许个愿吧。','../index.html#wish',0,-6.6,0,12.8]
@@ -331,7 +331,7 @@
         const scale=Math.min((w-20)/width,(h-(portrait?238:190))/height);
         const middle=portrait?(unlocked()?3.2:.3):unlocked()?-.5:.3;
 
-        renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(w,h,false);
+        renderer.setPixelRatio(Math.min(devicePixelRatio,window.islandLite?1:1.75));renderer.setSize(w,h,false);
         camera.position.set(0,26,middle+29);
         camera.lookAt(0,.72,middle);
         camera.left=-w/scale/2;camera.right=-camera.left;
@@ -424,7 +424,7 @@
     function frame(now){
         if(!sceneAPI)return;
         requestAnimationFrame(frame);
-        if(document.hidden||!visible||(!dirty&&(paused||now-last<33)))return;
+        if(document.hidden||!visible||(!dirty&&(paused||now-last<(window.islandLite?50:33))))return;
         if(!paused)seconds+=Math.min(.065,(now-last)/1000);
         last=now;
         uniforms.uTime.value=seconds;

@@ -2090,6 +2090,10 @@
 
         function tick(now) {
             if (!S.running) return;
+            if (global.islandLite && lastTime && now-lastTime<40) {
+                requestAnimationFrame(tick);
+                return;
+            }
             var dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
             lastTime = now;
 
@@ -2119,7 +2123,7 @@
         function resize() {
             var w = stage.clientWidth || 1;
             var h = stage.clientHeight || 1;
-            var dpr = Math.min(global.devicePixelRatio || 1, 2);
+            var dpr = Math.min(global.devicePixelRatio || 1, global.islandLite ? 1 : 2);
             renderer.setPixelRatio(dpr);
             renderer.setSize(w, h, false);
             camera.aspect = w / h;

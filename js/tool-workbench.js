@@ -7,11 +7,32 @@
   const picker = document.getElementById('toolSelect');
   if (!sidebar || !cards.length) return;
   let category = '全部';
+  function loadList(key){
+    try{
+      const v=JSON.parse(localStorage.getItem('bayson.tools.'+key));
+      if(Array.isArray(v))return v.filter(x=>cards.some(c=>c.id===x));
+    }catch{}
+    return [];
+  }
+  const stars=new Set(loadList('stars'));
+  let recent=loadList('recent');
+  const store=(k,v)=>{try{localStorage.setItem('bayson.tools.'+k,JSON.stringify([...v]))}catch{}};
+  cards.forEach(card=>{
+    const b=document.createElement('button');
+    b.className='xt-star'; b.type='button';
+    const update=()=>{
+      b.textContent=stars.has(card.id)?'已收藏':'收藏';
+      b.setAttribute('aria-pressed',String(stars.has(card.id)));
+    };
+    b.onclick=()=>{if(stars.has(card.id))stars.delete(card.id);else stars.add(card.id);store('stars',stars);update();filterTools()};
+    card.querySelector('.tool-panel-heading').append(b);update();
+  });
   function selectTool(id, updateHash = true) {
     if (!cards.some(card => card.id === id)) return;
     cards.forEach(card => { card.hidden = card.id !== id; card.classList.toggle('is-selected', card.id === id); });
     links.forEach(link => { if (link.dataset.tool === id) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
     picker.value = id;
+    recent=[id,...recent.filter(x=>x!==id)].slice(0,6);store('recent',recent);filterTools();
     try { localStorage.setItem('blog:last-tool', id); } catch (_) {}
     if (updateHash) history.replaceState(null, '', '#' + id);
   }
@@ -20,8 +41,11 @@
     let count = 0;
     links.forEach(link => {
       const card = document.getElementById(link.dataset.tool);
-      const match = (category === '全部' || card.dataset.category === category) && (link.textContent + card.querySelector('.tool-panel-heading').textContent).toLocaleLowerCase().includes(query);
+      const match = (category === '全部' || card.dataset.category === category || (category==='收藏'&&stars.has(card.id)) || (category==='最近'&&recent.includes(card.id))) && (link.textContent + card.querySelector('.tool-panel-heading').textContent).toLocaleLowerCase().includes(query);
       link.hidden = !match;
+      link.style.order=category==='最近'?String(recent.indexOf(card.id)):'';
+      if(category==='最近'&&match)link.title='最近第 '+(recent.indexOf(card.id)+1)+' 次使用';
+      else link.removeAttribute('title');
       picker.querySelector('[value="' + card.id + '"]').hidden = !match;
       if (match) count++;
     });

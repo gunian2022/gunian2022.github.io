@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bayson Island · 陈柏贤 | 全栈开发与 AI 应用</title>
+<link rel="canonical" href="https://gunian2022.github.io/">
+<meta property="og:url" content="https://gunian2022.github.io/">
+<meta name="twitter:card" content="summary_large_image">
     <meta name="description" content="陈柏贤的个人作品集：跨境电商 ERP、AI 自动化、金融与医疗服务项目，涵盖前后端研发、Flutter 三端适配、微信生态及电子签署平台集成。">
     <meta name="theme-color" content="#f7f9fd">
     <meta property="og:type" content="website">
@@ -15,7 +18,8 @@
     <link rel="preload" href="fonts/headings.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="icon" type="image/svg+xml" href="images/sky/mark.svg">
     <link rel="stylesheet" href="css/sky.css">
-    <script src="script/sky.js" defer></script>
+    <script defer src="data/posts.js"></script>
+<script src="script/sky.js" defer></script>
     <link rel="stylesheet" href="css/blog.css">
     <script src="script/main.js" defer></script>
 <link rel="stylesheet" href="css/island-ui.css">
@@ -27,6 +31,12 @@
 <script defer src="script/life.js"></script>
 <link rel="stylesheet" href="css/guide.css">
 <script defer src="script/guide.js"></script>
+<link rel="alternate" type="application/rss+xml" title="Bayson Island · 海湾手记" href="feed.xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/sky/app-192.png">
+<link rel="stylesheet" href="css/isle.css">
+<script defer src="script/isle.js"></script>
+<script defer src="script/timeline.js"></script>
 </head>
 <body>
 <a class="sky-skip" href="#projects">跳到项目作品</a>
@@ -45,7 +55,7 @@
             </details>
             <details class="nav-group">
                 <summary>探索<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-                <div><a href="pages/room.html">3D 工作室</a><a href="pages/cases.html">项目模拟器</a><a href="pages/journal.html">技术专栏</a><a href="pages/journal.html#map">知识图谱</a><a href="pages/demo.html">项目演示</a><a href="pages/AI.html">小技能 · 知识手册</a><a href="pages/tool.html">小工具 · 工具箱</a><a href="pages/semantic-space.html">内容小屋</a><a href="pages/islands.html">知识群岛</a><a href="pages/now.html">此刻 · Now</a></div>
+                <div><a href="#world">岛屿地图</a><a href="#book">旅行纪念册</a><a href="pages/room.html">3D 工作室</a><a href="pages/cases.html">项目模拟器</a><a href="pages/journal.html">技术专栏</a><a href="pages/journal.html#map">知识图谱</a><a href="pages/demo.html">项目演示</a><a href="pages/AI.html">小技能 · 知识手册</a><a href="pages/tool.html">小工具 · 工具箱</a><a href="pages/semantic-space.html">内容小屋</a><a href="pages/islands.html">知识群岛</a><a href="pages/now.html">此刻 · Now</a></div>
             </details>
         </div>
         <div class="nav-actions">
@@ -399,7 +409,11 @@
 
         <section class="section" id="practice" aria-labelledby="practiceTitle">
             <h2 class="section-title" id="practiceTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v17h16V11M10 15l1-4 9-9 3 3-9 9Z"/></svg>实践笔记 <small>Notes</small></h2>
-            <a class="bay-jump" href="pages/journal.html">阅读技术专栏 ↗</a><div class="practice-grid">
+            <a class="bay-jump" href="pages/journal.html">阅读技术专栏 ↗</a><details class="isle-essays"><summary>海湾手记 · 五篇复盘</summary>
+                <a href="pages/essay-erp.html">重建 ERP 核算</a><a href="pages/essay-video.html">AI 视频批处理</a>
+                <a href="pages/essay-listing.html">多渠道上架</a><a href="pages/essay-house.html">把知识装进小屋</a>
+                <a href="pages/essay-island.html">静态博客里的天气</a>
+            </details><div class="practice-grid">
                 <a class="practice-card" href="#projErp" aria-label="查看境外电商 SaaS 系统项目案例">
                     <div class="practice-card-top"><span class="practice-index">01</span><span class="practice-type">系统接管 · 自动化核算</span><span class="practice-arrow" aria-hidden="true">↗</span></div>
                     <h3>把每月 30 分钟的手工核算，做成一键 3.5 分钟</h3>
@@ -928,7 +942,7 @@
                 <div class="contact-invitation-actions"><a class="contact-github" href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer">在 GitHub 找到我 <span aria-hidden="true">↗</span></a><button class="contact-copy" type="button" id="copyGithub" hidden>复制 GitHub 地址 <span aria-hidden="true">⧉</span></button><p class="contact-copy-status" id="contactCopyStatus" role="status" aria-live="polite"></p><p class="contact-channel-note">邮箱暂未公开，欢迎先通过 GitHub 交流。</p><a class="contact-address" href="https://github.com/gunian2022" target="_blank" rel="noopener noreferrer">github.com/gunian2022</a></div>
             </div>
         </section>
-        <footer>© 2026 Bayson Island <a href="#top">回到顶部 ↑</a></footer>
+        <footer>© 2026 Bayson Island <a href="404.html">迷路小岛</a> <a href="#top">回到顶部 ↑</a></footer>
     </div>
 </main>
 <dialog class="project-image-dialog" id="erpImageDialog" aria-labelledby="erpImageDialogTitle">

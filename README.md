@@ -23,6 +23,7 @@
 | [First visit · 初次来访](https://gunian2022.github.io/pages/profile.html?tour=first) | ~8 min | Meet me, browse a project, run an ERP calculation, read the case study and see what I’m working on. |
 | [Technical tour · 技术探访](https://gunian2022.github.io/pages/cases.html?tour=tech#projAssistant) | ~12 min | Test document retrieval, explore the 3D content house and try a developer tool. |
 | [Island walk · 小岛漫游](https://gunian2022.github.io/pages/room.html?tour=roam) | ~9 min | Visit the studio, follow links in the knowledge graph and sail between islands. |
+| [Recruiter tour · 招聘官专线](https://gunian2022.github.io/pages/profile.html?tour=hire#intro) | ~3 min | Review three projects, skills, work history and a printable résumé. |
 
 ## 👨‍💻 About Me
 
@@ -37,7 +38,7 @@
 **Graduation Year**: 2026
 **University**: Guangzhou Commerce University
 **Major**: Software Engineering
-**Location**: Guangzhou, China
+**Location**: Shenzhen, China
 **Focus Areas**: AI Product Development, Automation Systems, Agent Platforms
 **Experience Stats**: 3+ years in AI development, 10+ projects completed, 5+ hackathons participated
 
@@ -81,7 +82,7 @@
 ## 💼 Professional Experience
 
 ### AI Product Development Engineer
-**Guangzhou Zhiyong Kaiwu AI Technology Co., Ltd.** | *June 2025 - March 2026*
+**Guangzhou Zhiyong Kaiwu AI Technology Co., Ltd.** | *June 2025 - May 2026*
 
 - 🤝 Collaborated with former Microsoft Chief Technology Experts to develop **Agent Foundry** (Agent Building Platform)
 - 📦 Delivered AI solutions across software, manufacturing, and materials industries

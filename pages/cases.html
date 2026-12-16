@@ -4,12 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>项目模拟器 · Bayson Island</title>
+<link rel="canonical" href="https://gunian2022.github.io/pages/cases.html">
+<meta property="og:url" content="https://gunian2022.github.io/pages/cases.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="项目模拟器 · Bayson Island">
+<meta property="og:description" content="尝试 bayson 的七个工程项目，在浏览器里用演示数据走完业务流程。">
+<meta property="og:image" content="https://gunian2022.github.io/images/essays/erp.jpg">
 <meta name="description" content="尝试 bayson 的七个工程项目，在浏览器里用演示数据走完业务流程。">
 <link rel="icon" href="../images/sky/mark.svg">
 <link rel="stylesheet" href="../css/sky.css">
 <link rel="stylesheet" href="../css/island-ui.css">
 <link rel="stylesheet" href="../css/life.css">
 <link rel="stylesheet" href="../css/cases.css">
+<script defer src="../data/posts.js"></script>
 <script defer src="../script/sky.js"></script>
 <script defer src="../script/island-ui.js"></script>
 <script defer src="../script/life.js"></script>
@@ -17,6 +25,11 @@
 <script defer src="../script/guide.js"></script>
 
 <script defer src="../script/cases.js"></script>
+<link rel="alternate" type="application/rss+xml" title="Bayson Island · 海湾手记" href="../feed.xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../images/sky/app-192.png">
+<link rel="stylesheet" href="../css/isle.css">
+<script defer src="../script/isle.js"></script>
 </head>
 <body class="sky-inner bay-page bay-cases">
 <a class="sky-skip" href="#main">跳到主要内容</a>
@@ -52,15 +65,18 @@
 </dialog>
 <main class="sky-wrap" id="main">
 
-<div class="case-lead"><div><p class="bay-kicker">INTERACTIVE CASES　/　01 — 07</p><h1>工程现场</h1></div><p>选择一个项目，试着改变它的输入。<br>均为本地交互模拟，使用虚构的演示数据。</p></div>
+<div class="case-lead"><div><p class="bay-kicker">INTERACTIVE CASES　/　01 — 07</p><h1>项目实验室</h1></div><p>选择一个项目，试着改变它的输入。<br>均为本地交互模拟，使用虚构的演示数据。</p></div>
 <div class="lab-board"><nav id="labTabs" aria-label="切换项目"></nav>
 <div class="lab-detail">
 <div class="lab-header"><div><small id="labKey"></small><h2 id="labName"></h2></div><a id="labOrigin">查看案例 ↗</a></div>
+<div class="lab-controls"><button id="labGood">正常预设</button><button id="labBad">异常预设</button><span id="labTransport"><select id="labSpeed" aria-label="执行速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="labPause" disabled>暂停</button><button id="labReplay">重播</button></span></div>
+<p class="lab-note" id="labTip"></p>
 <div id="labFlow"></div>
 <div id="bench"></div>
 <div class="lab-base"><span id="labState" role="status">等待操作</span><button id="labReset">重置示例</button></div>
 </div></div>
 
+<section class="lab-review"><div><h2>实验记录</h2><div id="labResults"></div><details open><summary>执行日志</summary><ol id="labLog"></ol></details></div><div><h2>架构与数据流</h2><div id="labNodes"></div><p id="labRule"></p><small>模拟流程示意 · 仅展示最近两次结果</small></div></section>
 </main>
 <footer class="sky-wrap"><span>© 2026 Bayson Island</span><a href="../index.html">返回首页 ↗</a></footer>
 </body>

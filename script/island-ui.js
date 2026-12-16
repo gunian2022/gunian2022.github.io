@@ -12,7 +12,7 @@
     };
     const awards = {
         cat:'橘猫朋友', flight:'纸飞机驾驶员', terminal:'命令行访客', wish:'星愿收藏家',
-        pixel:'像素漫游者', cases:'项目观察员', map:'群岛领航员', secret:'神秘海域', owl:'深夜来客'
+        pixel:'像素漫游者', cases:'项目观察员', map:'群岛领航员', secret:'神秘海域', owl:'深夜来客',engineer:'技术探索者',sail:'航海家',resident:'小岛居民',hiker:'巡岛旅人',weather:'追光者'
     };
     let saved = [];
     try { saved = JSON.parse(local('awards')); } catch {}
@@ -92,7 +92,7 @@
         '<div class="term-wrap"><div class="term-log" role="log"></div><form><label for="termCommand">bayson ~ $</label><input id="termCommand" autofocus autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="输入命令，help 查看帮助"><button>↵</button></form></div>');
     const field=$('#termCommand'), log=$('.term-log');
     const commands={
-        help:['列出命令'],whoami:['个人名片'],about:['关于我','index.html#about'],projects:['项目作品','index.html#projects'],
+        tour:['游客导航','index.html#tour'],world:['岛屿地图','index.html#world'],book:['旅行纪念册','index.html#book'],timeline:['成长时间轴','index.html#journey'],garden:['数字花园','pages/journal.html'],data:['本机数据','index.html#storage'],help:['列出命令'],whoami:['个人名片'],about:['关于我','index.html#about'],projects:['项目作品','index.html#projects'],
         skills:['技术栈','index.html#skills'],blog:['知识手册','pages/AI.html'],tools:['开发工具','pages/tool.html'],
         contact:['联系我','index.html#contact'],journey:['成长地图','index.html#journey'],now:['此刻','pages/now.html'],
         islands:['知识群岛','pages/islands.html'],house:['内容小屋','pages/semantic-space.html'],

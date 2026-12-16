@@ -24,6 +24,7 @@
 
 | 日期 | 页面 | 类型 | 一句话说明 |
 | --- | --- | --- | --- |
+| 2026-12-16 | 公开页面、规范库与六个新页面 | 修改 | 四条路线、岛屿地图、项目实验室、16 个工具、设计工作台 3.0、数字花园、离线阅读与自动检查 |
 | 2026-12-16 | 首页及 10 个公开内页 | 修改 | 增加游客导航、三条主题路线、逐站提示、跳站和本机续游 |
 | 2026-12-16 | 项目模拟器 | 修改 | 智能家居、材料分析、AI 助手和商品上架支持自动分步演示，业务协作保留手动切换角色 |
 | 2026-12-16 | 首页 | 修改 | 加入四季、节日、橘猫养成、快速了解我和模拟器入口，保持工作经历与头像彩蛋 |
@@ -43,7 +44,6 @@
 | 2026-12-16 | 知识群岛 | 新增 | 六座 Three.js 小岛支持航行、夜航、隐藏坐标和无 WebGL 的简易航线图 |
 | 2026-12-16 | 此刻 · Now | 新增 | 近况、年度目标与更新日志，可编辑本机副本和导出公开数据 |
 | 2026-12-16 | 前端设计规范库 | 修改 | 规范库首屏可直达设计工作台，更新系统规范实景缩略图 |
-| 2026-12-16 | 系统级规范 | 修改 | 新增主题、组件和动效工作台，支持设备预览、对比、源码下载与提示词 |
 
 ---
 
@@ -53,6 +53,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 游客导航 2.0、登岛票、十处地标、纪念册、时间轴与本机数据管理，同步分享卡片与标准地址 | index.html、script/timeline.js、README.md、script/build-island.mjs、script/check-site.py、.github/workflows/check.yml、robots.txt、sitemap.xml、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/01-home.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 首页新增灯塔导览卡和三条推荐路线，支持直达站点与继续游览，仓库 README 增加入站链接 | README.md、index.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/01-home.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 加入四季、节日、橘猫养成、快速了解我和模拟器入口，保持工作经历与头像彩蛋 | index.html、css/life.css、script/life.js、script/island-ui.js、script/sky.js、script/stories.js | docs/design/pages/01-home.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 深圳湾五时段、七个项目流程、六站成长地图及互动彩蛋，保留头像三连击和原经历 | index.html、css/shore.css、script/shore.js、script/stories.js、images/sky/pixel.svg、css/island-ui.css、script/island-ui.js、images/sky/mark.svg | docs/design/pages/01-home.md、docs/design/README.md | Codex |
@@ -74,6 +75,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 放映剧院接入地图、路线返回、手记全文检索和旅行记录，同步分享卡片与标准地址 | pages/demo.html、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/02-demo.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 初次来访第 2 站，提示查看跨境 ERP 的第 4 张截图 | pages/demo.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/02-demo.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 放映室增加交互模拟器、专栏导航和开幕转场 | pages/demo.html、css/life.css、script/life.js、script/island-ui.js、script/sky.js | docs/design/pages/02-demo.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 放映室接入群岛和近况导航、旅行护照、终端及休息人物签名 | pages/demo.html、css/island-ui.css、script/island-ui.js、images/sky/mark.svg | docs/design/pages/02-demo.md、docs/design/README.md | Codex |
@@ -87,6 +89,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 工具箱新增八项本地工具，支持收藏和最近六项记录，同步分享卡片与标准地址 | pages/tool.html、js/extra-tools.js、js/tool-workbench.js、css/tool-workbench.css、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/03-tool.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 技术探访第 5 站，可结束游览或更换路线 | pages/tool.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/03-tool.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 工具箱接入新版探索导航、搜索、橘猫和转场 | pages/tool.html、css/life.css、script/life.js、script/island-ui.js、script/sky.js | docs/design/pages/03-tool.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 工具箱增加群岛和近况入口、旅行护照、终端及编程人物签名 | pages/tool.html、css/island-ui.css、script/island-ui.js、images/sky/mark.svg | docs/design/pages/03-tool.md、docs/design/README.md | Codex |
@@ -100,6 +103,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 关联笔记增加手记反向链接，知识手册可离线阅读，同步分享卡片与标准地址 | pages/AI.html、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/04-ai-knowledge.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 技术探访第 4 站，从代理规则收藏前往工具箱 | pages/AI.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/04-ai-knowledge.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 增加图谱入口、阅读陪伴、翻页转场和文章检索 | pages/AI.html、css/life.css、script/life.js、script/island-ui.js、script/sky.js | docs/design/pages/04-ai-knowledge.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 手册增加群岛和近况入口、旅行护照、终端及阅读人物签名 | pages/AI.html、css/island-ui.css、script/island-ui.js、images/sky/mark.svg | docs/design/pages/04-ai-knowledge.md、docs/design/README.md | Codex |
@@ -164,6 +168,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 设计规范库入口更新为设计工作台 3.0，沿用密码门 | pages/frontend-style.html | docs/design/pages/10-frontend-style.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 更新设计工作台 2.0 入口与实景封面 | pages/frontend-style.html、images/library/spec.jpg | docs/design/pages/10-frontend-style.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 规范库首屏可直达设计工作台，更新系统规范实景缩略图 | pages/frontend-style.html、images/library/spec.jpg | docs/design/pages/10-frontend-style.md、docs/design/README.md | Codex |
 | 2026-12-16 | 重构 | 设计库展示九类示例，提供网格与列表、实际页面缩略图和 18 套医疗演示 | pages/frontend-style.html、pages/css/atlas.css、css/entry.css、pages/css/frontend-doccure.css、pages/js/frontend-library.js、pages/js/frontend-doccure.js、pages/js/frontend-doccure-css.js、images/library/stack.svg、images/sky/plane.svg、images/library/finance.jpg、images/library/spec.jpg、images/library/ERP.jpg、images/library/CRM.jpg、images/library/SOP.jpg、images/library/BI.jpg、images/library/OA.jpg、images/library/FIN.jpg | docs/design/pages/10-frontend-style.md、docs/design/README.md | Codex |
@@ -184,6 +189,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 工作台新增按钮状态、可用性检查、JSON 导入与 React、Vue 组件示例 | pages/frontend-spec.html、pages/css/playground.css、pages/js/playground.js | docs/design/pages/12-frontend-spec.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 设计工作台新增六套风格、排版与曲线、拖放布局、检查、收藏和 JSON 令牌 | pages/frontend-spec.html、pages/css/playground.css、pages/js/playground.js | docs/design/pages/12-frontend-spec.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 新增主题、组件和动效工作台，支持设备预览、对比、源码下载与提示词 | pages/frontend-spec.html、pages/css/playground.css、pages/js/playground.js | docs/design/pages/12-frontend-spec.md、docs/design/README.md | Codex |
 | 2026-12-16 | 重构 | 设计令牌调试台新增参数复位，保留实时预览、复制与 13 节规范 | pages/frontend-spec.html、pages/css/atlas.css、pages/js/frontend-token-lab.js、images/library/stack.svg | docs/design/pages/12-frontend-spec.md、docs/design/README.md | Codex |
@@ -251,6 +257,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 内容小屋增加画质档位、旅行中心及站内搜索，同步分享卡片与标准地址 | pages/semantic-space.html、js/semantic-engine.js、script/quality.js、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/19-semantic-space.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 技术探访第 2 站和小岛漫游第 3 站，分别引导检索和拆解 | pages/semantic-space.html、css/guide.css、script/guide.js、images/sky/guide.svg | docs/design/pages/19-semantic-space.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 小屋接入镜头转场，页脚可打开知识图谱 | pages/semantic-space.html、css/life.css、script/life.js | docs/design/pages/19-semantic-space.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 小屋顶栏增加知识群岛入口，原有拆解与检索继续可用 | pages/semantic-space.html | docs/design/pages/19-semantic-space.md、docs/design/README.md | Codex |
@@ -266,6 +273,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 知识群岛增加画质档位、旅行中心、站内搜索与星空邮局直达，同步分享卡片与标准地址 | pages/islands.html、js/voyage.js、script/quality.js、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/20-islands.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 小岛漫游第 4 站，提示夜航与漂流瓶，支持结束游览 | pages/islands.html、css/guide.css、script/guide.js、images/sky/guide.svg | docs/design/pages/20-islands.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 增加海洋动物、航海志、纪念品、明信片与时光邮局 | pages/islands.html、css/life.css、script/life.js、script/island-ui.js、css/voyage.css、js/voyage.js、js/logbook.js | docs/design/pages/20-islands.md、docs/design/README.md | Codex |
 | 2026-12-16 | 新增 | 六座 Three.js 小岛支持航行、夜航、隐藏坐标和无 WebGL 的简易航线图 | pages/islands.html、css/voyage.css、js/voyage.js、css/island-ui.css、script/island-ui.js、images/sky/mark.svg | docs/design/pages/20-islands.md、docs/design/README.md | Codex |
@@ -276,6 +284,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 此刻页同步上线内容，阅读记录为空时单列推荐阅读，同步分享卡片与标准地址 | pages/now.html、script/now.js、data/now.js、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/21-now.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 初次来访第 5 站，查看近况后可换线或回首页 | pages/now.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/21-now.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 近况页同步新导航与文章搜索，支持橘猫阅读陪伴 | pages/now.html、css/life.css、script/life.js、script/island-ui.js、script/sky.js | docs/design/pages/21-now.md、docs/design/README.md | Codex |
 | 2026-12-16 | 新增 | 近况、年度目标与更新日志，可编辑本机副本和导出公开数据 | pages/now.html、css/now.css、script/now.js、data/now.js、images/sky/desk.svg、css/island-ui.css、script/island-ui.js、images/sky/mark.svg | docs/design/pages/21-now.md、docs/design/README.md | Codex |
@@ -286,6 +295,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 海湾工作室支持自动、省电与精细画质，进入地图和旅行纪念册，同步分享卡片与标准地址 | pages/room.html、script/room.js、script/quality.js、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/22-room.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 小岛漫游第 1 站，引导体验窗户、橘猫与知识图谱 | pages/room.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/22-room.md、docs/design/README.md | Codex |
 | 2026-12-16 | 新增 | 在三维房间里探索九个物件，切换昼夜、旋转视角和玩接信游戏 | pages/room.html、css/room.css、script/room.js、css/life.css、script/life.js、script/island-ui.js、script/sky.js | docs/design/pages/22-room.md、docs/design/README.md | Codex |
 
@@ -295,6 +305,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 七个实验支持预设、执行日志、数据流与结果对比，自动项目可调速和回放，同步分享卡片与标准地址 | pages/cases.html、script/cases.js、css/cases.css、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/23-cases.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 初次来访第 3 站进入跨境 ERP，技术探访第 1 站进入 AI 助手 | pages/cases.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/23-cases.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 智能家居、材料分析、AI 助手和商品上架点击后自动推进并显示中间结果，重置或切换项目可中断，业务协作保留手动操作 | script/cases.js、css/cases.css | docs/design/pages/23-cases.md、docs/design/README.md | Codex |
 | 2026-12-16 | 新增 | 七个独立的本机业务演示，支持调整输入、观察结果及回到案例 | pages/cases.html、css/cases.css、script/cases.js、css/life.css、script/life.js、script/island-ui.js、script/sky.js | docs/design/pages/23-cases.md、docs/design/README.md | Codex |
@@ -305,6 +316,7 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 三分钟招聘官专线分为五站，代表项目可展开，保留完整打印简历，同步分享卡片与标准地址 | pages/profile.html、css/profile.css、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/24-profile.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 初次来访第 1 站，读完个人与项目速览可前往项目演示 | pages/profile.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/24-profile.md、docs/design/README.md | Codex |
 | 2026-12-16 | 新增 | 简历速览、工程技能树、七个案例和打印版 | pages/profile.html、css/profile.css、script/profile.js、css/life.css、script/life.js、script/island-ui.js、script/sky.js | docs/design/pages/24-profile.md、docs/design/README.md | Codex |
 
@@ -314,12 +326,61 @@
 
 | 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 修改 | 数字花园提供年份、收藏、历史、续读、代码复制、引用和 RSS，同步分享卡片与标准地址 | pages/journal.html、script/journal.js、css/journal.css、script/build-island.mjs、data/semantic-space/space.js、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/25-journal.md、docs/design/README.md | Codex |
 | 2026-12-16 | 修改 | 游客导航 · 三条路线分别进入核算复盘、小屋手记和知识图谱，专注阅读时隐藏导览 | pages/journal.html、css/guide.css、script/guide.js、images/sky/guide.svg、css/life.css | docs/design/pages/25-journal.md、docs/design/README.md | Codex |
 | 2026-12-16 | 新增 | 五篇工程手记、阅读进度和关联 47 份内容的可交互知识图谱 | pages/journal.html、css/journal.css、script/journal.js、images/essays/erp.jpg、images/essays/video.jpg、images/essays/listing.jpg、images/essays/house.jpg、images/essays/island.jpg、css/life.css、script/life.js、script/island-ui.js、script/sky.js | docs/design/pages/25-journal.md、docs/design/README.md | Codex |
 
 ---
 
-## 27. 示例：一次合格的变更记录
+## 27. 从 30 分钟到 3.5 分钟，一次 ERP 核算的重建
+
+| 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 新增 | 面对一套没有源码、没有文档的跨境系统，我先追踪一笔账如何变成一张报表。真正耗时的部分藏在按下核算按钮之前。 | pages/essay-erp.html、images/essays/erp.jpg、script/journal.js、css/journal.css、data/semantic-space/space.js、script/build-island.mjs、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/26-essay-erp.md、docs/design/README.md | Codex |
+
+---
+
+## 28. AI 视频生成，怎样让一批任务跑完
+
+| 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 新增 | 当多个生成服务共用一个工作台，进度条背后需要回答三个问题。谁在等待、谁在运行、哪一条值得重试？ | pages/essay-video.html、images/essays/video.jpg、script/journal.js、css/journal.css、data/semantic-space/space.js、script/build-island.mjs、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/27-essay-video.md、docs/design/README.md | Codex |
+
+---
+
+## 29. 同一件商品，怎样走向三个不同的渠道
+
+| 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 新增 | 把商品维护和渠道校验分开，一件棉衫就能讲清多平台上架时值得保留的差异。 | pages/essay-listing.html、images/essays/listing.jpg、script/journal.js、css/journal.css、data/semantic-space/space.js、script/build-island.mjs、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/28-essay-listing.md、docs/design/README.md | Codex |
+
+---
+
+## 30. 把 83 个片段装进一间可以拆开的房子
+
+| 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 新增 | 一间内容小屋既能解释资料来自哪里，也能让人看到检索结果为什么有些进了上下文，有些留在门外。 | pages/essay-house.html、images/essays/house.jpg、script/journal.js、css/journal.css、data/semantic-space/space.js、script/build-island.mjs、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/29-essay-house.md、docs/design/README.md | Codex |
+
+---
+
+## 31. 在静态博客里搭一座会变天的岛
+
+| 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 新增 | 从海湾第一缕晨光，到工作室亮起的小灯。把时间、空间和浏览习惯交给几个彼此独立的状态。 | pages/essay-island.html、images/essays/island.jpg、script/journal.js、css/journal.css、data/semantic-space/space.js、script/build-island.mjs、css/isle.css、script/isle.js、data/posts.js、script/sky.js、script/guide.js、css/guide.css、script/life.js、script/island-ui.js、manifest.webmanifest、images/sky/app-192.png、images/sky/app-512.png、feed.xml、sw.js、offline-assets.js | docs/design/pages/30-essay-island.md、docs/design/README.md | Codex |
+
+---
+
+## 32. 迷路小岛
+
+| 日期 | 类型 | 变更内容 | 影响文件 | 同步文档 | 记录人 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | 新增 | 未找到页面或离线未缓存时，引导返回首页与离线书架。 | 404.html、images/sky/guide.svg、images/sky/mark.svg、sw.js、offline-assets.js | docs/design/pages/31-404.md、docs/design/README.md | Codex |
+
+---
+
+## 33. 示例：一次合格的变更记录
 
 需求：把首页首屏主按钮文案从「探索项目案例」改为「查看项目作品」。
 

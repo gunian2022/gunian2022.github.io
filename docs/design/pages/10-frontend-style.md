@@ -118,7 +118,7 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
-| 工作台 | 设计工作台 2.0 ↗ | .hub-shortcuts a | 锚点直达 | frontend-spec.html#playground |
+| 工作台 | 设计工作台 3.0 ↗ | .hub-shortcuts a | 锚点直达 | frontend-spec.html#playground |
 | 示例目录 | 列表视图 / 网格视图 | `.layout-switch` | 改变卡片布局，保留检索条件 | 本页 |
 | 密码门 | 进入 | `#gateBtn` | 校验密码 | 本页 |
 | 返回首页 | ← 返回首页 | `.hub-back` | 跳转 | `../index.html` |
@@ -133,6 +133,7 @@
 
 ## 8. 交互与状态
 
+- 设计规范库入口更新为设计工作台 3.0，沿用密码门。
 - 通过原有密码门后，首屏可直接打开设计工作台。
 - 医疗分组显示快速入口。18 套首页使用 `frontend-doccure.js`，配色、对比、组件与源码视图共用选择状态。独立预览的 `frontend-doccure-css.js` 与 CSS 同步。
 

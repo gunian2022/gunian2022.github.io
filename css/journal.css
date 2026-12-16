@@ -75,3 +75,15 @@
  #graph text{font-size:21px}
  #zoom{right:12px;bottom:10px}
 }
+
+#garden:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:18px 0 25px}
+#gardenCount,.garden-meta{font-size:14px;color:var(--muted)}
+#starStory[aria-pressed="true"]{background:var(--tint);color:var(--blue)}
+#essay .code-line{display:block;min-height:1.8em}
+#essay .code-line:before{content:attr(data-line);display:inline-block;width:2.2em;color:#95accf;user-select:none}
+#essay .garden-links{display:grid;gap:10px;border-top:1px solid var(--line);margin-top:32px;font-size:15px}
+#essay .garden-links h2{font-size:20px}
+#essay .garden-links summary{cursor:pointer}
+#essay .garden-links p{font-size:14px}
+a.garden-back{display:inline-block;font-size:14px;font-weight:600;padding:8px 10px;border-radius:10px;margin:6px 4px;background:var(--tint);color:var(--blue)}
+@media(max-width:500px){#column>.bay-actions{flex-wrap:wrap}#column>.bay-actions button{padding:6px 8px;font-size:12px;min-height:42px}}

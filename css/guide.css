@@ -225,3 +225,14 @@ html:has(#tourGuide[open]){overflow:hidden}
     @keyframes tour-in{from{transform:translateY(10px);opacity:.6}}
 }
 @media print{#tourInvite,#tourGuide,.tour-strip,#tourOpen{display:none!important}}
+
+.tour-options{grid-template-columns:repeat(4,1fr)}
+#tourGuide .tour-options button{gap:5px;font-size:13px}
+.tour-strip .tour-back{color:var(--tour-ink);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#tourGuide .tour-extras{display:flex;justify-content:space-between;padding:0 var(--tour-gap);background:var(--paper)}
+#tourGuide .tour-extras button{color:var(--tour-ink);font-size:13px;font-weight:600;min-height:44px}
+#tourMini{position:fixed;z-index:30;bottom:calc(14px + env(safe-area-inset-bottom));left:12px;width:45px;height:45px;border-radius:50%;background:var(--tour-action);color:white;border:2px solid white;box-shadow:0 4px 12px #1235;cursor:pointer}
+#tourMini:not([hidden]){display:grid;place-items:center}
+body.focus-reading #tourMini,body:has(dialog[open]) #tourMini,#tourMini[hidden]{display:none}
+@media(max-width:590px){#tourGuide .tour-options{grid-template-columns:1fr 1fr}#tourGuide .tour-options svg{display:block}}
+@media print{#tourMini{display:none!important}}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Bayson Island · 海湾手记</title><description>项目复盘与工程实践</description>
+<link>https://gunian2022.github.io/pages/journal.html</link><language>zh-cn</language>
+<atom:link href="https://gunian2022.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>从 30 分钟到 3.5 分钟，一次 ERP 核算的重建</title><link>https://gunian2022.github.io/pages/essay-erp.html</link><guid>https://gunian2022.github.io/pages/essay-erp.html</guid>
+<pubDate>Wed, 16 Dec 2026 04:00:00 GMT</pubDate><description>面对一套没有源码、没有文档的跨境系统，我先追踪一笔账如何变成一张报表。真正耗时的部分藏在按下核算按钮之前。</description></item>
+<item><title>AI 视频生成，怎样让一批任务跑完</title><link>https://gunian2022.github.io/pages/essay-video.html</link><guid>https://gunian2022.github.io/pages/essay-video.html</guid>
+<pubDate>Wed, 16 Dec 2026 04:00:00 GMT</pubDate><description>当多个生成服务共用一个工作台，进度条背后需要回答三个问题。谁在等待、谁在运行、哪一条值得重试？</description></item>
+<item><title>同一件商品，怎样走向三个不同的渠道</title><link>https://gunian2022.github.io/pages/essay-listing.html</link><guid>https://gunian2022.github.io/pages/essay-listing.html</guid>
+<pubDate>Wed, 16 Dec 2026 04:00:00 GMT</pubDate><description>把商品维护和渠道校验分开，一件棉衫就能讲清多平台上架时值得保留的差异。</description></item>
+<item><title>把 83 个片段装进一间可以拆开的房子</title><link>https://gunian2022.github.io/pages/essay-house.html</link><guid>https://gunian2022.github.io/pages/essay-house.html</guid>
+<pubDate>Wed, 16 Dec 2026 04:00:00 GMT</pubDate><description>一间内容小屋既能解释资料来自哪里，也能让人看到检索结果为什么有些进了上下文，有些留在门外。</description></item>
+<item><title>在静态博客里搭一座会变天的岛</title><link>https://gunian2022.github.io/pages/essay-island.html</link><guid>https://gunian2022.github.io/pages/essay-island.html</guid>
+<pubDate>Wed, 16 Dec 2026 04:00:00 GMT</pubDate><description>从海湾第一缕晨光，到工作室亮起的小灯。把时间、空间和浏览习惯交给几个彼此独立的状态。</description></item>
+</channel></rss>

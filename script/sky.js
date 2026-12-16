@@ -2,8 +2,8 @@
 (() => {
     const nav = document.querySelector('#siteNav');
     const home = !!document.querySelector('#projects');
-    const links = [...nav.querySelectorAll('.nav-links a')];
-    const groups = [...nav.querySelectorAll('details')];
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const groups = [...document.querySelectorAll('#siteNav details')];
     const toggle = document.querySelector('#navToggle');
     const theme = document.querySelector('#themeSwitch');
     const search = document.querySelector('#siteSearch');
@@ -17,14 +17,15 @@
         document.documentElement.classList.toggle('night', dark);
         theme.setAttribute('aria-label', dark ? '切换至浅色模式' : '切换至深色模式');
     }
-    try { setTheme(localStorage.getItem('bayson.theme') === 'dark'); } catch {}
-    theme.addEventListener('click', () => {
+    if (theme) try { setTheme(localStorage.getItem('bayson.theme') === 'dark'); } catch {}
+    theme?.addEventListener('click', () => {
         const dark = !document.documentElement.classList.contains('night');
         setTheme(dark);
         try { localStorage.setItem('bayson.theme', dark ? 'dark' : 'light'); } catch {}
     });
 
     function closeMenus() {
+        if(!nav)return;
         nav.classList.remove('menu-open');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', '展开菜单');
@@ -33,7 +34,7 @@
     groups.forEach(group => group.addEventListener('toggle', () => {
         if (group.open) groups.forEach(other => { if (other !== group) other.open = false; });
     }));
-    toggle.addEventListener('click', () => {
+    toggle?.addEventListener('click', () => {
         if (nav.classList.contains('menu-open')) return closeMenus();
         nav.classList.add('menu-open');
         links[0].focus({preventScroll:true});
@@ -41,10 +42,10 @@
         toggle.setAttribute('aria-label', '收起菜单');
     });
     document.addEventListener('click', event => {
-        if (!nav.contains(event.target) || event.target.closest('a')) closeMenus();
+        if (!nav||!nav.contains(event.target) || event.target.closest('a')) closeMenus();
         else if (!event.target.closest('details')) groups.forEach(group => group.open = false);
     });
-    nav.addEventListener('focusout', event => {
+    nav?.addEventListener('focusout', event => {
         if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeMenus();
     });
     document.addEventListener('keydown', event => {
@@ -53,14 +54,14 @@
             if (active) {
                 active.open = false;
                 active.querySelector('summary').focus();
-            } else if (nav.classList.contains('menu-open')) {
+            } else if (nav?.classList.contains('menu-open')) {
                 closeMenus();
                 toggle.focus();
             }
         }
     });
     if (home) {
-        const items = links.filter(a => a.hash && a.pathname === location.pathname).map(a => [a, document.querySelector(a.hash)]);
+        const items = links.filter(a => a.hash && a.pathname === location.pathname).map(a => [a, document.querySelector(a.hash)]).filter(([,section]) => section);
         const progress = document.querySelector('#scrollProgress');
         let last;
         function track() {
@@ -100,14 +101,28 @@
     const local = home ? files[0] : files.find(file => location.pathname.endsWith('/'+file));
     index(document, local || 'pages/demo.html');
     links.filter(a => !a.hash || a.hash === "#map" || a.hash === "#tree").forEach(a => entries.push({label:a.textContent, kind:'探索', url:a.href, text:a.textContent.toLowerCase()}));
-    const stories=[
-        ['erp','从 30 分钟到 3.5 分钟，一次 ERP 核算的重建'],
-        ['video','AI 视频生成，怎样让一批任务跑完'],
-        ['listing','同一件商品，怎样走向三个不同的渠道'],
-        ['house','把 83 个片段装进一间可以拆开的房子'],
-        ['island','在静态博客里搭一座会变天的岛']
+    const stories=window.IslandPosts||[];
+    stories.forEach(p=>entries.push({label:p.title,kind:'技术专栏',url:new URL('pages/essay-'+p.id+'.html',base),text:['技术专栏',p.title,p.category,p.lead,...p.parts.flat()].join(' ').toLowerCase()}));
+    const quick=[
+        ['游客导航','index.html#tour','初次来访 技术探访 小岛漫游 招聘官专线 导览 继续游览 路线'],
+        ['岛屿地图','index.html#world','地图 世界 航线 码头'],
+        ['旅行纪念册','index.html#book','成就 橘猫日记 居民证 壁纸'],
+        ['本机数据','index.html#storage','数据备份 恢复 安装 离线'],
+        ['成长时间轴','index.html#journey','技术成长 经历 年份'],
+        ['技术文章归档','pages/journal.html','RSS 收藏 阅读历史 订阅'],
+        ['简历与联系','pages/profile.html#connect','PDF 简历 下载 招聘官'],
+        ['内容小屋 · 语义检索','pages/semantic-space.html','智能实验室 Three.js 片段'],
+        ['知识群岛 · 航海','pages/islands.html','漂流瓶 航海志'],
+        ['时光邮局','pages/islands.html#mail','未来 信件'],
+        ['3D 工作室 · 接信游戏','pages/room.html#game','橘猫 工作室'],
+        ['此刻更新','pages/now.html','最近 近况 动态']
     ];
-    stories.forEach(([hash,label])=>entries.push({label,kind:'技术专栏',url:new URL('pages/journal.html#'+hash,base),text:'技术专栏 '+label.toLowerCase()}));
+    for(const [label,path,words] of quick)entries.push({label,kind:'直达',url:new URL(path,base),text:(label+' '+words).toLowerCase()});
+    const experiments=['跨境 ERP','AI 视频','智能家居','材料分析','AI 助手','商品上架','业务协作'];
+    ['Erp','Video','Guimi','Battery','Assistant','AutoListing','Insurance'].forEach((name,i)=>{
+        const label=experiments[i]+' · 模拟器';
+        entries.push({label,kind:'实验室',url:new URL('pages/cases.html#proj'+name,base),text:(label+' 项目实验室 '+['核算退款','队列','语音控制','权重','核算退款 检索','渠道','保险 角色'][i]).toLowerCase()});
+    });
     let loading = false;
     const missing = new Set(files.filter(file => file !== local));
     async function loadIndex() {
@@ -127,11 +142,11 @@
         render();
     }
     function render() {
-        const query = input.value.trim().toLowerCase();
+        const query = input.value.trim().toLowerCase().replace(/^[>＞]/,'').trim();
         const terms = query.split(/\s+/);
         const list = query ? entries.filter(item => terms.every(term => item.text.includes(term)))
             .sort((a,b) => Number(b.label.toLowerCase().includes(query))-Number(a.label.toLowerCase().includes(query))) :
-            entries.filter(item => item.kind === '探索' || item.kind === '项目');
+            entries.filter(item => item.kind === '直达' || item.kind === '探索' || item.kind === '项目');
         status.textContent = (query ? (list.length ? '找到 '+list.length+' 项' : '没有找到匹配内容，试试其他关键词') : '快速访问') +
             (loading ? ' · 正在读取其他页面' : missing.size ? ' · 部分页面未加载' : '');
         hits.replaceChildren(...list.map(item => {
@@ -140,7 +155,13 @@
             kind.textContent = item.kind;
             link.href = item.url;
             link.append(kind, item.label);
-            link.addEventListener('click', () => search.close());
+            link.addEventListener('click', e => {
+                search.close();
+                if(item.kind==='直达'&&!e.ctrlKey&&!e.metaKey){
+                    if(link.hash==='#tour'&&window.openTour){e.preventDefault();window.openTour()}
+                    if(['#book','#storage','#world'].includes(link.hash)&&window.Isle){e.preventDefault();Isle.open(link.hash.slice(1))}
+                }
+            });
             return link;
         }));
     }
@@ -152,7 +173,8 @@
         loadIndex();
         render();
     }
-    trigger.addEventListener('click', open);
+    if(!nav)window.openIslandSearch=open;
+    trigger?.addEventListener('click', open);
     search.querySelector('button').addEventListener('click', () => search.close());
     search.addEventListener('click', e => { if (e.target === search) search.close(); });
     input.addEventListener('input',render);
@@ -165,7 +187,8 @@
         }
     });
     document.addEventListener('keydown', e => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
+        const slash=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]');
+        if (!e.isComposing && (slash||((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && !document.querySelector('dialog[open]')) {
             e.preventDefault();
             open();
         }

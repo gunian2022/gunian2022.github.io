@@ -74,3 +74,29 @@
     #bench fieldset{gap:10px}
     .lab-line>span:first-child{min-width:68px}
 }
+
+.lab-controls,#labTransport:not([hidden]),#labNodes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lab-controls{margin-top:20px}
+#labTransport{margin-left:auto}
+.lab-controls :is(button,select){color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:11px;font-size:14px;font-weight:600;min-height:44px;padding:7px 13px}
+.lab-controls button:enabled:hover,#labGood{color:var(--blue);background:var(--tint)}
+#labBad{color:var(--lab-rose)}.night #labBad{color:#ffa99a}
+.lab-controls+#labTip{margin-bottom:0!important}
+#labFlow{margin-top:14px}
+.lab-review,#labResults{display:grid;gap:16px;grid-template-columns:1.15fr 1fr;margin:20px 0}
+.lab-review>div{padding:22px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:19px}
+.lab-review h2{font-size:18px}
+.lab-review small,.lab-review summary,#labLog{font-size:13px;color:var(--muted)}
+.lab-review summary{cursor:pointer;font-weight:700;line-height:44px;color:var(--blue)}
+#labResults{grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:8px}
+#labResults>div{background:var(--paper);padding:12px;border-radius:14px;font-size:14px;overflow-wrap:anywhere}
+#labResults>div:last-child{background:var(--tint)}
+#labResults b{color:var(--blue)}
+#labLog{list-style:none;margin:0;padding:0 0 0 12px;border-left:3px solid var(--line);max-height:158px;overflow:auto;font-variant-numeric:tabular-nums}
+#labResults:empty:before{content:"完成一次实验，查看输入与结果。";color:var(--muted);font-size:14px}
+#labNodes{margin:20px 0;font-size:14px}
+#labNodes span{background:var(--tint);padding:8px;border-radius:9px;color:var(--tour-ink)}
+#labNodes span:not(:last-child):after{content:' →'}
+#labRule{margin-bottom:15px}
+@media(max-width:780px){.lab-review{grid-template-columns:1fr}.lab-controls :is(button,select){padding-inline:10px}}
+@media(max-width:540px){#labTransport{margin-left:0}}

@@ -42,6 +42,7 @@
 | 8 | 规范覆盖层 | `#syOverlay` `.sy-overlay-panel` | 左侧 13 节目录 + 右侧详情 | 第 61 行起 |
 | 9 | 弹层组件 | `#veil` `#modal` `#drawer` `#cmdk` | 遮罩、弹窗、抽屉、命令面板 | 后半 |
 | 10 | Toast | `.sy-toast` | 操作反馈 | 后半 |
+| 11 | 交互预览与导入 | #pgState、#pgFile | 状态、用法和组件示例 | #playground 内 |
 
 ## 4. 布局
 
@@ -109,6 +110,7 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 交互与导出 | pages/js/playground.js、#pgState | 工作台新增按钮状态、可用性检查、JSON 导入与 React、Vue 组件示例 |
 | 风格与排版 | themes、skins、fonts | 六种风格、字号与标题比例 |
 | 排序与收藏 | arrange()、restore() | 组件排序和本地方案还原 |
 | 设计检查 | inspect() | 文字与背景对比、4px 网格、预览宽度 |
@@ -130,6 +132,8 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 参数 | 高度、按钮状态与文案 | #pgHeight、#pgState、#pgAction | 同步预览及用法 | 工作台 |
+| 方案 | 导入 JSON、React、Vue | #pgImport、#pgFile、#pgTypes | 加载方案或查看组件代码 | #pgCode、预览区 |
 | 配色 | 复制品牌渐变 | #pgGradient | 复制 CSS 渐变 | 剪贴板 |
 | 风格库 | 极简、玻璃、科技、杂志、复古、像素 | #pgPresets | 应用主题 | 当前预览 |
 | 排序 | 上下箭头 | #pgOrder | 移动组件，支持拖动 | 工作台 |
@@ -155,6 +159,7 @@
 
 ## 8. 交互与状态
 
+- 选择交互状态后重建预览。导入前校验颜色、枚举、参数范围及组件顺序。导出的 Vue、React 是组件示例，完整页面预览使用原生 HTML、CSS 和 JavaScript。
 - 设备预览通过消息仅反馈宽度是否溢出。主页面校验消息来源。色彩检查比较三组文字与底色，排序提供按钮替代。
 - 选择主色、深色、间距、圆角、布局与动效后立即刷新当前预览，已固定版本保持原样。示例表单就地反馈。提示词由本地模板生成。
 - **令牌实验台**：`frontend-token-lab.js` 把圆角、密度、强调色写入 CSS 变量，并同步 `#specTokenCode` 的 CSS 文本；复制按钮复制这段令牌。
@@ -179,6 +184,7 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 交互与导出 | pages/js/playground.js、#pgState |
 | 风格、字体、动效 | pages/js/playground.js 中 themes、skins、fonts、easing |
 | 演示组件和下载代码 | pages/js/playground.js 的 panels、demo()、build() 和 exportView() |
 | 首屏标题 / 说明 | `.spec-intro` |
@@ -191,6 +197,7 @@
 
 ## 11. 修改须知
 
+- 导出示例需同步组件状态、转义文本和导入字段校验，保持旧方案可用。
 - iframe 仅开放脚本和表单权限，保留跨源隔离。演示不得外发数据。改动后验证独立下载页、表单、弹窗和减少动态效果。
 - **关联文件**：`pages/css/frontend-base.css`、`pages/css/frontend-spec.css`、`pages/js/frontend-spec.js`、`pages/js/frontend-token-lab.js`。
 - **令牌是单一事实来源**：组件只允许引用 `.sy-scope` 变量，禁止在 spec 页写死新色值。

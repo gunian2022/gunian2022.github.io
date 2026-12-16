@@ -17,7 +17,7 @@
 <main class="sy-scope spec-main">
 <section class="spec-intro"><p>BAYSON / DESIGN TOKENS / 08</p><h1>组件与设计令牌</h1><span>实时调整组件和布局，对比不同设备上的效果，导出代码或 AI 提示词。下方保留令牌实验台与 13 节规范。</span></section>
 <section id="playground" aria-label="前端设计工作台">
- <div class="pg-top"><div><small>BAYSON　/　DESIGN STUDIO 2.0</small><h2>设计工作台</h2></div>
+ <div class="pg-top"><div><small>BAYSON　/　DESIGN STUDIO 3.0</small><h2>设计工作台</h2></div>
  <div class="pg-ops"><a href="#tokens">令牌实验台 ↓</a><button type="button" id="pgReset">重置</button><button type="button" class="pg-primary" id="pgExport">代码与 AI 提示词 ↗</button></div></div>
  <div class="pg-presets" aria-label="风格库" id="pgPresets"></div>
  <div class="pg-desk">
@@ -51,18 +51,19 @@
  </aside>
  <div class="pg-main">
  <div class="pg-bar"><div class="pg-sizes" role="group" aria-label="预览尺寸"><button type="button" data-size="1200" aria-pressed="true">电脑</button><button type="button" data-size="768" aria-pressed="false">平板</button><button type="button" data-size="390" aria-pressed="false">手机</button></div><span id="pgSize"></span></div>
+ <div class="pg-helper"><strong id="pgUse"></strong><span id="pgAdvice"></span><div class="pg-ops"><label>控件高度 <select id="pgHeight"><option value="44">标准 44px</option><option value="36">紧凑 36px</option><option value="50">宽松 50px</option></select></label><label>主要操作 <select id="pgAction"><option>保存更改</option><option>加入收藏</option><option>确认订单</option></select></label><label>状态 <select id="pgState"><option value="normal">可操作</option><option value="disabled">禁用</option><option value="busy">处理中</option></select></label></div></div>
  <div class="pg-audit" id="pgAudit"></div>
  <div id="pgFrames">
   <div class="pg-window" id="pgOld" hidden><small>A / 已固定</small><div class="pg-view"><iframe title="已固定的设计" sandbox="allow-scripts allow-forms"></iframe></div></div>
   <div class="pg-window" id="pgNew"><small>B / 当前设计</small><div class="pg-view"><iframe title="当前设计" sandbox="allow-scripts allow-forms"></iframe></div></div>
  </div>
  <div class="pg-bar pg-bottom"><button id="pgPin" type="button">固定当前版本 A</button><button type="button" id="pgCompare" aria-pressed="false">对比初始设计</button><span>本地交互预览 · 演示数据</span></div>
- <div class="pg-ops pg-favs"><input id="pgName" aria-label="方案名" placeholder="给方案取名" maxlength="30"><button id="pgFavorite">保存方案</button><select id="pgSaved" aria-label="我的方案"></select><button id="pgApply">应用</button><button id="pgDelete">移除</button></div>
+ <div class="pg-ops pg-favs"><input id="pgName" aria-label="方案名" placeholder="给方案取名" maxlength="30"><button type="button" id="pgImport">导入 JSON</button><input type="file" accept=".json" id="pgFile" hidden><button id="pgFavorite">保存方案</button><select id="pgSaved" aria-label="我的方案"></select><button id="pgApply">应用</button><button id="pgDelete">移除</button></div>
  <p id="pgTip" role="status"></p>
  </div></div>
  <dialog id="pgCode" aria-label="代码与 AI 提示词">
  <div class="pg-top"><h2>导出设计</h2><button type="button" id="pgClose" aria-label="关闭">×</button></div>
- <div class="pg-ops" id="pgTypes"><button type="button" data-type="prompt">AI 提示词</button><button type="button" data-type="full">完整页面</button><button type="button" data-type="html">HTML</button><button type="button" data-type="css">CSS</button><button type="button" data-type="js">JS</button><button type="button" data-type="json">JSON 令牌</button></div>
+ <div class="pg-ops" id="pgTypes"><button type="button" data-type="prompt">AI 提示词</button><button type="button" data-type="full">完整页面</button><button type="button" data-type="html">HTML</button><button type="button" data-type="css">CSS</button><button type="button" data-type="js">JS</button><button type="button" data-type="vue">Vue 3</button><button type="button" data-type="react">React</button><button type="button" data-type="json">JSON 令牌</button></div>
  <textarea id="pgSource" readonly aria-label="导出内容" spellcheck="false"></textarea>
  <div class="pg-ops"><button type="button" class="pg-primary" id="pgCopy">复制内容</button><button type="button" id="pgSave">下载完整 HTML</button><button id="pgJson">下载 JSON</button><span role="status" id="pgStatus"></span></div>
  </dialog>

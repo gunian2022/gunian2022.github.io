@@ -5,11 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>技术专栏 · Bayson Island</title>
 <meta name="description" content="阅读项目拆解，探索工程案例、知识笔记与文章的关联。">
+<link rel="canonical" href="https://gunian2022.github.io/pages/journal.html">
+<meta property="og:url" content="https://gunian2022.github.io/pages/journal.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="技术专栏 · Bayson Island">
+<meta property="og:description" content="阅读项目拆解，探索工程案例、知识笔记与文章的关联。">
+<meta property="og:image" content="https://gunian2022.github.io/images/essays/erp.jpg">
 <link rel="icon" href="../images/sky/mark.svg">
 <link rel="stylesheet" href="../css/sky.css">
 <link rel="stylesheet" href="../css/island-ui.css">
 <link rel="stylesheet" href="../css/life.css">
 <link rel="stylesheet" href="../css/journal.css">
+<script defer src="../data/posts.js"></script>
 <script defer src="../script/sky.js"></script>
 <script defer src="../script/island-ui.js"></script>
 <script defer src="../script/life.js"></script>
@@ -17,6 +25,11 @@
 <script defer src="../script/guide.js"></script>
 <script defer src="../data/semantic-space/space.js"></script>
 <script defer src="../script/journal.js"></script>
+<link rel="alternate" type="application/rss+xml" title="Bayson Island · 海湾手记" href="../feed.xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../images/sky/app-192.png">
+<link rel="stylesheet" href="../css/isle.css">
+<script defer src="../script/isle.js"></script>
 </head>
 <body class="sky-inner bay-page bay-journal">
 <a class="sky-skip" href="#main">跳到主要内容</a>
@@ -54,10 +67,11 @@
 
 <div class="paper-lead"><div><p class="bay-kicker">BAYSON　/　ENGINEERING NOTES</p><h1>海湾手记</h1></div>
 <div class="bay-actions"><a class="bay-btn" href="#read" id="readIndex">技术文章</a><a class="bay-btn" href="#map" id="readMap">知识图谱</a><a class="bay-btn" href="AI.html">知识手册 ↗</a></div></div>
+<div id="garden"><div class="bay-actions"><button class="bay-tab" data-filter="all" aria-pressed="true">全部</button><button class="bay-tab" data-filter="stars">收藏</button><button class="bay-tab" data-filter="history">最近读过</button><select class="bay-tab" id="gardenYear" aria-label="按年份归档"><option value="">年份归档</option></select><a class="bay-btn" href="../feed.xml">订阅 RSS ↗</a></div><p id="gardenCount" role="status"></p></div>
 <div id="articles"></div>
 <div id="reader" hidden><div id="readMeter"></div>
 <aside id="bookRail"><div class="bay-kicker">IN THIS STORY</div><nav id="contents"></nav><button id="cont" class="bay-btn" hidden>继续阅读</button></aside>
-<div id="column"><div class="bay-actions"><button class="bay-btn" id="smaller" aria-label="缩小字号">A−</button><button class="bay-btn" id="bigger" aria-label="放大字号">A+</button><button class="bay-btn" id="focus">专注阅读</button><span id="readPercent"></span></div><article id="essay"></article><div id="related"></div></div></div>
+<div id="column"><div class="bay-actions"><button class="bay-btn" id="smaller" aria-label="缩小字号">A−</button><button class="bay-btn" id="bigger" aria-label="放大字号">A+</button><button class="bay-btn" id="focus">专注阅读</button><button class="bay-btn" id="starStory">收藏</button><button class="bay-btn" id="shareStory">分享文章</button><span id="readPercent"></span></div><article id="essay"></article><div id="related"></div></div></div>
 <div id="network" hidden><span id="map"></span><div id="graphBar"><input id="lookup" placeholder="查找项目、笔记或正文" type="search" aria-label="搜索图谱"><select id="from" aria-label="路径起点"></select><select id="to" aria-label="路径终点"></select><button class="bay-btn strong" id="trace">追踪路径</button></div>
 <div class="chart-layout">
 <div id="starfield"><svg id="graph" viewBox="0 0 900 630" aria-label="可拖动的知识网络"></svg>

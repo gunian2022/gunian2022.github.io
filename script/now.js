@@ -18,6 +18,11 @@
             const card=el('article','');
             card.className='now-card';
             card.append(el('small','0'+(i+1)+' / '+label),el('p',data.items[i]||'还没有公开记录。'));
+            if(i===2&&!data.items[i]){
+                card.querySelector('small').textContent='03 / 推荐阅读';
+                const a=el('a','一笔跨境订单，怎样从 30 分钟跑到 3.5 分钟？ ↗');
+                a.href='essay-erp.html';card.querySelector('p').replaceChildren(a);
+            }
             $('current').append(card);
             const row=el('label',label),input=el('textarea','');
             input.rows=2;input.value=data.items[i];row.append(input);
@@ -40,7 +45,7 @@
         for(const [date,text,url] of data.updates){
             const row=el('div','');row.append(el('time',date));
             const link=el(url?'a':'span',text+(url?' ↗':''));
-            if(url && /^(\.\.\/index|islands|semantic-space)\.html(#projects)?$/.test(url))link.href=url;
+            if(url && /^(\.\.\/index|islands|semantic-space|cases|journal)\.html(#projects|#tour)?$/.test(url))link.href=url;
             row.append(link);$('updates').append(row);
         }
     }

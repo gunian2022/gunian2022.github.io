@@ -3,21 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="柏贤的工具工作台：Markdown、JSON、YAML、编码转换、ER 图、翻译与操作录制。">
+    <meta name="description" content="柏贤的工具工作台：Markdown、JSON、YAML、编码转换、ER 图、翻译、操作录制、图片压缩等 16 个工具。">
     <meta name="theme-color" content="#f7f9fd">
     <title>小工具 · 工具工作台 | 陈柏贤</title>
+<link rel="canonical" href="https://gunian2022.github.io/pages/tool.html">
+<meta property="og:url" content="https://gunian2022.github.io/pages/tool.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="小工具 · 工具工作台 | 陈柏贤">
+<meta property="og:description" content="柏贤的工具工作台：Markdown、JSON、YAML、编码转换、ER 图、翻译、操作录制、图片压缩等 16 个工具。">
+<meta property="og:image" content="https://gunian2022.github.io/images/sky/bay.webp">
     <link rel="stylesheet" href="../css/tool.css">
     <link rel="stylesheet" href="../css/studio.css">
     <link rel="stylesheet" href="../css/tool-workbench.css">
 <link rel="icon" type="image/svg+xml" href="../images/sky/mark.svg">
     <link rel="stylesheet" href="../css/sky.css">
-    <script src="../script/sky.js" defer></script>
+    <script defer src="../data/posts.js"></script>
+<script src="../script/sky.js" defer></script>
 <link rel="stylesheet" href="../css/island-ui.css">
 <script src="../script/island-ui.js" defer></script>
 <link rel="stylesheet" href="../css/life.css">
 <script defer src="../script/life.js"></script>
 <link rel="stylesheet" href="../css/guide.css">
 <script defer src="../script/guide.js"></script>
+<link rel="alternate" type="application/rss+xml" title="Bayson Island · 海湾手记" href="../feed.xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../images/sky/app-192.png">
+<link rel="stylesheet" href="../css/isle.css">
+<script defer src="../script/isle.js"></script>
 </head>
 <body class="sky-inner shelf-tool">
     <a class="studio-skip" href="#toolWorkspace">跳到工具操作区</a>
@@ -52,14 +65,14 @@
     <div id="searchHits"></div>
 </dialog>
     <main class="studio-wrap">
-        <section class="studio-hero" aria-labelledby="toolsTitle"><div class="shelf-copy"><p>TOOLKIT　 /　 08 个工具</p><h1 id="toolsTitle">开发工具箱</h1><p>格式化数据、预览 Markdown、绘制图表，在这里随手完成。</p></div><img class="shelf-art" src="../images/sky/tool.svg" width="400" height="240" alt=""></section>
+        <section class="studio-hero" aria-labelledby="toolsTitle"><div class="shelf-copy"><p>TOOLKIT　 /　 16 个工具</p><h1 id="toolsTitle">开发工具箱</h1><p>格式化数据、预览 Markdown、绘制图表，在这里随手完成。</p></div><img class="shelf-art" src="../images/sky/tool.svg" width="400" height="240" alt=""></section>
         <div class="tool-workbench">
             <aside class="tool-sidebar" aria-label="工具选择" hidden>
-                <div class="sidebar-heading"><p class="studio-eyebrow">YOUR TOOLKIT</p><span class="studio-number" id="toolCount">08 TOOLS</span></div>
+                <div class="sidebar-heading"><p class="studio-eyebrow">YOUR TOOLKIT</p><span class="studio-number" id="toolCount">16 TOOLS</span></div>
                 <label class="studio-search"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="搜索工具，如 JSON" aria-label="搜索工具"><button id="clearToolSearch" type="button" hidden aria-label="清除搜索">清除</button></label>
-                <div class="tool-categories" role="group" aria-label="按类型筛选"><button type="button" data-category="全部" aria-pressed="true">全部</button><button type="button" data-category="文本" aria-pressed="false">文本</button><button type="button" data-category="数据" aria-pressed="false">数据</button><button type="button" data-category="图表" aria-pressed="false">图表</button><button type="button" data-category="自动化" aria-pressed="false">自动化</button></div>
-                <label class="tool-mobile-picker">当前工具<select id="toolSelect"><option value="cardJson">JSON 格式化</option><option value="cardMarkdown">Markdown 预览</option><option value="cardYaml">JSON ↔ YAML</option><option value="cardBase64">Base64 编解码</option><option value="cardUrl">URL 编解码</option><option value="cardEr">ER 图生成器</option><option value="cardTranslate">在线翻译</option><option value="cardRecorder">操作录制与回放</option></select></label>
-                <nav class="tool-nav" aria-label="可用工具"><button class="tool-nav-item" type="button" data-tool="cardJson" aria-controls="cardJson"><span class="tool-nav-icon" aria-hidden="true">{ }</span><span>JSON 格式化<small>数据 / 01</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardMarkdown" aria-controls="cardMarkdown"><span class="tool-nav-icon" aria-hidden="true">M↓</span><span>Markdown 预览<small>文本 / 02</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardYaml" aria-controls="cardYaml"><span class="tool-nav-icon" aria-hidden="true">⇄</span><span>JSON ↔ YAML<small>数据 / 03</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardBase64" aria-controls="cardBase64"><span class="tool-nav-icon" aria-hidden="true">Aa</span><span>Base64 编解码<small>文本 / 04</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardUrl" aria-controls="cardUrl"><span class="tool-nav-icon" aria-hidden="true">↗</span><span>URL 编解码<small>文本 / 05</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardEr" aria-controls="cardEr"><span class="tool-nav-icon" aria-hidden="true">◇</span><span>ER 图生成器<small>图表 / 06</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardTranslate" aria-controls="cardTranslate"><span class="tool-nav-icon" aria-hidden="true">文</span><span>在线翻译<small>文本 / 07</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardRecorder" aria-controls="cardRecorder"><span class="tool-nav-icon" aria-hidden="true">↺</span><span>操作录制与回放<small>自动化 / 08</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button></nav>
+                <div class="tool-categories" role="group" aria-label="按类型筛选"><button type="button" data-category="全部" aria-pressed="true">全部</button><button type="button" data-category="文本" aria-pressed="false">文本</button><button type="button" data-category="数据" aria-pressed="false">数据</button><button type="button" data-category="图表" aria-pressed="false">图表</button><button type="button" data-category="自动化" aria-pressed="false">自动化</button><button data-category="收藏" aria-pressed="false">收藏</button><button data-category="最近" aria-pressed="false">最近</button></div>
+                <label class="tool-mobile-picker">当前工具<select id="toolSelect"><option value="cardJson">JSON 格式化</option><option value="cardMarkdown">Markdown 预览</option><option value="cardYaml">JSON ↔ YAML</option><option value="cardBase64">Base64 编解码</option><option value="cardUrl">URL 编解码</option><option value="cardEr">ER 图生成器</option><option value="cardTranslate">在线翻译</option><option value="cardRecorder">操作录制与回放</option><option value="cardClock">时间戳转换</option><option value="cardRegex">正则表达式</option><option value="cardCron">Cron 表达式</option><option value="cardDiff">文本差异对比</option><option value="cardTree">JSON 树形浏览</option><option value="cardSql">SQL 格式化</option><option value="cardPaint">CSS 渐变与阴影</option><option value="cardPhoto">图片压缩与转换</option></select></label>
+                <nav class="tool-nav" aria-label="可用工具"><button class="tool-nav-item" type="button" data-tool="cardJson" aria-controls="cardJson"><span class="tool-nav-icon" aria-hidden="true">{ }</span><span>JSON 格式化<small>数据 / 01</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardMarkdown" aria-controls="cardMarkdown"><span class="tool-nav-icon" aria-hidden="true">M↓</span><span>Markdown 预览<small>文本 / 02</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardYaml" aria-controls="cardYaml"><span class="tool-nav-icon" aria-hidden="true">⇄</span><span>JSON ↔ YAML<small>数据 / 03</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardBase64" aria-controls="cardBase64"><span class="tool-nav-icon" aria-hidden="true">Aa</span><span>Base64 编解码<small>文本 / 04</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardUrl" aria-controls="cardUrl"><span class="tool-nav-icon" aria-hidden="true">↗</span><span>URL 编解码<small>文本 / 05</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardEr" aria-controls="cardEr"><span class="tool-nav-icon" aria-hidden="true">◇</span><span>ER 图生成器<small>图表 / 06</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardTranslate" aria-controls="cardTranslate"><span class="tool-nav-icon" aria-hidden="true">文</span><span>在线翻译<small>文本 / 07</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardRecorder" aria-controls="cardRecorder"><span class="tool-nav-icon" aria-hidden="true">↺</span><span>操作录制与回放<small>自动化 / 08</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardClock" aria-controls="cardClock"><span class="tool-nav-icon" aria-hidden="true">UTC</span><span>时间戳转换<small>数据 / 09</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardRegex" aria-controls="cardRegex"><span class="tool-nav-icon" aria-hidden="true">.*</span><span>正则表达式<small>文本 / 10</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardCron" aria-controls="cardCron"><span class="tool-nav-icon" aria-hidden="true">5 *</span><span>Cron 表达式<small>自动化 / 11</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardDiff" aria-controls="cardDiff"><span class="tool-nav-icon" aria-hidden="true">±</span><span>文本差异对比<small>文本 / 12</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardTree" aria-controls="cardTree"><span class="tool-nav-icon" aria-hidden="true">{…}</span><span>JSON 树形浏览<small>数据 / 13</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardSql" aria-controls="cardSql"><span class="tool-nav-icon" aria-hidden="true">SQL</span><span>SQL 格式化<small>数据 / 14</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardPaint" aria-controls="cardPaint"><span class="tool-nav-icon" aria-hidden="true">◒</span><span>CSS 渐变与阴影<small>图表 / 15</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button><button class="tool-nav-item" type="button" data-tool="cardPhoto" aria-controls="cardPhoto"><span class="tool-nav-icon" aria-hidden="true">IMG</span><span>图片压缩与转换<small>图表 / 16</small></span><span class="tool-nav-arrow" aria-hidden="true">↗</span></button></nav>
                 <div class="studio-empty" id="toolEmpty" hidden>没有找到对应工具。<br><button class="studio-pill" type="button" id="resetToolFilters">查看全部工具</button></div>
                 <p class="tool-sidebar-note">选择工具即可开始，切换时保留本页输入。</p>
             </aside>
@@ -490,7 +503,35 @@ list:
                         </div>
                     </div>
                 </div>
-            </div></div>
+            </div>
+<section class="tool-card expanded" id="cardClock" data-category="数据" aria-labelledby="cardClockTitle">
+<div class="tool-panel-heading"><div class="tool-heading-copy"><p class="studio-eyebrow">数据 / LOCAL</p><h2 id="cardClockTitle">时间戳转换</h2><p>秒和毫秒双向转换，日期按设备时区显示。</p></div><span class="panel-symbol" aria-hidden="true">UTC</span></div>
+<div class="xt-box"><label>Unix 秒 / 毫秒<input name="value" inputmode="numeric"></label><label>本地时间<input type="datetime-local" step=".001" name="date"></label><div><button data-run="now">现在</button><button data-run="read">时间戳转日期</button><button data-run="write">日期转时间戳</button></div><pre role="status"></pre><button class="xt-copy" hidden>复制结果</button></div></section>
+<section class="tool-card expanded" id="cardRegex" data-category="文本" aria-labelledby="cardRegexTitle">
+<div class="tool-panel-heading"><div class="tool-heading-copy"><p class="studio-eyebrow">文本 / LOCAL</p><h2 id="cardRegexTitle">正则表达式</h2><p>用 JavaScript 正则查找所有匹配，显示位置及分组。</p></div><span class="panel-symbol" aria-hidden="true">.*</span></div>
+<div class="xt-box"><label>表达式<input name="pattern" value="([A-Z]+)-(\d+)"></label><label>标记<input name="flags" value="i"></label><label>测试文本<textarea name="source">ERP-1038 和 AI-2048</textarea></label><button data-run>查找匹配</button><pre role="status"></pre><button class="xt-copy" hidden>复制结果</button></div></section>
+<section class="tool-card expanded" id="cardCron" data-category="自动化" aria-labelledby="cardCronTitle">
+<div class="tool-panel-heading"><div class="tool-heading-copy"><p class="studio-eyebrow">自动化 / LOCAL</p><h2 id="cardCronTitle">Cron 表达式</h2><p>五段式 Unix Cron，按浏览器本地时区计算。支持数字、星号、列表、区间和步长。</p></div><span class="panel-symbol" aria-hidden="true">5 *</span></div>
+<div class="xt-box"><label>分　时　日　月　周<input name="expr" value="30 9 * * 1-5"></label><button data-run>解析并预览下五次</button><pre role="status"></pre><button class="xt-copy" hidden>复制结果</button></div></section>
+<section class="tool-card expanded" id="cardDiff" data-category="文本" aria-labelledby="cardDiffTitle">
+<div class="tool-panel-heading"><div class="tool-heading-copy"><p class="studio-eyebrow">文本 / LOCAL</p><h2 id="cardDiffTitle">文本差异对比</h2><p>按行比较，减号代表移除，加号代表增加。</p></div><span class="panel-symbol" aria-hidden="true">±</span></div>
+<div class="xt-box"><div class="xt-pair"><label>原始文本<textarea name="left">原价 80
+尺码 M</textarea></label><label>新文本<textarea name="right">原价 90
+尺码 M
+主图已传</textarea></label></div><button data-run>比较差异</button><pre role="status"></pre><button class="xt-copy" hidden>复制结果</button></div></section>
+<section class="tool-card expanded" id="cardTree" data-category="数据" aria-labelledby="cardTreeTitle">
+<div class="tool-panel-heading"><div class="tool-heading-copy"><p class="studio-eyebrow">数据 / LOCAL</p><h2 id="cardTreeTitle">JSON 树形浏览</h2><p>展开节点查看层级、键名与值。</p></div><span class="panel-symbol" aria-hidden="true">{…}</span></div>
+<div class="xt-box"><label>JSON 原文<textarea name="source">{"project":"Bayson Island","stops":["工作室","群岛"],"active":true}</textarea></label><div><button data-run>生成树</button><button data-run="open">全部展开</button><button data-run="close">全部折叠</button></div><div class="xt-tree"></div><pre role="status"></pre><button class="xt-copy" hidden>复制结果</button></div></section>
+<section class="tool-card expanded" id="cardSql" data-category="数据" aria-labelledby="cardSqlTitle">
+<div class="tool-panel-heading"><div class="tool-heading-copy"><p class="studio-eyebrow">数据 / LOCAL</p><h2 id="cardSqlTitle">SQL 格式化</h2><p>按常用查询子句换行，保留引号及注释，仅整理文本。</p></div><span class="panel-symbol" aria-hidden="true">SQL</span></div>
+<div class="xt-box"><label>SQL 文本<textarea name="source">select id, title from books where id &gt; 3 and active = 1 order by id desc limit 8;</textarea></label><button data-run>格式化</button><pre role="status"></pre><button class="xt-copy" hidden>复制结果</button></div></section>
+<section class="tool-card expanded" id="cardPaint" data-category="图表" aria-labelledby="cardPaintTitle">
+<div class="tool-panel-heading"><div class="tool-heading-copy"><p class="studio-eyebrow">图表 / LOCAL</p><h2 id="cardPaintTitle">CSS 渐变与阴影</h2><p>拖动参数实时查看效果，复制样式到自己的项目。</p></div><span class="panel-symbol" aria-hidden="true">◒</span></div>
+<div class="xt-box"><div class="xt-pair"><label>起点颜色<input name="a" type="color" value="#3156e8"></label><label>终点颜色<input name="b" type="color" value="#54d7bd"></label><label>渐变方向<input name="angle" type="range" max="360" value="135"></label><label>阴影偏移<input name="offset" type="range" max="32" value="10"></label><label>模糊半径<input name="blur" type="range" max="70" value="28"></label><label>阴影浓度<input name="alpha" type="range" max="100" value="24"></label></div><div class="xt-swatch"></div><pre role="status"></pre><button class="xt-copy" hidden>复制结果</button></div></section>
+<section class="tool-card expanded" id="cardPhoto" data-category="图表" aria-labelledby="cardPhotoTitle">
+<div class="tool-panel-heading"><div class="tool-heading-copy"><p class="studio-eyebrow">图表 / LOCAL</p><h2 id="cardPhotoTitle">图片压缩与转换</h2><p>在本机处理 PNG、JPEG 和 WebP 静态图片，导出 JPEG 时以白色填充透明部分。</p></div><span class="panel-symbol" aria-hidden="true">IMG</span></div>
+<div class="xt-box"><label>选择图片<input name="file" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="xt-pair"><label>格式<select name="type"><option>webp</option><option>jpeg</option><option>png</option></select></label><label>最长边（像素）<input name="width" type="number" min="1" max="6000" value="1600"></label></div><label>质量（JPEG / WebP）<input type="range" name="quality" min="1" max="100" value="80"></label><button data-run>处理图片</button><a download hidden>下载结果 ↓</a><img alt="转换后预览" hidden><pre role="status"></pre><button class="xt-copy" hidden>复制结果</button></div></section>
+</div>
         </div>
     </main>
     <footer class="studio-footer studio-wrap"><span>© 2026 Bayson Island</span><span>把重复交给工具，把时间留给创造。</span><a href="AI.html">逛逛小技能 ↗</a></footer>
@@ -499,5 +540,6 @@ list:
     <script src="../js/mermaid-loader.js"></script>
     <script src="../js/tool.js"></script>
     <script src="../js/tool-workbench.js"></script>
+<script src="../js/extra-tools.js"></script>
 </body>
 </html>

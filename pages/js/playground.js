@@ -12,7 +12,7 @@
     let style='clean',order=['summary','table','button','form','modal'];
     const curve=s=>easing[s.Ease]||knobs.map(k=>Number(s[k]));
     const getEase=s=>'cubic-bezier('+curve(s).join(',')+')';
-    const fields=['Color','Dark','Radius','Space','Component','Layout','Motion','Speed','Font','SizeText','Leading','Ratio','Ease',...knobs];
+    const fields=['Color','Dark','Radius','Space','Component','Layout','Motion','Speed','Font','SizeText','Leading','Ratio','Ease','Height','Action','State',...knobs];
     const title=name=>$('pg'+name).selectedOptions[0].textContent;
     const settings=()=>({style,order:[...order],...Object.fromEntries(fields.map(k=>[k,k==='Dark'?$('pgDark').checked:$('pg'+k).value]))});
     const defaults=settings();
@@ -97,6 +97,74 @@
         retro:'body{background:repeating-linear-gradient(0deg,var(--paper) 0 25px,var(--line) 26px)}article{outline:1px solid var(--brand);outline-offset:-6px;box-shadow:4px 5px var(--soft)}',
         pixel:'article,button{border:2px solid var(--text);box-shadow:4px 4px var(--text)}h1{text-shadow:3px 3px var(--soft)}'
     };
+    const usage={
+        board:['业务看板','把高频操作放在首屏，用相同的间距组织信息。'],
+        button:['提交与保存','同一组操作只保留一个主按钮，处理中阻止重复提交。'],
+        form:['信息录入','保留字段标签，必填项就近校验，错误时保留输入。'],
+        table:['检索与核对','缩小屏幕后仍保留完整编号，提供检索空态。'],
+        modal:['关键操作确认','明确后果并提供取消、Esc 和可见的焦点。']
+    };
+    function example(s,t,react){
+        const button=s.State==='busy'?'处理中…':s.Action;
+        const attrs=s.State==='normal'?'':s.State==='busy'?'disabled aria-busy="true"':'disabled';
+        const css=`.bay-example{display:grid;gap:${s.Space}px;padding:${s.Space}px;color:${t.text};background:${t.surface};font-size:${s.SizeText}px}
+.bay-example button,.bay-example input{border:1px solid ${t.line};border-radius:${s.Radius}px;min-height:${s.Height}px;padding:6px 14px}
+.bay-example button{background:${t.brand};color:${t.contrast};cursor:pointer}
+.bay-example button:focus-visible{outline:3px solid ${t.accent};outline-offset:3px}`;
+        const partial={
+            board:'<p>今日订单 128 · 已完成 112</p>',
+            button:'',
+            table:'<table><thead><tr><th>编号</th><th>项目</th></tr></thead><tbody><tr><td>BS-01</td><td>设计校对</td></tr></tbody></table>',
+            form:'<label>项目名称 <input required name="project" /></label>',
+            modal:react?'<button type="button" onClick={e=>e.currentTarget.nextElementSibling.showModal()}>打开确认</button>':'<button type="button" @click="panel.showModal()">打开确认</button>'
+        }[s.Component];
+        const area=s.Component==='modal';
+        if(react)return `import { useState } from "react";
+
+export default function BayExample() {
+  const [message, setMessage] = useState("");
+  function submit(e) {
+    e.preventDefault();
+    setMessage("操作完成");
+    e.currentTarget.closest("dialog")?.close();
+  }
+  return <section className="bay-example">
+    <style>{`+JSON.stringify(css)+`}</style>
+    <strong>${usage[s.Component][0]} · 演示数据</strong>
+    ${area?partial+'<dialog>':''}
+    <form onSubmit={submit}>
+      ${area?'<button type="button" onClick={e=>e.currentTarget.closest("dialog").close()}>取消</button>':partial}
+      <button ${attrs}>${button}</button>
+    </form>
+    ${area?'</dialog>':''}
+    <output>{message}</output>
+  </section>;
+}`;
+        return `<script setup>
+import { ref } from 'vue'
+const panel = ref(null)
+const message = ref('')
+function submit() {
+  message.value = '操作完成'
+  panel.value?.close()
+}
+</script>
+<template>
+  <section class="bay-example">
+    <strong>${usage[s.Component][0]} · 演示数据</strong>
+    ${area?partial+'<dialog ref="panel">':''}
+    <form @submit.prevent="submit">
+      ${area?'<button type="button" @click="panel.close()">取消</button>':partial}
+      <button ${attrs}>${button}</button>
+    </form>
+    ${area?'</dialog>':''}
+    <output>{{ message }}</output>
+  </section>
+</template>
+<style scoped>
+${css}
+</style>`;
+    }
     function build(s){
         const theme=colors(s);
         const keys=s.Component==='board'?s.order:[s.Component];
@@ -144,6 +212,8 @@ td span,td button{padding:5px 9px;font-size:14px}
 aside{padding:var(--gap);background:var(--surface)}
 @media(max-width:800px){main,.split main{display:block}nav{flex-direction:row}nav button{font-size:14px;padding:7px}section{padding:var(--gap)}.metrics>div{font-size:13px;padding:10px}.metrics b{font-size:20px}}
 @media(max-width:480px){.metrics{gap:5px}.metrics>div{padding:8px 5px}article{padding:13px}nav{gap:4px}header small{font-size:11px}.actions{gap:7px}}
+button,input,select{min-height:${s.Height}px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 ${skins[s.style]}
 @media(prefers-reduced-motion:no-preference){
 .rise article,.scroll article.shown{animation:rise var(--duration) var(--ease) both}
@@ -162,11 +232,11 @@ ${keys.map(k=>'<article data-panel="'+k+'"><h2>'+panels[k][0]+'</h2>'+panels[k][
 </div></section>
 ${s.Layout==='split'?'<aside><h2>工作动态</h2><p>09:20　设计已确认</p><p>11:00　等待验收</p></aside>':''}</main>
 <dialog aria-label="操作确认"><form method="dialog"><h2>确认操作？</h2><p>此操作仅用于界面演示。</p><div class="actions"><button value="cancel">取消</button><button class="primary" value="yes">确认</button></div></form></dialog>
-<div id="feedback" role="status"></div>`;
+<div id="feedback" role="status"></div>`.replace('保存更改',s.Action).replace(/<button class="primary"|<button data-demo="save" class="primary"/g,m=>m+(s.State==='normal'?'':' disabled'+(s.State==='busy'?' aria-busy="true"':''))).replace(/(<button[^>]+aria-busy="true"[^>]*>)[^<]*/g,'$1处理中…');
         const js='('+demo.toString()+')();';
         const full='<!doctype html>\n<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bayson · 组件预览</title><style>\n'+css+'\n</style></head>\n'+html+'\n<script>\n'+js+'\n</script>\n</body></html>';
         const json=JSON.stringify({colors:theme,gradient:'linear-gradient(145deg,'+theme.brand+','+theme.accent+')',font:fonts[s.Font],curve:getEase(s),settings:s},null,2);
-        return {json,full,html:html+'</body>',css,js,theme};
+        return {json,full,vue:example(s,theme,false),react:example(s,theme,true),html:html+'</body>',css,js,theme};
     }
     function render(frame,code){
         const stage=frame.querySelector('.pg-view');
@@ -265,6 +335,9 @@ ${s.Layout==='split'?'<aside><h2>工作动态</h2><p>09:20　设计已确认</p>
         const label=ratio(theme.soft,theme.text);
         const worst=Math.min(contrast,text,label);
         $('pgAudit').innerHTML=`<span>最低文字对比 ${worst.toFixed(2)} ∶ 1　${worst>=4.5?'✓':'建议调整'}</span><span>${s.Space%4?'间距偏离 4px 网格':'间距 4px 网格 ✓'}</span><span id="pgWidthCheck">测量中…</span>`;
+        $('pgUse').textContent=usage[s.Component][0]+' · 设计原则';
+        $('pgAdvice').textContent=usage[s.Component][1];
+        $('pgAudit').insertAdjacentHTML('beforeend','<span>'+ (Number(s.Height)<44?'触控建议至少 44px':'控件高度 ✓')+'</span><span>'+ (ratio(theme.accent,theme.surface)<3?'焦点与背景对比偏低':'焦点与底色可区分')+'</span>');
         $('fontOut').textContent=s.SizeText+'px';$('leadingOut').textContent=s.Leading;$('ratioOut').textContent=s.Ratio;
         $('pgKnobs').hidden=s.Ease!=='curve';
         knobs.forEach(k=>$('out'+k).textContent=s[k]);
@@ -330,6 +403,22 @@ ${s.Layout==='split'?'<aside><h2>工作动态</h2><p>09:20　设计已确认</p>
     $('pgClose').onclick=()=>$('pgCode').close();
     document.querySelectorAll('#pgTypes button').forEach(button=>button.onclick=()=>exportView(button.dataset.type));
     $('pgCopy').onclick=()=>copy($('pgSource').value,$('pgStatus'));
+    $('pgImport').onclick=()=>$('pgFile').click();
+    $('pgFile').onchange=async e=>{
+        try{
+            const file=e.target.files[0];if(!file||file.size>100000)throw Error();
+            const s=JSON.parse(await file.text()).settings;
+            if(!s||!/^#[0-9a-f]{6}$/i.test(s.Color)||typeof s.Dark!=='boolean'||!Array.isArray(s.order)||s.order.length!==defaults.order.length||!defaults.order.every(k=>s.order.includes(k))||!themes.some(t=>t[0]===s.style))throw Error();
+            for(const k of fields){
+                const el=$('pg'+k);
+                if(['Height','State','Action'].includes(k)&&s[k]==null)continue;
+                if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===s[k]))throw Error();
+                if(el.type==='range'&&(!Number.isFinite(+s[k])||+s[k]<+el.min||+s[k]>+el.max))throw Error();
+            }
+            restore(s);$('pgTip').textContent='已导入方案，可继续调整或保存。';
+        }catch{$('pgTip').textContent='无法识别方案，请选择工作台导出的 JSON 文件。'}
+        e.target.value='';
+    };
     $('pgJson').onclick=()=>{
         const a=document.createElement('a');
         a.href=URL.createObjectURL(new Blob([current.json],{type:'application/json'}));

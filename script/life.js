@@ -110,7 +110,7 @@
     pocket.className='pocket-cat';pocket.setAttribute('aria-label','与橘子互动');pocket.hidden=true;
     document.body.append(pocket);
     function showPocket(){
-        pocket.hidden=get('roam')==='off'||!(['journal','AI','profile','now'].includes(route))||(!sleeping&&scrollY<260)||location.hash==='#map';
+        pocket.hidden=get('roam')==='off'||!(['journal','AI','profile','now'].includes(route)||route.startsWith('essay-'))||(!sleeping&&scrollY<260)||location.hash==='#map';
     }
     let seen=pet.visit;
     function update(msg){
@@ -146,6 +146,7 @@
         if(action===0)pet.meal=Date.now();
         if(action===2)pet.look=((pet.look||0)+1)%4;
         pet.points=(pet.points||0)+1;
+        window.Isle?.diary(['喂了小鱼','摸了摸头','换了衣服'][action]);
         local('pet',JSON.stringify(pet));update(['好吃！','呼噜呼噜','新衣服真好看'][action]);
         if(!quiet)$('#headPat').animate([{transform:'translateY(0)'},{transform:'translateY(-9px) rotate(6deg)'},{transform:'translateY(0)'}],{duration:370});
     }

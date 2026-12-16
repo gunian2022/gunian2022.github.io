@@ -1,0 +1,116 @@
+/* Compass, reading links and travel journal */
+:root{--isle-sea:#195ac8;--isle-radius:13px;--isle-ring:#ed9444}
+#islePanel.isle-still *::after{animation:none}
+#islePanel.isle-still .isle-ports a svg{transition:none;transform:none}
+#islePanel,.isle-row,.journey-index,.isle-essays{font-family:var(--sans,system-ui,sans-serif);font-size:14px;color:var(--ink,#152340);line-height:1.6}
+#islePanel,#islePanel *,.journey-index *{box-sizing:border-box}
+#islePanel{width:min(914px,95vw);max-height:90dvh;overscroll-behavior:contain;border-radius:25px;border:1px solid var(--line,#dde6f3);padding:0;background:var(--card,#fff);box-shadow:0 26px 110px #07143645;margin:auto}
+#islePanel::backdrop{background:#0a234873;backdrop-filter:blur(7px)}
+body:has(#islePanel[open]){overflow:hidden}
+#islePanel>header{display:flex;align-items:center;gap:5px;padding:13px 20px;border-bottom:1px solid var(--line,#dde6f3);position:sticky;z-index:2;top:0;background:var(--card,#fff)}
+#islePanel :is(button,select,input),.isle-row :is(button,a,select),.isle-essays a,.garden-back{font:inherit;line-height:1.55;min-height:40px;padding:9px 14px;border-radius:var(--isle-radius);border:1px solid var(--line,#cbdcf1);background:var(--paper,#f3f8ff);color:var(--ink,#1c446e);text-decoration:none;cursor:pointer}
+#islePanel button[hidden]{display:none}
+#islePanel :is(button,a):hover,.isle-row :is(a,button):hover,.garden-back:hover,.isle-essays a:hover{border-color:#6398df;color:var(--blue,#1558c6)}
+#islePanel button[aria-pressed]{background:none;border-color:transparent;font-weight:700}
+#islePanel button[aria-pressed=true],#islePanel #isleExport{color:white;background:var(--isle-sea)}
+#islePanel #isleExit{margin-left:auto;padding:0;width:40px;font-size:23px;line-height:1}
+#isleBody{padding:22px}
+#islePanel :is(h2,h3,p){line-height:1.55;letter-spacing:normal;margin:10px 0}
+#islePanel h2{font-size:25px}
+#islePanel h3{font-size:17px;margin-top:24px}
+#islePanel p,.journey-index p{color:var(--muted,#53637f)}
+.isle-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#isleBody>.isle-row{margin:14px 0}
+.isle-row>*{max-width:100%;overflow-wrap:anywhere}
+.isle-tools{justify-content:center;margin:26px auto}
+.isle-tools button{font-size:13px}
+.isle-ocean{position:relative;border-radius:19px;overflow:hidden;padding:18px 12px 28px;background:radial-gradient(ellipse at 35% 35%,#e5f9ffb3,transparent 42%),linear-gradient(160deg,#acddff,#8cdadf);color:#15365a}
+.isle-ocean[data-sky=晚霞]{background:linear-gradient(150deg,#ffdcab,#f1bed0 40%,#9dccec)}
+.isle-ocean[data-sky=流星雨],.isle-aurora{color:white;background:radial-gradient(ellipse at 70% 96%,#3dceac,transparent 52%),linear-gradient(155deg,#152345,#205593)}
+.isle-ocean[data-sky=晨雾]{background:linear-gradient(160deg,#fff4de,#a3d8f0)}
+.isle-ocean:before,.isle-aurora:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#fff8 1px,transparent 1.8px) 3px 5px/37px 27px}
+.ocean-caption{display:flex;justify-content:space-between;gap:5px;padding:0 12px 8px;align-items:center;font-size:13px}
+.ocean-caption b{font:700 13px monospace;letter-spacing:.08em}
+.isle-ports{display:grid;grid-template-columns:repeat(5,1fr);position:relative;gap:6px 0}
+.isle-route{position:absolute;width:100%;height:100%;pointer-events:none;opacity:.9}
+.isle-ports a{position:relative;display:grid;justify-items:center;align-content:start;padding:4px 0 8px;border-radius:16px;color:inherit;text-decoration:none}
+.isle-ports a:nth-of-type(2n){top:12px}
+.isle-ports a:hover,.isle-ports a:focus-visible{background:#ffffff32}
+.isle-ports a svg{width:min(92%,124px);filter:drop-shadow(0 7px 5px #03568930)}
+.isle-ports a b{background:#fffffff2;color:#173866;border-radius:30px;padding:3px 12px;box-shadow:0 2px 3px #2363a228;font-size:15px}
+.isle-ports a small{font-size:12px;margin-top:3px}
+#islePanel .isle-ports a:hover{color:inherit}
+#islePanel .isle-ports a:hover b{background:#225bbf;color:#fff}
+.isle-aurora{position:relative;text-align:center;padding:95px 18px;border-radius:22px;overflow:hidden}
+#islePanel .isle-aurora p{color:white;margin-bottom:20px}
+.isle-id{background:linear-gradient(90deg,#123564 12%,#153a6be3 45%,#153a6b45),url(../images/sky/guide.svg) right center/auto 100% no-repeat,#254979;color:#fff;padding:24px;border-radius:20px}
+.isle-id small,.isle-id span{font:700 13px monospace;letter-spacing:.12em}
+.isle-id form{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#islePanel .isle-id input{width:min(190px,100%);cursor:text}
+#islePanel #isleClear{color:#a0252b;background:#fff4f1}
+#islePanel button:focus-visible,.isle-ports a:focus-visible,.isle-row a:focus-visible{outline:3px solid var(--isle-ring);outline-offset:2px}
+.journey-index{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:20px;padding:clamp(14px,3vw,28px)}
+.journey-index h3{font-size:20px;margin:0 auto 0 0}
+.journey-index ol{list-style:none;margin:0;padding:0 0 0 16px}
+.journey-index li{display:grid;grid-template-columns:160px minmax(170px,1fr) 1fr;gap:10px;position:relative;padding:15px 0 15px 24px;border-left:2px solid var(--line);align-items:center}
+.journey-index li::before{content:"";position:absolute;width:10px;height:10px;left:-6px;border-radius:50%;background:var(--blue);top:22px;box-shadow:0 0 0 5px var(--paper)}
+.journey-index small{display:block;color:var(--muted);font-size:13px}
+.journey-index li>div:not(.isle-row) a{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+.journey-index li>div:not(.isle-row) a:hover{color:var(--blue)}
+.journey-index .isle-row a,.isle-essays a,.garden-back{color:var(--blue,#1558c6);font-size:13px}
+.isle-essays{margin:0 0 16px}
+.isle-essays summary{cursor:pointer;font-weight:600;padding-block:8px}
+.isle-essays a{display:inline-block;margin:4px 6px 0 0}
+.garden-back{display:block;margin:10px;overflow-wrap:anywhere}
+#tourTitle .isle-cat{display:inline-block;width:47px;vertical-align:middle;margin-right:8px}
+#tourInvite .isle-cat{position:absolute;left:71px;width:65px;bottom:8px}
+.isle-cat .cat-zzz{display:none}
+#tourInvite #firstTicket{position:absolute;top:3px;right:3px;width:29px;height:29px;font-size:19px;color:var(--muted);background:transparent}
+#tourGuide .tour-previous{color:var(--blue);font-weight:700;padding-block:10px}
+@media(prefers-reduced-motion:no-preference){
+ .isle-ports a svg{transition:transform .24s}
+ .isle-ports a:hover svg{transform:translateY(-5px)}
+ .isle-ocean[data-sky=流星雨]::after,.isle-aurora::after{content:"";position:absolute;pointer-events:none;top:0;left:80%;width:140px;height:2px;background:linear-gradient(90deg,white,transparent);animation:isleComet 5s infinite}
+ @keyframes isleComet{0%{transform:rotate(-34deg);opacity:0}12%{opacity:1}40%,100%{transform:translate(-500px,330px) rotate(-34deg);opacity:0}}
+}
+@media(max-width:1020px){#tourInvite .isle-cat{left:18px;width:52px}#tourInvite #firstTicket{top:0;right:0;font-size:16px}}
+@media(max-width:760px){
+ .journey-index h3{width:100%}
+ .journey-index li{grid-template-columns:1fr;padding:10px 0 14px 18px;gap:4px}
+ .journey-index li>span small{display:inline;margin-left:12px}
+ .journey-index .isle-row :is(select,button){padding:7px 9px}
+ .journey-index ol{padding-left:9px}
+ .isle-ports{grid-template-columns:repeat(3,1fr)}
+ .isle-ports a:nth-of-type(2n){top:0}
+ .isle-ports a:last-child{grid-column:2}
+ .isle-ports a svg{width:min(90%,94px)}
+ .isle-route{display:none}
+ #islePanel>header{padding:10px 6px;gap:1px}
+ #islePanel button[aria-pressed]{font-size:13px;padding:8px 6px}
+ #isleBody{padding:12px}
+ .ocean-caption{padding:0 0 6px}
+ .ocean-caption b,.ocean-caption span{font-size:11px}
+ .isle-ports a b{font-size:13px;padding:3px 7px}
+ .isle-ports a small{font-size:11px}
+ .isle-ocean{padding:12px 4px}
+ #tourInvite #firstTicket{top:auto;bottom:2px}
+ #tourInvite:has(#firstTicket){padding-right:28px}
+ #tourInvite:has(#firstTicket) .tour-invite-title strong{font-size:14px}
+}
+@media(max-width:418px){#tourInvite .isle-cat{display:none}#tourInvite:has(#firstTicket) .tour-invite-title{margin-left:6px}#tourInvite:has(#firstTicket)::before{display:none}}
+@media print{.isle-tools,#islePanel{display:none!important}}
+
+body:has(.ss-top) :is(#islePanel,#siteSearch,.isle-tools){
+    --card:#12213c;--paper:#172a49;--line:#344767;--ink:#edf4ff;--muted:#bdcde9;--blue:#98d7ff;color-scheme:dark
+}
+body:has(.ss-top) #siteSearch{padding:0;border:1px solid var(--line);border-radius:22px;width:min(580px,92vw);margin:12vh auto auto;background:var(--card);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+body:has(.ss-top) #siteSearch::backdrop{background:#040c20a8}
+body:has(.ss-top) :is(.search-bar,#searchHits a){display:flex;gap:14px;padding:14px 17px;align-items:center}
+body:has(.ss-top) .search-bar{border-bottom:1px solid var(--line)}
+body:has(.ss-top) .search-bar input{flex:1;min-width:0;background:none;color:inherit;border:0;font-size:16px}
+body:has(.ss-top) .search-bar button{background:var(--paper);border:1px solid var(--line);border-radius:10px;color:inherit;padding:7px 10px}
+body:has(.ss-top) #searchStatus{font-size:13px;color:var(--muted);padding:12px 18px}
+body:has(.ss-top) #searchHits{max-height:52vh;overflow:auto}
+body:has(.ss-top) #searchHits a{color:inherit;text-decoration:none}
+body:has(.ss-top) #searchHits a:hover{background:var(--paper)}
+body:has(.ss-top) #searchHits small{color:var(--blue);flex:none}

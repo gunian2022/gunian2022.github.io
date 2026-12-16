@@ -6,6 +6,8 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 分享信息 | head 中的 canonical、Open Graph 和大图卡片，正式地址忽略导览参数 |
+| 旅行中心与离线 | script/isle.js、css/isle.css、data/posts.js、manifest.webmanifest、sw.js、offline-assets.js |
 | 游客导览 | css/guide.css、script/guide.js、images/sky/guide.svg |
 | 页面文件 | [pages/cases.html](../../../pages/cases.html) |
 | 线上路径 | /pages/cases.html |
@@ -30,9 +32,13 @@
 | 4 | 项目列表 | #labTabs | 按项目 id 切换 | .lab-board |
 | 5 | 交互演示 | #labFlow、#bench | 步骤、表单与结果 | .lab-detail |
 | 6 | 反馈 | #labState | 进度与重置 | .lab-base |
-| 7 | 签名和页脚 | .island-sign、footer | 护照和返回首页 | main 后 |
+| 7 | 实验记录与数据流 | .lab-review | 最近两次结果、日志与规则 | 演示区后 |
+| 8 | 签名和页脚 | .island-sign、footer | 护照和返回首页 | main 后 |
+| 9 | 旅行中心 | #islePanel、.isle-tools | 岛屿地图、旅行纪念册、数据与离线 | script/isle.js |
 
 ## 4. 布局
+
+旅行中心采用原生对话框，宽度上限 914px，高度上限 90dvh，地图默认每行五处地标。
 
 游览模式在正文前后显示导览条，随页面滚动，弹窗宽度上限 630px。
 
@@ -44,6 +50,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 旅行中心选中项 | --isle-sea | #195ac8 |
 | 导览主按钮 | --tour-action | #245feb |
 | 侧栏 | --lab-nav | #152544 |
 | 选中 | --lab-mint | #91e6ce |
@@ -68,6 +75,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 地图 | 指向地标、夜间打开 | 图标轻微上移、流星划过，支持减少动态效果 |
 | 游客导航 | 打开路线面板 | 230ms 淡入，尊重系统和本机动效偏好 |
 | 进度 | 启动核算、视频队列或第 3 至 6 项模拟 | 按步骤更新，重置或切换项目时清除计时器 |
 | 四步演示 | 点击当前项目的操作按钮 | 智能家居、材料分析、AI 助手和商品上架每隔 850 毫秒推进一步，按钮显示进度，当前步骤高亮 |
@@ -76,6 +84,8 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 实验记录 | .lab-review、#labLog、#labNodes、#labResults | 七个实验支持预设、执行日志、数据流与结果对比，自动项目可调速和回放 |
+| 旅行中心 | #islePanel、Isle.open() | 七个实验支持预设、执行日志、数据流与结果对比，自动项目可调速和回放 |
 | 游客导航 | #tourGuide、preview()、bookmark() | 初次来访第 3 站进入跨境 ERP，技术探访第 1 站进入 AI 助手 |
 | 路由 | draw()、stop() | 按 hash 加载，清除旧计时器 |
 | 表单 | form()、line()、roll() | 通用输入与汇总 |
@@ -86,6 +96,12 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 实验 | 正常预设、异常预设 | #labGood、#labBad | 切换示例并停止旧计时器 | #bench |
+| 播放 | 速度、暂停、继续、重播 | #labSpeed、#labPause、#labReplay | 控制六个自动项目 | #labFlow |
+| 结果 | 执行日志、关联手记 | #labLog、.garden-back | 展开记录或深入阅读 | .lab-review、独立文章页 |
+| 旅行 | 岛屿地图、旅行纪念册、数据与离线 | .isle-tools、#isleExit | 打开对应面板、关闭 | #islePanel |
+| 导览 | 上一站、返回原站、下载纪念票 | .tour-previous、.tour-back、.tour-foot | 切换站点或保存 PNG | 导览面板、当前路线 |
+| 搜索 | / 或 Ctrl / ⌘ + K | #siteSearch | 按正文或标题查找 | 公开页面 |
 | 导览 | 游客导航、当前站序号 | #tourOpen、.tour-position | 切换路线、查看站点与预计时间 | #tourGuide |
 | 行程 | 下一站或结束游览、退出导览 | .tour-strip .tour-action、.tour-exit | 继续、到站或收起并保留进度 | 下一站、结束面板或本页 |
 | 模块 | 七个项目 | #labTabs a | 切换 | 本页项目 hash |
@@ -100,6 +116,7 @@
 
 | 状态 | 行为 |
 | --- | --- |
+| 本机交互 | 选择预设后手动启动，前六项按进度自动推进，暂停保留剩余时长。重播复用最近一次执行参数。业务协作始终手选角色。每个项目只保留当前页面内最近两次已结束的结果。 旅行信息只保存在本机，可导出与恢复。 |
 | 游览 | 匹配 tour 参数时显示当前站。退出保留本机进度和原页面锚点，到达终点后主动结束才清除该路线的进度。 |
 | 金额 | 退款超过订单总额时不出表 |
 | 队列 | 模拟超时后单独恢复 |
@@ -114,6 +131,7 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤760px | 岛屿地图改为三列，导览中滚动可见小罗盘 |
 | ≤760px | 导览提示移到第二行，保留路线入口和退出按钮 |
 | ≤890px | 项目条横向滚动 |
 | ≤660px | 步骤缩窄，输入换行，汇总两列，检索片段正文换行左对齐 |
@@ -123,12 +141,16 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 实验记录 | .lab-review、#labLog、#labNodes、#labResults |
+| 旅行和离线 | script/isle.js、script/build-island.mjs，更新后重新生成缓存清单 |
 | 游览顺序与提示 | script/guide.js 中的 routes |
 | 项目 | script/cases.js 的 projects，顺序与封面对应 |
 | 演示规则 | 对应处理函数 |
 | 分步节奏 | script/cases.js 的 runSteps() 中的延时 |
 
 ## 11. 修改须知
+
+与[旅行中心和离线阅读](../README.md#旅行中心和离线阅读)共用本机数据，验证断网、未授权存储和窄屏访问。
 
 修改导览时同步[公共路线说明](../README.md#游客导航)，保留普通访问及原页面锚点。
 

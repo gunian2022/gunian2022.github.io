@@ -1,6 +1,6 @@
 # 小工具 · pages/tool.html
 
-> 日常开发小工具工作台：一个页面装下 8 个工具，左侧选工具、右侧即开即用，在线翻译涉及网络请求。
+> 日常开发小工具工作台：一个页面装下 16 个工具，左侧选工具、右侧即开即用，在线翻译涉及网络请求。
 
 ---
 
@@ -8,6 +8,9 @@
 
 | 字段 | 内容 |
 | --- | --- |
+| 扩展脚本 | js/extra-tools.js |
+| 分享信息 | head 中的 canonical、Open Graph 和大图卡片，正式地址忽略导览参数 |
+| 旅行中心与离线 | script/isle.js、css/isle.css、data/posts.js、manifest.webmanifest、sw.js、offline-assets.js |
 | 游客导览 | css/guide.css、script/guide.js、images/sky/guide.svg |
 | 场景交互 | css/life.css、script/life.js，本地保存偏好和橘猫状态 |
 | 群岛交互 | css/island-ui.css、script/island-ui.js、images/sky/mark.svg |
@@ -38,8 +41,8 @@
 | 3 | 游客导航 | .tour-strip、#tourGuide | 当前站、游览提示和路线选择 | 主内容前后 |
 | 4 | 首屏 Hero | `.studio-hero` | 眉题、大标题、说明、工具总数和终端插画 | main 内 |
 | 5 | 工作台外壳 | `.tool-workbench` | 左侧栏 + 右侧工具区 | main 内 |
-| 6 | 工具侧栏 | `.tool-sidebar` `#toolCount` | 搜索、分类筛选、移动端下拉、8 个工具导航、空态 | main 内 |
-| 7 | 工具区 | `#toolWorkspace` `.tools-grid` | 8 张 `.tool-card`，默认展示 JSON | main 内 |
+| 6 | 工具侧栏 | `.tool-sidebar` `#toolCount` | 搜索、分类筛选、移动端下拉、16 个工具导航、空态 | main 内 |
+| 7 | 工具区 | `#toolWorkspace` `.tools-grid` | 16 张 `.tool-card`，默认展示 JSON | main 内 |
 | 8 | JSON 卡 | `#cardJson` | 输入 / 输出双栏、复制、美化、压缩、清空 | main 内 |
 | 9 | Markdown 卡 | `#cardMarkdown` | 编辑 / 预览双栏、格式工具条、上传 `.md`、全屏、复制 HTML | main 内 |
 | 10 | JSON ↔ YAML 卡 | `#cardYaml` | 双向转换 | main 内 |
@@ -48,10 +51,13 @@
 | 13 | ER 图卡 | `#cardEr` | 语法输入 → Mermaid 预览 | 后续 |
 | 14 | 翻译卡 | `#cardTranslate` | 文本翻译 | 后续 |
 | 15 | 录制回放卡 | `#cardRecorder` | 录制 / 回放 / 速度 / 事件列表 | 后续 |
-| 16 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
+| 16 | 扩展工具 | .xt-box | 时间戳、正则、Cron、差异、树、SQL、样式与图片 | #toolWorkspace |
+| 17 | 签名条 | .island-sign | 人物、手写签名、护照与终端 | script/island-ui.js |
+| 18 | 旅行中心 | #islePanel、.isle-tools | 岛屿地图、旅行纪念册、数据与离线 | script/isle.js |
 
 ## 4. 布局
 
+- 旅行中心采用原生对话框，宽度上限 914px，高度上限 90dvh，地图默认每行五处地标。
 - 游览模式在正文前后显示导览条，随页面滚动，弹窗宽度上限 630px。
 - 桌面探索菜单双列，窄屏在折叠导航内显示。签名条人物打开橘猫面板。
 - 页脚前的签名条采用可换行横排。探索菜单包含知识群岛和此刻，关于我菜单包含成长地图。
@@ -71,6 +77,7 @@
 
 | 用途 | 变量 / 类名 | 色值 |
 | --- | --- | --- |
+| 旅行中心选中项 | --isle-sea | #195ac8 |
 | 导览主按钮 | --tour-action | #245feb |
 | 场景 | --apricot、--sky-deep | #ec9141、#102a56 |
 | 终端与提示 | --bi-code、--bi-mint、--bi-blue | #0a1930、#72edca、#2966ed |
@@ -107,6 +114,7 @@
 
 | 动效 | 触发 | 说明 |
 | --- | --- | --- |
+| 地图 | 指向地标、夜间打开 | 图标轻微上移、流星划过，支持减少动态效果 |
 | 游客导航 | 打开路线面板 | 230ms 淡入，尊重系统和本机动效偏好 |
 | 页面转场 | 主站内跳转 | 镜头、翻页、开幕或工具旋转，尊重系统与本地偏好 |
 | 签名和纸飞机 | 签名进入视口、站内跳转 | 描边后停留，减少动态效果时直接显示 |
@@ -120,12 +128,14 @@
 
 | 组件 | 关键类名 / 函数 | 说明 |
 | --- | --- | --- |
+| 开发工具 | js/extra-tools.js、js/tool-workbench.js | 工具箱新增八项本地工具，支持收藏和最近六项记录 |
+| 旅行中心 | #islePanel、Isle.open() | 工具箱新增八项本地工具，支持收藏和最近六项记录 |
 | 游客导航 | #tourGuide、preview()、bookmark() | 技术探访第 5 站，可结束游览或更换路线 |
 | 小岛偏好与橘猫 | #seasons、#catDialog、.pocket-cat | 调整季节与动效，记录上次访问、投喂、服饰和亲密度 |
 | 签名条 | .island-sign、.island-pal | 编程人物与橘猫，点击可获得印章 |
 | 旅行护照 | #journal、passport() | 收集九枚印章，提供手机操作入口 |
 | 终端 | #baysonTerminal、#termCommand | 本地固定命令、历史和补全 |
-| 开发工具箱 | `.tool-nav-item` | 紫色终端与扳手插画，八个工具共用侧栏和输入面板 |
+| 开发工具箱 | `.tool-nav-item` | 紫色终端与扳手插画，十六个工具共用侧栏和输入面板 |
 | 站点头与搜索 | .site-nav、.nav-links、#siteSearch | 主题切换、导航、站内检索 |
 | 首屏 | `.studio-hero` `.shelf-copy` `.shelf-art` | 标题、说明、数量 |
 | 工作台 | `.tool-workbench` `.tool-sidebar` `.tools-grid` | 两栏骨架 |
@@ -145,6 +155,11 @@
 
 | 按钮 / 入口 | 文案 | 类名 / 选择器 | 行为 | 去向 |
 | --- | --- | --- | --- | --- |
+| 工具 | 时间戳、正则、Cron、文本对比、JSON 树、SQL、CSS 渐变阴影、图片处理 | .xt-box、[data-run] | 转换、查看或复制结果 | 当前工具 |
+| 常用 | 收藏、最近 | .xt-star、.tool-sidebar | 标记或快速查找工具 | 本机工具列表 |
+| 旅行 | 岛屿地图、旅行纪念册、数据与离线 | .isle-tools、#isleExit | 打开对应面板、关闭 | #islePanel |
+| 导览 | 上一站、返回原站、下载纪念票 | .tour-previous、.tour-back、.tour-foot | 切换站点或保存 PNG | 导览面板、当前路线 |
+| 搜索 | / 或 Ctrl / ⌘ + K | #siteSearch | 按正文或标题查找 | 公开页面 |
 | 导览 | 游客导航、当前站序号 | #tourOpen、.tour-position | 切换路线、查看站点与预计时间 | #tourGuide |
 | 行程 | 下一站或结束游览、退出导览 | .tour-strip .tour-action、.tour-exit | 继续、到站或收起并保留进度 | 下一站、结束面板或本页 |
 | 导航 | 快速了解我、3D 工作室、项目模拟器、技术专栏、知识图谱 | .nav-group a | 公开页面跳转 | profile.html、room.html、cases.html、journal.html、journal.html#map |
@@ -160,7 +175,7 @@
 | 探索 | 项目演示、小技能、小工具、内容小屋 | .nav-group | 跨页导航 | demo、AI、tool、semantic-space |
 | 清除搜索 | 清除 | `#clearToolSearch` | 清空关键词 | 本页 |
 | 分类 | 全部 / 文本 / 数据 / 图表 / 自动化 | `[data-category]` | 过滤工具 | 本页 |
-| 工具切换 | 8 个工具项 | `.tool-nav-item` | 只显示选中工具 | 本页 `#card…` |
+| 工具切换 | 16 个工具项 | `.tool-nav-item` | 只显示选中工具 | 本页 `#card…` |
 | 空态恢复 | 查看全部工具 | `#resetToolFilters` | 重置筛选 | 本页 |
 | JSON | 美化格式 / 压缩 / 清空 / 复制 | `.data-tool-btn` | 格式化、压缩、清空、复制 | 本页 |
 | Markdown | B / I / ` / ``` / 上传 / 清空 | `.md-btn` | 插入语法、上传 `.md` | 本页 |
@@ -173,6 +188,7 @@
 
 ## 8. 交互与状态
 
+- 收藏与最近使用只保留工具 ID，输入不进入旅行备份。正则在 Worker 中执行，图片转换使用 Canvas，SQL 格式化不执行语句。Cron 采用本地时区与五段格式。 旅行信息只保存在本机，可导出与恢复。
 - 匹配 tour 参数时显示当前站。退出保留本机进度和原页面锚点，到达终点后主动结束才清除该路线的进度。
 - 站内搜索可按标题打开五篇手记。旅行护照内可调整季节、节日和转场偏好。
 - 在非输入区域键入 bayson 打开终端。help 查看命令，Tab 补全，上下键回看历史，Esc 关闭。↑↑↓↓←→←→BA 切换像素模式。印章存入 bayson.awards。
@@ -190,6 +206,7 @@
 
 | 断点 | 变化 |
 | --- | --- |
+| ≤760px | 岛屿地图改为三列，导览中滚动可见小罗盘 |
 | ≤760px | 导览提示移到第二行，保留路线入口和退出按钮 |
 | ≥901px | 探索菜单分两列，限制高度 |
 | ≤550px、520px、360px | 依次收紧签名、按钮、人物宽度 |
@@ -202,6 +219,8 @@
 
 | 想改什么 | 改哪里 |
 | --- | --- |
+| 开发工具 | js/extra-tools.js、js/tool-workbench.js |
+| 旅行和离线 | script/isle.js、script/build-island.mjs，更新后重新生成缓存清单 |
 | 游览顺序与提示 | script/guide.js 中的 routes |
 | 技术专栏标题 | script/sky.js 的 stories，和 script/journal.js 同步 |
 | 季节与橘猫 | script/life.js 中的 season、draw、meet 与 care |
@@ -215,6 +234,7 @@
 
 ## 11. 修改须知
 
+- 与[旅行中心和离线阅读](../README.md#旅行中心和离线阅读)共用本机数据，验证断网、未授权存储和窄屏访问。
 - 修改导览时同步[公共路线说明](../README.md#游客导航)，保留普通访问及原页面锚点。
 - 偏好键沿用 bayson. 前缀，不写入远端。交互保留键盘操作及减少动态效果。
 - 签名、终端和护照在九个主导航页与群岛共用。命令只允许静态白名单，保存内容只在本机读取。
